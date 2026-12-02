@@ -1,11 +1,45 @@
 const knex = require("../database/knex");
 const AppError = require("../utils/AppError");
+const {
+  requireString,
+  optionalString,
+  requireNumber,
+  requireId,
+  requireStringArray,
+} = require("../utils/validation");
+
+// Regras usadas tanto na criação quanto na edição de um prato.
+async function validateDish(body) {
+  const dish = {
+    name: requireString(body.name, "Nome", { min: 2, max: 60 }),
+    description: optionalString(body.description, "Descrição", { max: 300 }),
+    price: requireNumber(body.price, "Preço", { min: 0.01, max: 9999.99 }),
+    category_id: requireId(body.category_id, "Id da categoria"),
+    ingredients: requireStringArray(body.ingredients, "Ingredientes", {
+      minItems: 1,
+      maxItems: 20,
+      maxLength: 40,
+    }),
+  };
+
+  const category = await knex("category").where({ id: dish.category_id }).first();
+
+  if (!category) {
+    throw new AppError("Categoria inválida.", 400);
+  }
+
+  return dish;
+}
 
 class DishesController {
   async create(request, response) {
-  const { name, description, price, ingredients, category_id } = request.body;
+  if (!request.file) {
+    throw new AppError("Envie a foto do prato.", 400);
+  }
+
+  const { name, description, price, ingredients, category_id } = await validateDish(request.body);
   const user_id = request.user.id;
-  const photoFilename = request.file ? request.file.filename : null;
+  const photoFilename = request.file.filename;
 
   const user = await knex("users").where({ id: user_id }).first();
 
@@ -13,14 +47,11 @@ class DishesController {
     throw new AppError("Apenas administradores podem cadastrar pratos.", 403);
   }
 
-  const priceNum = Number(price);
-  const categoryIdNum = Number(category_id);
-
   const [dish_id] = await knex("dishes").insert({
     name,
     description,
-    price: priceNum,
-    category_id: categoryIdNum,
+    price,
+    category_id,
     user_id,
     photo: photoFilename,
   });
@@ -38,8 +69,8 @@ class DishesController {
 
 
   async update(request, response) {
-    const { id } = request.params;
-    const { name, description, price, category_id, ingredients } = request.body;
+    const id = requireId(request.params.id, "Id do prato");
+    const { name, description, price, category_id, ingredients } = await validateDish(request.body);
     const user_id = request.user.id;
 
     const user = await knex("users").where({ id: user_id }).first();
@@ -61,23 +92,21 @@ class DishesController {
       category_id
     });
 
-    if (ingredients && ingredients.length > 0) {
-      await knex("ingredients").where({ dishes_id: id }).del();
+    await knex("ingredients").where({ dishes_id: id }).del();
 
-      const ingredientsInsert = ingredients.map(name => ({
-        name,
-        dishes_id: id,
-        user_id
-      }));
+    const ingredientsInsert = ingredients.map(name => ({
+      name,
+      dishes_id: id,
+      user_id
+    }));
 
-      await knex("ingredients").insert(ingredientsInsert);
-    }
+    await knex("ingredients").insert(ingredientsInsert);
 
     return response.json("Prato atualizado com sucesso!");
   }
 
   async indexAll(request, response) {
-    const { search } = request.query;
+    const search = optionalString(request.query.search, "Busca", { max: 60 });
 
     let query = knex("dishes");
 
@@ -96,8 +125,7 @@ class DishesController {
   }
 
   async indexOne(request, response) {
-
-    const { id } = request.params;
+    const id = requireId(request.params.id, "Id do prato");
 
     const dishes = await knex("dishes").where({ id }).first();
 
@@ -110,7 +138,7 @@ class DishesController {
   }
 
   async delete(request, response) {
-    const { id } = request.params;
+    const id = requireId(request.params.id, "Id do prato");
     const user_id = request.user.id;
 
     const user = await knex("users").where({ id: user_id }).first();

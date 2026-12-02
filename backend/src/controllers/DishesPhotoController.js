@@ -1,12 +1,13 @@
 const AppError = require("../utils/AppError");
 const knex = require("../database/knex");
 const DiskStorage = require("../providers/DiskStorage");
+const { requireId } = require("../utils/validation");
 
 class DishesPhotoController {
-  
+
   async update(request, response) {
     const user_id = request.user.id;
-    const { id } = request.params;
+    const id = requireId(request.params.id, "Id do prato");
 
     if (!request.file) {
       throw new AppError("Arquivo da foto não enviado.", 400);

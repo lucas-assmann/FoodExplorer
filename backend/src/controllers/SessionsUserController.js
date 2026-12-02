@@ -3,10 +3,12 @@ const AppError = require("../utils/AppError");
 const { compare } = require("bcryptjs");
 const authConfig = require("../configs/auth");
 const { sign } = require("jsonwebtoken");
+const { requireString } = require("../utils/validation");
 
 class SessionsUserController {
   async create(request, response) {
-    const { email, password } = request.body;
+    const email = requireString(request.body.email, "E-mail");
+    const password = requireString(request.body.password, "Senha");
 
     const user = await knex("users").where({ email }).first();
 
