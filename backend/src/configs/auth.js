@@ -1,6 +1,8 @@
+const env = require("./env");
+
 module.exports = {
   jwt: {
-    secret : process.env.AUTH_SECRET || 'default',
+    secret : env.AUTH_SECRET,
     expiresIn : '1d'
   }
 }
