@@ -27,7 +27,13 @@ class SessionsUserController {
       expiresIn,
     });
 
-    return response.status(200).json({ user, token });
+    const userResponse = {
+      id: user.id,
+      name: user.name,
+      role: user.role,
+    };
+
+    return response.status(200).json({ user: userResponse, token });
   }
 }
 
