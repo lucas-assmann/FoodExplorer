@@ -88,7 +88,7 @@ export const DesktopContainer = styled.div`
     height: 24px;
   }
 
-  ${({ isAdmin, theme }) => isAdmin && `
+  ${({ $isAdmin, theme }) => $isAdmin && `
     .title {
       display: flex;
       flex-direction: column;

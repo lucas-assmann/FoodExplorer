@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { FiArrowLeft, FiUpload } from "react-icons/fi";
 
 import { api } from "../../services/api";
+import { photoUrl } from "../../utils/format";
 
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
@@ -50,7 +51,7 @@ export function Update() {
         setIngredients(ingredientNames);
 
         if (dish.photo) {
-          setPhotoPreview(`${api.defaults.baseURL}/files/${dish.photo}`);
+          setPhotoPreview(photoUrl(dish.photo));
         }
       } catch (error) {
         console.error("Erro ao buscar prato:", error);

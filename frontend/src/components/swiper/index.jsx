@@ -12,7 +12,7 @@ import { Container, Content } from './styles';
 import { Button } from "../button";
 import { QuantityControl } from '../quantityControl';
 
-import { api } from "../../services/api";
+import { formatPrice, photoUrl } from "../../utils/format";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/auth";
@@ -51,10 +51,10 @@ export function DishSlider({ dishes }) {
                   user.role === USER_ROLE.ADMIN &&
                   <div className="propriety"><FiPenTool size={24} /></div>
                 }
-                <img style={{ cursor: 'pointer' }} onClick={() => navigate(`/dishes/${dish.id}`)} src={`${api.defaults.baseURL}/files/${dish.photo}`} alt={dish.name} />
+                <img style={{ cursor: 'pointer' }} onClick={() => navigate(`/dishes/${dish.id}`)} src={photoUrl(dish.photo)} alt={dish.name} />
                 <h2>{dish.name}</h2>
                 <span className='description'>{dish.description}</span>
-                <p>R$ {Number(dish.price).toFixed(2)}</p>
+                <p>{formatPrice(dish.price)}</p>
                 {
                   user.role === USER_ROLE.USER &&
                   <div className="select">

@@ -56,7 +56,7 @@ function DesktopHeader() {
   }, [search]);
 
   return (
-    <DesktopContainer isAdmin={user.role === USER_ROLE.ADMIN}>
+    <DesktopContainer $isAdmin={user.role === USER_ROLE.ADMIN}>
       {user.role === USER_ROLE.ADMIN && (
         <div className="title">
           <h1 onClick={() => navigate("/menu")}  cursor={"pointer"}><MdHexagon /> food explorer</h1>

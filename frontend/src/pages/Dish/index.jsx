@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { api } from "../../services/api";
+import { formatPrice, photoUrl } from "../../utils/format";
 
 import { Footer } from "../../components/footer";
 import { Header } from "../../components/header";
@@ -57,7 +58,7 @@ export function Dish() {
         {dish && (
           <Content>
             <div className="image">
-              <img src={`${api.defaults.baseURL}/files/${dish.photo}`} alt={dish.name} />
+              <img src={photoUrl(dish.photo)} alt={dish.name} />
             </div>
 
             <div className="informations">
@@ -86,11 +87,11 @@ export function Dish() {
                   <Button 
                     className="mobile"
                     icon={FiClipboard} 
-                    title={`pedir ∙ R$ ${(dish.price * quantity).toFixed(2)}`} 
+                    title={`pedir ∙ ${formatPrice(dish.price * quantity)}`} 
                   />
                   <Button 
                     className="desktop"
-                    title={`incluir ∙ R$ ${(dish.price * quantity).toFixed(2)}`} 
+                    title={`incluir ∙ ${formatPrice(dish.price * quantity)}`} 
                   />
                 </Details>
               }

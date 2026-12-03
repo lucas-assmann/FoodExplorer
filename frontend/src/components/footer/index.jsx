@@ -6,7 +6,7 @@ export function Footer() {
     <Container>
       <Main>
         <span><MdHexagon />food explorer</span>
-        <p>© 2023 - Todos os direitos reservados</p>
+        <p>© {new Date().getFullYear()} Food Explorer. Todos os direitos reservados.</p>
       </Main>
     </Container>
   );
