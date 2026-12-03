@@ -46,7 +46,6 @@ export function New() {
   function handleFileChange(e) {
     const file = e.target.files[0];
     setImageFile(file);
-    console.log("Arquivo selecionado:", file);
   }
 
   async function handleCreate() {

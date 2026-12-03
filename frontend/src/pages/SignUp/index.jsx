@@ -22,7 +22,6 @@ export function SignUp() {
     api.post("/users", { name, email, password })
       .then(() => {
         alert("Usuário cadastrado com sucesso!");
-        console.log( { name, email, password });
         navigate("/");
       })
       .catch(error => {

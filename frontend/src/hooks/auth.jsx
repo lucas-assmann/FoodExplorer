@@ -1,24 +1,66 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { api } from "../services/api";
+import { api, setUnauthorizedHandler } from "../services/api";
+
+const USER_KEY = "@foodexplorer:user";
+const TOKEN_KEY = "@foodexplorer:token";
 
 const AuthContext = createContext({});
 
+// Guarda só o que o front usa. Sessões antigas tinham o usuário inteiro, com o hash da senha.
+function toSessionUser(user) {
+  if (!user || typeof user !== "object") {
+    return null;
+  }
+
+  const { id, name, role } = user;
+  return { id, name, role };
+}
+
+function clearStoredSession() {
+  localStorage.removeItem(USER_KEY);
+  localStorage.removeItem(TOKEN_KEY);
+  delete api.defaults.headers.common["Authorization"];
+}
+
+// Lida com a sessão salva antes do primeiro render, para que as primeiras
+// requisições já saiam com o token e as rotas certas apareçam ao recarregar.
+function loadStoredSession() {
+  const token = localStorage.getItem(TOKEN_KEY);
+  let user = null;
+
+  try {
+    user = toSessionUser(JSON.parse(localStorage.getItem(USER_KEY)));
+  } catch {
+    user = null;
+  }
+
+  if (!user || !token) {
+    clearStoredSession();
+    return {};
+  }
+
+  localStorage.setItem(USER_KEY, JSON.stringify(user));
+  api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+
+  return { user, token };
+}
+
 function AuthProvider({ children }) {
-  const [data, setData] = useState({});
+  const [data, setData] = useState(loadStoredSession);
 
   async function signIn({ email, password }) {
-  try {
-    const response = await api.post("/sessions", {email, password});
-    const { token, user } = response.data;
+    try {
+      const response = await api.post("/sessions", { email, password });
+      const { token } = response.data;
+      const user = toSessionUser(response.data.user);
 
-    api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-    setData({ user, token });
+      api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      setData({ user, token });
 
-    localStorage.setItem("@foodexplorer:user", JSON.stringify(user));
-    localStorage.setItem("@foodexplorer:token", token);
-
-  } catch (error) {
-      if(error.response) {
+      localStorage.setItem(USER_KEY, JSON.stringify(user));
+      localStorage.setItem(TOKEN_KEY, token);
+    } catch (error) {
+      if (error.response) {
         alert(error.response.data.message);
       } else {
         alert("Erro no login");
@@ -26,27 +68,23 @@ function AuthProvider({ children }) {
     }
   }
 
-  async function signOut() {
-    localStorage.removeItem("@foodexplorer:user");
-    localStorage.removeItem("@foodexplorer:token");
-    setData({}); 
+  function signOut() {
+    clearStoredSession();
+    setData({});
   }
 
+  // Token expirado ou inválido: a API responde 401 e a sessão é encerrada.
   useEffect(() => {
-    const user = localStorage.getItem("@foodexplorer:user");
-    const token = localStorage.getItem("@foodexplorer:token");
+    setUnauthorizedHandler(signOut);
 
-    if(user && token) {
-      api.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      setData({ user: JSON.parse(user), token });
-    }
-  }, [])
+    return () => setUnauthorizedHandler(null);
+  }, []);
 
   return (
-    <AuthContext.Provider value={{signIn, user: data.user, signOut}}>
+    <AuthContext.Provider value={{ signIn, user: data.user, signOut }}>
       {children}
     </AuthContext.Provider>
-  )
+  );
 }
 
 function useAuth() {
