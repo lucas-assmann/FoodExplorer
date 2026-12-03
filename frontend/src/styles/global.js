@@ -1,5 +1,4 @@
 import { createGlobalStyle } from "styled-components";
-import { DEVICE_BREAKPOINTS } from "./deviceBreakpoints";
 
 export default createGlobalStyle`
   * {
@@ -10,27 +9,24 @@ export default createGlobalStyle`
 
   :root {
     font-size: 16px;
-
-    @media (max-width: ${DEVICE_BREAKPOINTS.MD}) {
-      font-size: 12px;
-    }
   }
 
   body {
+    min-height: 100vh;
     background-color: ${({ theme }) => theme.COLORS.DARK_400};
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-
+    font-family: ${({ theme }) => theme.FONTS.POPPINS[400].fontFamily};
+    font-size: 16px;
     -webkit-font-smoothing: antialiased;
   }
 
-  body {
-    font-family: ${({ theme }) => theme.FONTS.POPPINS[400].fontFamily};
-
-    font-size: 16px;
-    outline: none;
+  img {
+    display: block;
+    max-width: 100%;
   }
 
   a {
+    color: inherit;
     text-decoration: none;
   }
 
@@ -39,7 +35,12 @@ export default createGlobalStyle`
     transition: filter 0.2s;
   }
 
-  button:hover, a:hover {
+  button:hover:not(:disabled), a:hover {
     filter: brightness(0.9);
+  }
+
+  :focus-visible {
+    outline: 2px solid ${({ theme }) => theme.COLORS.CAKE_200};
+    outline-offset: 2px;
   }
 `;

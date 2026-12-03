@@ -1,39 +1,35 @@
 import styled from 'styled-components';
-import { DEVICE_BREAKPOINTS } from '../../styles/deviceBreakpoints';
 
 export const SelectContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin: 16px 0;
+  width: 100%;
 `;
 
 export const Label = styled.label`
   display: flex;
   color: ${({ theme }) => theme.COLORS.LIGHT_400};
   font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
+  font-size: 16px;
   margin-bottom: 8px;
 `;
 
 export const Select = styled.select`
-  padding: 8px 12px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
-  background-color: ${({ theme }) => theme.COLORS.DARK_900};
-  font-size: 14px;
+  width: 100%;
   height: 48px;
+  padding: 0 14px;
+
+  background-color: ${({ theme }) => theme.COLORS.DARK_900};
   color: ${({ theme }) => theme.COLORS.LIGHT_400};
+  font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
+  font-size: 16px;
 
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
-  
-  &:focus {
-    border-color: #007bff;
-    outline: none;
-  }
 
-  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    width: 364px;
-    margin-bottom: 10px;
+  &:focus {
+    outline: 2px solid ${({ theme }) => theme.COLORS.LIGHT_500};
   }
 `;
 
