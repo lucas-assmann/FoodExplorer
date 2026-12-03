@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { api, setUnauthorizedHandler } from "../services/api";
+import { getErrorMessage } from "../utils/errors";
+import { useToast } from "./toast";
 
 const USER_KEY = "@foodexplorer:user";
 const TOKEN_KEY = "@foodexplorer:token";
@@ -47,6 +49,7 @@ function loadStoredSession() {
 
 function AuthProvider({ children }) {
   const [data, setData] = useState(loadStoredSession);
+  const toast = useToast();
 
   async function signIn({ email, password }) {
     try {
@@ -59,12 +62,10 @@ function AuthProvider({ children }) {
 
       localStorage.setItem(USER_KEY, JSON.stringify(user));
       localStorage.setItem(TOKEN_KEY, token);
+      return true;
     } catch (error) {
-      if (error.response) {
-        alert(error.response.data.message);
-      } else {
-        alert("Erro no login");
-      }
+      toast.error(getErrorMessage(error, "Não foi possível entrar. Tente de novo."));
+      return false;
     }
   }
 
