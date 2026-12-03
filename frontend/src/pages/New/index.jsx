@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FiArrowLeft, FiUpload } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 
 import { api } from "../../services/api";
+import { useToast } from "../../hooks/toast";
+import { useCategories } from "../../hooks/useCategories";
+import { getErrorMessage } from "../../utils/errors";
 
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
@@ -10,13 +13,21 @@ import { Input } from "../../components/input";
 import { Textarea } from "../../components/textArea";
 import { Button } from "../../components/button";
 import { CustomSelect } from "../../components/select";
-import { useCategories } from "../../hooks/useCategories";
 import { IngredientsItem } from "../../components/ingredientsItem";
 
 import { Container, Back, Form, Photo, Section, IngredientsTags } from "./styles";
 
+// Junta a lista de campos faltando em português: "nome, preço e imagem".
+function listFields(fields) {
+  return fields.length > 1
+    ? `${fields.slice(0, -1).join(", ")} e ${fields.at(-1)}`
+    : fields[0];
+}
+
 export function New() {
   const navigate = useNavigate();
+  const toast = useToast();
+  const { categories } = useCategories();
 
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
@@ -25,8 +36,9 @@ export function New() {
   const [ingredients, setIngredients] = useState([]);
   const [newIngredient, setNewIngredient] = useState("");
   const [imageFile, setImageFile] = useState(null);
-
-  const { categories } = useCategories();
+  const [saving, setSaving] = useState(false);
+  // Trava imediata contra duplo clique: o estado `saving` só muda no próximo render.
+  const submitting = useRef(false);
 
   function handleAddIngredient() {
     const trimmed = newIngredient.trim();
@@ -40,19 +52,29 @@ export function New() {
     setIngredients(ingredients.filter(ing => ing !== ingredientToRemove));
   }
 
-  function handleFileChange(e) {
-    const file = e.target.files[0];
-    setImageFile(file);
+  function handleFileChange(event) {
+    setImageFile(event.target.files[0] ?? null);
   }
 
-  async function handleCreate() {
-    if (!name || !price || !category || ingredients.length === 0) {
-      return alert("Preencha todos os campos.");
+  async function handleCreate(event) {
+    event?.preventDefault();
+
+    if (submitting.current) return;
+
+    const missing = [
+      !imageFile && "imagem",
+      !name.trim() && "nome",
+      !category && "categoria",
+      ingredients.length === 0 && "ingredientes",
+      !price && "preço",
+    ].filter(Boolean);
+
+    if (missing.length > 0) {
+      return toast.error(`Preencha: ${listFields(missing)}.`);
     }
 
-    if (!imageFile) {
-      return alert("Selecione uma imagem.");
-    }
+    submitting.current = true;
+    setSaving(true);
 
     try {
       const formData = new FormData();
@@ -64,18 +86,14 @@ export function New() {
       formData.append("category_id", category);
       ingredients.forEach(ingredient => formData.append("ingredients[]", ingredient));
 
-      await api.post("/dishes", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
+      const response = await api.post("/dishes", formData);
 
-      alert("Prato criado com sucesso!");
-      navigate("/menu"); // redirecionar para a lista/menu
-
+      toast.success("Prato criado!");
+      navigate(`/dishes/${response.data.id}`);
     } catch (error) {
-      alert("Erro ao criar prato.");
-      console.error(error);
+      toast.error(getErrorMessage(error, "Não foi possível criar o prato."));
+      submitting.current = false;
+      setSaving(false);
     }
   }
 
@@ -87,14 +105,14 @@ export function New() {
         voltar
       </Back>
 
-      <Form>
+      <Form onSubmit={handleCreate} noValidate>
         <h1>Novo prato</h1>
 
         <div className="line-one">
           <Photo>
             <label htmlFor="file" className="UploadImage" style={{ cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}>
               <FiUpload size={20} />
-              Selecione imagem
+              {imageFile ? imageFile.name : "Selecione imagem"}
             </label>
 
             <Input
@@ -102,7 +120,7 @@ export function New() {
               type="file"
               onChange={handleFileChange}
               style={{ display: "none" }}
-              accept="image/*"
+              accept="image/jpeg,image/png,image/webp"
             />
           </Photo>
 
@@ -125,9 +143,9 @@ export function New() {
           <Section>
             <label htmlFor="ingredients">Ingredientes</label>
             <IngredientsTags>
-              {ingredients.map((ingredient, index) => (
+              {ingredients.map(ingredient => (
                 <IngredientsItem
-                  key={index}
+                  key={ingredient}
                   value={ingredient}
                   onRemove={() => handleRemoveIngredient(ingredient)}
                 />
@@ -135,9 +153,16 @@ export function New() {
 
               <IngredientsItem
                 isNew
+                id="ingredients"
                 placeholder="Adicionar"
                 value={newIngredient}
                 onChange={e => setNewIngredient(e.target.value)}
+                onKeyDown={e => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    handleAddIngredient();
+                  }
+                }}
                 onClick={handleAddIngredient}
               />
             </IngredientsTags>
@@ -148,6 +173,8 @@ export function New() {
             id="price"
             placeholder="R$ 00,00"
             label="Preço"
+            min="0"
+            step="0.01"
             value={price}
             onChange={e => setPrice(e.target.value)}
           />
@@ -161,7 +188,7 @@ export function New() {
         />
 
         <div id="conclusion-button">
-          <Button title="Criar prato" onClick={handleCreate} className="button-add"/>
+          <Button type="submit" title="Criar prato" loading={saving} className="button-add" />
         </div>
       </Form>
 

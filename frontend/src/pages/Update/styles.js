@@ -82,7 +82,7 @@ export const Form = styled.form`
 
     .line-two {
       display: flex;
-      height: 80px;
+      min-height: 80px;
       align-items: center;
       justify-content: space-between;
 
@@ -195,12 +195,14 @@ export const Section = styled.div`
 
 export const IngredientsTags = styled.div`
   display: flex;
+  flex-wrap: wrap;
   background-color: ${({ theme }) => theme.COLORS.DARK_800};
   gap: 16px;
   padding: 8px;
   border-radius: 8px;
   margin-top: 16px;
-  width: 364px;
+  width: 100%;
+  max-width: 364px;
 
   > div {
     margin: 0;
@@ -208,7 +210,8 @@ export const IngredientsTags = styled.div`
 
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
     width: 837px;
+    max-width: 837px;
     margin-bottom: 10px;
-    height: 48px;
+    min-height: 48px;
   }
 `;

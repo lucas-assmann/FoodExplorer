@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { Container, Banner, Content, DishSliderWrapper, Main, Status } from "./styles";
+import { Container, Banner, Content, DishSliderWrapper, Main } from "./styles";
+import { StatusMessage as Status } from "../../components/statusMessage";
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
 import { Button } from "../../components/button";

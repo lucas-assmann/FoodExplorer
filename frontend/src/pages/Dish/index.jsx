@@ -1,61 +1,77 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { FiClipboard, FiPlus, FiMinus, FiArrowLeft } from "react-icons/fi";
+
 import { api } from "../../services/api";
 import { formatPrice, photoUrl } from "../../utils/format";
+import { getErrorMessage } from "../../utils/errors";
+import { useAuth } from "../../hooks/auth";
+import { USER_ROLE } from "../../utils/roles";
 
 import { Footer } from "../../components/footer";
 import { Header } from "../../components/header";
-import { Ingredients } from "../../components/ingredients";
 import { Button } from "../../components/button";
-import { FiClipboard, FiPlus, FiMinus, FiArrowLeft } from "react-icons/fi";
+import { StatusMessage } from "../../components/statusMessage";
 
-import { 
-  Back, 
-  Container, 
-  Section, 
-  Content, 
-  IngredientsSection, 
-  Details, 
-  QuantityControl 
+import {
+  Back,
+  Container,
+  Section,
+  Content,
+  IngredientsSection,
+  Details,
+  QuantityControl
 } from "./styles";
-
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../hooks/auth";
-import { USER_ROLE } from "../../utils/roles";
 
 export function Dish() {
   const [quantity, setQuantity] = useState(1);
   const [dish, setDish] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const navigate = useNavigate();
-
   const { id } = useParams();
+  const { user } = useAuth();
 
   useEffect(() => {
-    async function fetchDish() {
-      try {
-        const response = await api.get(`/dishes/${id}`);
-        setDish(response.data);
-      } catch (error) {
-        console.error("Erro ao buscar prato:", error);
-      }
-    }
+    let ignore = false;
 
-    fetchDish();
+    setLoading(true);
+    setError(null);
+
+    api.get(`/dishes/${id}`)
+      .then(response => {
+        if (!ignore) setDish(response.data);
+      })
+      .catch(err => {
+        if (ignore) return;
+        setError(err.response?.status === 404
+          ? "Prato não encontrado."
+          : getErrorMessage(err, "Não foi possível carregar o prato."));
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
+
+    return () => {
+      ignore = true;
+    };
   }, [id]);
 
   const handleIncrease = () => setQuantity(prev => prev + 1);
   const handleDecrease = () => setQuantity(prev => (prev > 1 ? prev - 1 : 1));
 
-  const { user } = useAuth();
-
   return (
     <Container>
       <Header />
       <Section>
-        <Back onClick={() => navigate("/")} ><FiArrowLeft size={24} style={{ marginRight: 8 }} /> voltar</Back>
-        
-        {dish && (
+        <Back onClick={() => navigate("/")}><FiArrowLeft size={24} style={{ marginRight: 8 }} /> voltar</Back>
+
+        {loading && <StatusMessage role="status">Carregando...</StatusMessage>}
+
+        {!loading && error && <StatusMessage role="alert">{error}</StatusMessage>}
+
+        {!loading && !error && dish && (
           <Content>
             <div className="image">
               <img src={photoUrl(dish.photo)} alt={dish.name} />
@@ -66,43 +82,42 @@ export function Dish() {
               <p>{dish.description}</p>
 
               <IngredientsSection>
-                {dish?.ingredients?.map(ingredient => (
+                {dish.ingredients.map(ingredient => (
                   <span key={ingredient.id}>{ingredient.name}</span>
                 ))}
               </IngredientsSection>
 
-              {
-                user.role === USER_ROLE.USER &&
+              {user.role === USER_ROLE.USER && (
                 <Details>
                   <QuantityControl>
-                    <button onClick={handleDecrease}>
+                    <button type="button" onClick={handleDecrease} aria-label="Diminuir quantidade">
                       <FiMinus size={18} />
                     </button>
                     <span>{quantity}</span>
-                    <button onClick={handleIncrease}>
+                    <button type="button" onClick={handleIncrease} aria-label="Aumentar quantidade">
                       <FiPlus size={18} />
                     </button>
                   </QuantityControl>
 
-                  <Button 
+                  <Button
                     className="mobile"
-                    icon={FiClipboard} 
-                    title={`pedir ∙ ${formatPrice(dish.price * quantity)}`} 
+                    icon={FiClipboard}
+                    title={`pedir ∙ ${formatPrice(dish.price * quantity)}`}
                   />
-                  <Button 
+                  <Button
                     className="desktop"
-                    title={`incluir ∙ ${formatPrice(dish.price * quantity)}`} 
+                    title={`incluir ∙ ${formatPrice(dish.price * quantity)}`}
                   />
                 </Details>
-              }
-              {
-                user.role === USER_ROLE.ADMIN &&
-                <Button 
-                  onClick={() => navigate(`/dishes/${dish.id}`)}
-                  title={"Editar Prato"} 
+              )}
+
+              {user.role === USER_ROLE.ADMIN && (
+                <Button
+                  onClick={() => navigate(`/dishes/update/${dish.id}`)}
+                  title="Editar prato"
                   className="edit"
                 />
-              }
+              )}
             </div>
           </Content>
         )}

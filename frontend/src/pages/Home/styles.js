@@ -99,17 +99,3 @@ export const Main = styled.main`
   width: 100%;
   margin: 0 auto;
 `;
-
-// Carregando, erro ou lista vazia.
-export const Status = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 48px 24px;
-
-  color: ${({ theme }) => theme.COLORS.LIGHT_400};
-  font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_spaced.fontFamily};
-  font-size: 16px;
-  text-align: center;
-`;

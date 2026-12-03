@@ -106,8 +106,9 @@ export const IngredientsSection = styled.div`
 
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
     display: flex;
+    flex-wrap: wrap;
 
-    height: 32px;
+    min-height: 32px;
     text-align: center;
   }
 `;
