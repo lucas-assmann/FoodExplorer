@@ -7,6 +7,7 @@ const {
   requireId,
   requireStringArray,
 } = require("../utils/validation");
+const { findDishWithIngredients, searchDishes } = require("../repositories/dishes");
 
 // Regras usadas tanto na criação quanto na edição de um prato.
 async function validateDish(body) {
@@ -108,18 +109,7 @@ class DishesController {
   async indexAll(request, response) {
     const search = optionalString(request.query.search, "Busca", { max: 60 });
 
-    let query = knex("dishes");
-
-    if (search) {
-      query = query
-        .select("*")
-        .whereLike("name", `%${search}%`)
-        .orWhereLike("description", `%${search}%`);
-    } else {
-      query = query.select("*");
-    }
-
-    const dishes = await query;
+    const dishes = await searchDishes(search);
 
     return response.json(dishes);
   }
@@ -127,14 +117,13 @@ class DishesController {
   async indexOne(request, response) {
     const id = requireId(request.params.id, "Id do prato");
 
-    const dishes = await knex("dishes").where({ id }).first();
+    const dish = await findDishWithIngredients(id);
 
-    const ingredients = await knex("ingredients").where({ dishes_id: id });
+    if (!dish) {
+      throw new AppError("Prato não encontrado.", 404);
+    }
 
-    return response.status(200).json({
-      ...dishes,
-      ingredients
-    });
+    return response.json(dish);
   }
 
   async delete(request, response) {
@@ -157,25 +146,6 @@ class DishesController {
 
     return response.json("Prato excluido com sucesso.");
   }
-
-  async search(request, response) {
-    const { q } = request.query;
-
-    if (!q) {
-      return response.status(400).json({ message: "Query de busca não informada" });
-    }
-
-    const dishes = await knex("dishes")
-      .where("name", "like", `%${q}%`)
-      .select("*");
-
-    const ingredients = await knex("ingredients")
-      .where("name", "like", `%${q}%`)
-      .select("*");
-
-  return response.json({ dishes, ingredients });
-}
-
 }
 
 module.exports = DishesController;
