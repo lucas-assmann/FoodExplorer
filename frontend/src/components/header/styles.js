@@ -1,118 +1,148 @@
 import styled from "styled-components";
 
-export const MobileContainer = styled.div`
+export const Logo = styled.button`
   display: flex;
-  background-color: ${({ theme }) => theme.COLORS.DARK_700};
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-end;
 
-  height: 114px;
-  width: 100%;
-  padding: 56px 28px 24px;
+  background: none;
+  border: none;
+  color: ${({ theme }) => theme.COLORS.LIGHT_100};
 
-  h1 {
-    font-family: ${({ theme }) => theme.FONTS.ROBOTO.fontFamily};
-    font-weight: 600;
+  .name {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 21px;
+    font-family: "Roboto", sans-serif;
+    font-weight: 700;
+    font-size: clamp(20px, 2vw, 24px);
+    white-space: nowrap;
   }
 
-  h1 > svg {
+  .name > svg {
+    width: 28px;
+    height: 28px;
     color: ${({ theme }) => theme.COLORS.CAKE_100};
-    width: 24px;
-    height: 24px;
   }
 
-  > svg {
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    width: 24px;
-    height: 24px;
-  }
-
-  .title {
-    position: relative;
-  }
-
-  a {
-    background-color: ${({ theme }) => theme.COLORS.TOMATO_100};
-    width: 20px;
-    height: 20px;
+  .admin {
+    color: ${({ theme }) => theme.COLORS.CAKE_200};
+    font-family: "Roboto", sans-serif;
     font-size: 12px;
-    cursor: none;
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    border-radius: 50%;
-    position: absolute;
-    right: 24px;
-    top: 50px;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    line-height: 1;
   }
 `;
 
-export const DesktopContainer = styled.div`
+export const IconButton = styled.button`
+  position: relative;
   display: flex;
-  background-color: ${({ theme }) => theme.COLORS.DARK_700};
   align-items: center;
-  justify-content: space-around;
-  gap: 32px;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
 
-  height: 114px;
-  padding: 24px 123px;
+  background: none;
+  border: none;
+  color: ${({ theme }) => theme.COLORS.LIGHT_100};
 
-  Input {
-    width: 570px;
+  svg {
+    width: 28px;
+    height: 28px;
   }
 
-  h1 {
-    font-family: ${({ theme }) => theme.FONTS.ROBOTO.fontFamily};
-    font-weight: 600;
+  .badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+
     display: flex;
     align-items: center;
-    font-size: 15px;
-    gap: 10px;
+    justify-content: center;
+
+    background-color: ${({ theme }) => theme.COLORS.TOMATO_100};
+    color: ${({ theme }) => theme.COLORS.LIGHT_100};
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+  }
+`;
+
+export const MobileContainer = styled.header`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  width: 100%;
+  padding: 48px clamp(16px, 6vw, 28px) 24px;
+  background-color: ${({ theme }) => theme.COLORS.DARK_700};
+
+  .spacer {
+    width: 40px;
+  }
+`;
+
+export const DesktopContainer = styled.header`
+  width: 100%;
+  background-color: ${({ theme }) => theme.COLORS.DARK_700};
+
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+    max-width: 1120px;
+    margin-inline: auto;
+    padding: 24px clamp(16px, 4vw, 32px);
   }
 
-  h1 > svg {
-    color: ${({ theme }) => theme.COLORS.CAKE_100};
-    width: 24px;
-    height: 24px;
+  .action {
+    width: 216px;
+    flex-shrink: 0;
+  }
+`;
+
+export const Search = styled.div`
+  position: relative;
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 14px;
+
+  background-color: ${({ theme }) => theme.COLORS.DARK_900};
+  border-radius: 8px;
+
+  &:focus-within {
+    outline: 2px solid ${({ theme }) => theme.COLORS.LIGHT_500};
   }
 
   > svg {
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: ${({ theme }) => theme.COLORS.LIGHT_400};
   }
 
-  ${({ $isAdmin, theme }) => $isAdmin && `
-    .title {
-      display: flex;
-      flex-direction: column;
-      align-items: end;
-      justify-content: center;
-      
-    }
-
-    span {
-      color: ${theme.COLORS.CAKE_200};
-      font-family: ${theme.FONTS.ROBOTO.smallest_regular.fontFamily};
-      font-size: 12px;
-      font-weight: 400; 
-    }
-  `}
-
   input {
-    height: 48px;
-    background-color: ${({ theme }) => theme.COLORS.DARK_900};
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    background: none;
     border: none;
-    border-radius: 8px;
-    padding: 0 40px;
-    gap: 8px;
+    outline: none;
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
     font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
+    font-size: 16px;
+  }
+
+  input::placeholder {
+    color: ${({ theme }) => theme.COLORS.LIGHT_500};
   }
 `;

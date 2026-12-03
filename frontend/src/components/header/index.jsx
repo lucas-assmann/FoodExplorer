@@ -1,34 +1,57 @@
 import { CiMenuBurger, CiReceipt } from "react-icons/ci";
 import { MdHexagon } from "react-icons/md";
-import { useMediaQuery } from 'react-responsive';
-import { DesktopContainer, MobileContainer } from "./styles";
+import { useMediaQuery } from "react-responsive";
 import { FiLogOut, FiSearch } from "react-icons/fi";
-import { Button } from "../button";
-import { useAuth } from "../../hooks/auth";
-import { USER_ROLE } from "../../utils/roles";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useDishSearch } from "../../hooks/useDishSearch";
 
-function MobileHeader() {
+import { DesktopContainer, MobileContainer, Logo, IconButton, Search } from "./styles";
+import { Button } from "../button";
+import { SearchResults } from "../searchResults";
+import { useAuth } from "../../hooks/auth";
+import { useDishSearch } from "../../hooks/useDishSearch";
+import { USER_ROLE } from "../../utils/roles";
+
+function HeaderLogo({ isAdmin }) {
   const navigate = useNavigate();
 
   return (
+    <Logo type="button" onClick={() => navigate("/")} aria-label="Food Explorer, ir para o início">
+      <span className="name"><MdHexagon aria-hidden="true" />food explorer</span>
+      {isAdmin && <span className="admin">admin</span>}
+    </Logo>
+  );
+}
+
+function MobileHeader() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const isAdmin = user.role === USER_ROLE.ADMIN;
+
+  return (
     <MobileContainer>
-      <CiMenuBurger onClick={() => navigate("/menu")} cursor={"pointer"} />
-      <h1 onClick={() => navigate("/")}><MdHexagon />food explorer</h1>
-      <div className="receipt">
-        <a href="#">0</a>
-        <CiReceipt size={30} cursor={"pointer"} />
-      </div>
+      <IconButton type="button" onClick={() => navigate("/menu")} aria-label="Abrir menu">
+        <CiMenuBurger />
+      </IconButton>
+
+      <HeaderLogo isAdmin={isAdmin} />
+
+      {isAdmin ? (
+        <span className="spacer" />
+      ) : (
+        <IconButton type="button" className="receipt" aria-label="Pedidos (0)">
+          <CiReceipt />
+          <span className="badge">0</span>
+        </IconButton>
+      )}
     </MobileContainer>
   );
 }
 
 function DesktopHeader() {
-  const { user } = useAuth();
-  const { signOut } = useAuth();
+  const { user, signOut } = useAuth();
   const navigate = useNavigate();
+  const isAdmin = user.role === USER_ROLE.ADMIN;
 
   const [search, setSearch] = useState("");
   const { results: dishes, searched } = useDishSearch(search);
@@ -44,64 +67,34 @@ function DesktopHeader() {
   }
 
   return (
-    <DesktopContainer $isAdmin={user.role === USER_ROLE.ADMIN}>
-      {user.role === USER_ROLE.ADMIN && (
-        <div className="title">
-          <h1 onClick={() => navigate("/")} style={{ cursor: "pointer" }}><MdHexagon /> food explorer</h1>
-          <span>Admin</span>
+    <DesktopContainer>
+      <div className="inner">
+        <HeaderLogo isAdmin={isAdmin} />
+
+        <Search>
+          <FiSearch aria-hidden="true" />
+          <input
+            type="search"
+            placeholder="Busque por pratos ou ingredientes"
+            aria-label="Buscar pratos ou ingredientes"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+          />
+          {searched && <SearchResults dishes={dishes} onSelect={handleSelect} />}
+        </Search>
+
+        <div className="action">
+          {isAdmin ? (
+            <Button title="Novo prato" onClick={() => navigate("/new")} />
+          ) : (
+            <Button title="Pedidos (0)" icon={CiReceipt} />
+          )}
         </div>
-      )}
 
-      {user.role === USER_ROLE.USER && (
-        <h1 onClick={() => navigate("/")} style={{ cursor: "pointer" }}><MdHexagon />food explorer</h1>
-      )}
-
-      <div style={{ position: 'relative' }}>
-        <FiSearch style={{ position: 'absolute', top: '15px', left: '10px' }}  />
-        <input
-          type="text"
-          placeholder="Buscar por pratos ou ingredientes"
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-        />
-        {searched && (
-          <ul style={{
-            position: 'absolute', 
-            backgroundColor: '#fff',
-            width: '581px',
-            zIndex: 1000,
-            padding: '10px',
-            marginTop: '5px',
-            borderRadius: '4px',
-            maxHeight: '200px',
-            overflowY: 'auto',
-            boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
-          }}>
-            {dishes.length === 0 && (
-              <li style={{ padding: '5px 0', color: '#555' }}>Nenhum prato encontrado.</li>
-            )}
-            {dishes.map(dish => (
-              <li
-                key={dish.id}
-                style={{ padding: '5px 0', color: '#000', cursor: 'pointer' }}
-                onClick={() => handleSelect(dish.id)}
-              >
-                {dish.name}
-              </li>
-            ))}
-          </ul>
-        )}
+        <IconButton type="button" onClick={handleSignOut} aria-label="Sair">
+          <FiLogOut />
+        </IconButton>
       </div>
-
-      {user.role === USER_ROLE.ADMIN && (
-        <Button title="Novo prato" onClick={() => navigate("/new")} />
-      )}
-
-      {user.role === USER_ROLE.USER && (
-        <Button title="(0) Pedidos" icon={CiReceipt} />
-      )}
-
-      <FiLogOut onClick={handleSignOut} cursor={"pointer"} />
     </DesktopContainer>
   );
 }
@@ -109,9 +102,5 @@ function DesktopHeader() {
 export function Header() {
   const isDesktop = useMediaQuery({ minWidth: 1024 });
 
-  return (
-    <>
-      {isDesktop ? <DesktopHeader /> : <MobileHeader />}
-    </>
-  );
+  return isDesktop ? <DesktopHeader /> : <MobileHeader />;
 }

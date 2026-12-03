@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <Container>
       <Main>
-        <span><MdHexagon />food explorer</span>
+        <span><MdHexagon aria-hidden="true" />food explorer</span>
         <p>© {new Date().getFullYear()} Food Explorer. Todos os direitos reservados.</p>
       </Main>
     </Container>
