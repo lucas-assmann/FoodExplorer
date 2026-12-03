@@ -70,6 +70,17 @@ export const Container = styled.div`
   .propriety {
     position: relative;
 
+    /* No admin, o ícone é um botão que abre a edição. */
+    &:is(button) {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
     svg {
       position: absolute;
       top: 0;

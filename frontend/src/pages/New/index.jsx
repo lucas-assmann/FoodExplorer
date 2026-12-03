@@ -10,6 +10,7 @@ import { Input } from "../../components/input";
 import { Textarea } from "../../components/textArea";
 import { Button } from "../../components/button";
 import { CustomSelect } from "../../components/select";
+import { useCategories } from "../../hooks/useCategories";
 import { IngredientsItem } from "../../components/ingredientsItem";
 
 import { Container, Back, Form, Photo, Section, IngredientsTags } from "./styles";
@@ -25,11 +26,7 @@ export function New() {
   const [newIngredient, setNewIngredient] = useState("");
   const [imageFile, setImageFile] = useState(null);
 
-  const categoryMap = {
-    pratos: 1,
-    bebidas: 2,
-    sobremesas: 3,
-  };
+  const { categories } = useCategories();
 
   function handleAddIngredient() {
     const trimmed = newIngredient.trim();
@@ -64,7 +61,7 @@ export function New() {
       formData.append("name", name);
       formData.append("price", price);
       formData.append("description", description);
-      formData.append("category_id", categoryMap[category]);
+      formData.append("category_id", category);
       ingredients.forEach(ingredient => formData.append("ingredients[]", ingredient));
 
       await api.post("/dishes", formData, {
@@ -120,6 +117,7 @@ export function New() {
           <CustomSelect
             value={category}
             onChange={setCategory}
+            categories={categories}
           />
         </div>
 

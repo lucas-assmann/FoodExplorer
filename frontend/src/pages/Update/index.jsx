@@ -11,6 +11,7 @@ import { Input } from "../../components/input";
 import { Textarea } from "../../components/textArea";
 import { Button } from "../../components/button";
 import { CustomSelect } from "../../components/select";
+import { useCategories } from "../../hooks/useCategories";
 import { IngredientsItem } from "../../components/ingredientsItem";
 import { useNavigate } from "react-router-dom";
 
@@ -30,11 +31,7 @@ export function Update() {
   const [photoFile, setPhotoFile] = useState(null);
   const [photoPreview, setPhotoPreview] = useState(null);
 
-  const categoryMap = {
-    pratos: 1,
-    bebidas: 2,
-    sobremesas: 3,
-  };
+  const { categories } = useCategories();
 
   useEffect(() => {
     async function fetchDish() {
@@ -105,7 +102,7 @@ export function Update() {
         name,
         price,
         description,
-        category_id: categoryMap[category],
+        category_id: category,
         ingredients,
       };
 
@@ -172,6 +169,7 @@ export function Update() {
           <CustomSelect
             value={category}
             onChange={setCategory}
+            categories={categories}
           />
         </div>
 
