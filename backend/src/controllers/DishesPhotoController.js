@@ -31,13 +31,20 @@ class DishesPhotoController {
       throw new AppError("Prato não encontrado!", 404);
     }
 
-    if (dish.image) {
-      await diskStorage.deleteFile(dish.image);
-    }
-
     const fileName = await diskStorage.saveFile(photoFilename);
 
-    await knex("dishes").where({ id }).update({ photo: fileName });
+    // Se o banco falhar, a foto nova não fica sobrando e a antiga continua valendo.
+    try {
+      await knex("dishes")
+        .where({ id })
+        .update({ photo: fileName, updated_at: knex.fn.now() });
+    } catch (error) {
+      await diskStorage.deleteFile(fileName);
+      throw error;
+    }
+
+    // A foto antiga só sai depois que a nova está no banco.
+    await diskStorage.deleteFile(dish.photo);
 
     const updatedDish = await knex("dishes").where({ id }).first();
 

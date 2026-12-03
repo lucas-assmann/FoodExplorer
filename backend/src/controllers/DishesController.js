@@ -8,6 +8,7 @@ const {
   requireStringArray,
 } = require("../utils/validation");
 const { findDishWithIngredients, searchDishes } = require("../repositories/dishes");
+const DiskStorage = require("../providers/DiskStorage");
 
 // Regras usadas tanto na criação quanto na edição de um prato.
 async function validateDish(body) {
@@ -48,22 +49,25 @@ class DishesController {
     throw new AppError("Apenas administradores podem cadastrar pratos.", 403);
   }
 
-  const [dish_id] = await knex("dishes").insert({
-    name,
-    description,
-    price,
-    category_id,
-    user_id,
-    photo: photoFilename,
+  // Prato e ingredientes entram juntos ou não entram. Se a transação falhar,
+  // a foto ainda está em tmp/ e o handler de erro do server.js a apaga.
+  await knex.transaction(async trx => {
+    const [dish_id] = await trx("dishes").insert({
+      name,
+      description,
+      price,
+      category_id,
+      user_id,
+      photo: photoFilename,
+    });
+
+    await trx("ingredients").insert(
+      ingredients.map(name => ({ dishes_id: dish_id, name, user_id }))
+    );
   });
 
-  const ingredientsInsert = ingredients.map(name => ({
-    dishes_id: dish_id,
-    name,
-    user_id,
-  }));
-
-  await knex("ingredients").insert(ingredientsInsert);
+  // Só depois do banco confirmar, a foto vai para a pasta servida em /files.
+  await new DiskStorage().saveFile(photoFilename);
 
   return response.status(201).json();
   }
@@ -86,22 +90,22 @@ class DishesController {
       throw new AppError("Prato não encontrado.", 404);
     }
 
-    await knex("dishes").where({ id }).update({
-      name,
-      description,
-      price,
-      category_id
+    // Prato e ingredientes mudam juntos: se algo falhar, nada fica meio editado.
+    await knex.transaction(async trx => {
+      await trx("dishes").where({ id }).update({
+        name,
+        description,
+        price,
+        category_id,
+        updated_at: trx.fn.now(),
+      });
+
+      await trx("ingredients").where({ dishes_id: id }).del();
+
+      await trx("ingredients").insert(
+        ingredients.map(name => ({ name, dishes_id: id, user_id }))
+      );
     });
-
-    await knex("ingredients").where({ dishes_id: id }).del();
-
-    const ingredientsInsert = ingredients.map(name => ({
-      name,
-      dishes_id: id,
-      user_id
-    }));
-
-    await knex("ingredients").insert(ingredientsInsert);
 
     return response.json("Prato atualizado com sucesso!");
   }
@@ -142,7 +146,9 @@ class DishesController {
       throw new AppError("Prato nao encontrado.", 404);
     }
 
+    // Os ingredientes saem junto (ON DELETE CASCADE). A foto sai depois do banco.
     await knex("dishes").where({ id }).delete();
+    await new DiskStorage().deleteFile(dish.photo);
 
     return response.json("Prato excluido com sucesso.");
   }

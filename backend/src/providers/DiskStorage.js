@@ -13,6 +13,11 @@ class DiskStorage {
   }
 
   async deleteFile(file) {
+    // Pratos antigos podem não ter foto.
+    if (!file) {
+      return;
+    }
+
     const filePath = path.resolve(uploadConfig.UPLOADS_FOLDER, file);
 
     try {
