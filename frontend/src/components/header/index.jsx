@@ -7,8 +7,8 @@ import { Button } from "../button";
 import { useAuth } from "../../hooks/auth";
 import { USER_ROLE } from "../../utils/roles";
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { api } from "../../services/api";
+import { useState } from "react";
+import { useDishSearch } from "../../hooks/useDishSearch";
 
 function MobileHeader() {
   const navigate = useNavigate();
@@ -31,41 +31,29 @@ function DesktopHeader() {
   const navigate = useNavigate();
 
   const [search, setSearch] = useState("");
-  const [dishes, setDishes] = useState([]);
+  const { results: dishes, searched } = useDishSearch(search);
 
   function handleSignOut() {
     navigate("/");
     signOut();
   }
 
-  useEffect(() => {
-    async function fetchDishes() {
-      if (search.trim() !== "") {
-        try {
-          const response = await api.get(`/dishes?search=${search}`);
-          setDishes(response.data);
-        } catch (error) {
-          console.error("Erro ao buscar pratos:", error);
-        }
-      } else {
-        setDishes([]);
-      }
-    }
-
-    fetchDishes();
-  }, [search]);
+  function handleSelect(dishId) {
+    setSearch("");
+    navigate(`/dishes/${dishId}`);
+  }
 
   return (
     <DesktopContainer $isAdmin={user.role === USER_ROLE.ADMIN}>
       {user.role === USER_ROLE.ADMIN && (
         <div className="title">
-          <h1 onClick={() => navigate("/menu")}  cursor={"pointer"}><MdHexagon /> food explorer</h1>
+          <h1 onClick={() => navigate("/")} style={{ cursor: "pointer" }}><MdHexagon /> food explorer</h1>
           <span>Admin</span>
         </div>
       )}
 
       {user.role === USER_ROLE.USER && (
-        <h1><MdHexagon />food explorer</h1>
+        <h1 onClick={() => navigate("/")} style={{ cursor: "pointer" }}><MdHexagon />food explorer</h1>
       )}
 
       <div style={{ position: 'relative' }}>
@@ -76,7 +64,7 @@ function DesktopHeader() {
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
-        {dishes.length > 0 && (
+        {searched && (
           <ul style={{
             position: 'absolute', 
             backgroundColor: '#fff',
@@ -89,11 +77,14 @@ function DesktopHeader() {
             overflowY: 'auto',
             boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
           }}>
+            {dishes.length === 0 && (
+              <li style={{ padding: '5px 0', color: '#555' }}>Nenhum prato encontrado.</li>
+            )}
             {dishes.map(dish => (
-              <li 
-                key={dish.id} 
+              <li
+                key={dish.id}
                 style={{ padding: '5px 0', color: '#000', cursor: 'pointer' }}
-                onClick={() => navigate(`/dishes/${dish.id}`)}
+                onClick={() => handleSelect(dish.id)}
               >
                 {dish.name}
               </li>

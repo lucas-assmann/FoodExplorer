@@ -6,43 +6,30 @@ import { ButtonText } from "../../components/buttonText";
 import { useAuth } from "../../hooks/auth";
 import { useNavigate } from "react-router-dom";
 import { USER_ROLE } from "../../utils/roles";
-import { useState, useEffect } from "react";
-import { api } from "../../services/api";
+import { useState } from "react";
+import { useDishSearch } from "../../hooks/useDishSearch";
 
 export function Menu() {
-  const { signOut } = useAuth();
+  const { user, signOut } = useAuth();
   const navigate = useNavigate();
-  const { user } = useAuth();
 
   const [search, setSearch] = useState("");
-  const [dishes, setDishes] = useState([]);
+  const { results: dishes, searched } = useDishSearch(search);
 
   function handleSignOut() {
     navigate("/");
     signOut();
   }
 
-  useEffect(() => {
-    async function fetchDishes() {
-      if (search.trim() !== "") {
-        try {
-          const response = await api.get(`/dishes?search=${search}`);
-          setDishes(response.data);
-        } catch (error) {
-          console.error("Erro ao buscar pratos:", error);
-        }
-      } else {
-        setDishes([]);
-      }
-    }
-
-    fetchDishes();
-  }, [search]);
+  function handleSelect(dishId) {
+    setSearch("");
+    navigate(`/dishes/${dishId}`);
+  }
 
   return (
     <Container>
       <Header>
-        <FiX onClick={() => navigate(-1)} style={{ cursor: "pointer" }} />
+        <FiX onClick={() => navigate(-1)} style={{ cursor: "pointer" }} aria-label="Fechar menu" />
         <p>Menu</p>
       </Header>
 
@@ -54,7 +41,7 @@ export function Menu() {
             value={search}
             onChange={e => setSearch(e.target.value)}
           />
-          {dishes.length > 0 && (
+          {searched && (
             <ul style={{
               position: 'absolute',
               top: '40px',
@@ -70,11 +57,14 @@ export function Menu() {
               listStyle: 'none',
               color: '#000',
             }}>
+              {dishes.length === 0 && (
+                <li style={{ padding: '5px 10px', color: '#555' }}>Nenhum prato encontrado.</li>
+              )}
               {dishes.map(dish => (
                 <li
                   key={dish.id}
                   style={{ padding: '5px 10px', cursor: 'pointer' }}
-                  onClick={() => navigate(`/dishes/${dish.id}`)}
+                  onClick={() => handleSelect(dish.id)}
                 >
                   {dish.name}
                 </li>
