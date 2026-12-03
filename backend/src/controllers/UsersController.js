@@ -12,18 +12,20 @@ class UsersController {
     const user = await knex("users").where({ email }).first();
 
     if (user) {
-      throw new AppError("Email já existe");
+      throw new AppError("Este e-mail já está cadastrado.", 409);
     }
 
     const hashedPassword = await bcrypt.hash(password, 8);
 
-    await knex("users").insert({
+    const [id] = await knex("users").insert({
       name,
       email,
       password: hashedPassword
     });
 
-    return response.status(201).json();
+    const created = await knex("users").where({ id }).select("id", "name", "email", "role").first();
+
+    return response.status(201).json(created);
   }
 }
 

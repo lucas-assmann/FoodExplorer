@@ -23,6 +23,13 @@ app.use(routes);
 
 app.use('/files', express.static(UPLOADS_FOLDER));
 
+app.use((request, response) => {
+  return response.status(404).json({
+    status: "error",
+    message: "Rota não encontrada."
+  });
+});
+
 app.use((error, request, response, next) => {
   // Se a requisição falhou depois do upload, a imagem enviada não serve para nada.
   if (request.file?.path) {
@@ -47,11 +54,19 @@ app.use((error, request, response, next) => {
     });
   }
 
+  // Corpo com JSON malformado (lançado pelo express.json).
+  if (error.type === "entity.parse.failed") {
+    return response.status(400).json({
+      status: "error",
+      message: "JSON inválido."
+    });
+  }
+
   console.error(error);
 
   return response.status(500).json({
     status: "error",
-    message: "Internal server error",
+    message: "Erro interno do servidor.",
   });
 });
 

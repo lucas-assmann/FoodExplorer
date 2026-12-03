@@ -34,55 +34,45 @@ async function validateDish(body) {
 }
 
 class DishesController {
+  // A permissão de admin é conferida pelo middleware verifyUserAuthorization nas rotas.
   async create(request, response) {
-  if (!request.file) {
-    throw new AppError("Envie a foto do prato.", 400);
-  }
+    if (!request.file) {
+      throw new AppError("Envie a foto do prato.", 400);
+    }
 
-  const { name, description, price, ingredients, category_id } = await validateDish(request.body);
-  const user_id = request.user.id;
-  const photoFilename = request.file.filename;
+    const { name, description, price, ingredients, category_id } = await validateDish(request.body);
+    const user_id = request.user.id;
+    const photoFilename = request.file.filename;
 
-  const user = await knex("users").where({ id: user_id }).first();
+    // Prato e ingredientes entram juntos ou não entram. Se a transação falhar,
+    // a foto ainda está em tmp/ e o handler de erro do server.js a apaga.
+    const dish_id = await knex.transaction(async trx => {
+      const [id] = await trx("dishes").insert({
+        name,
+        description,
+        price,
+        category_id,
+        user_id,
+        photo: photoFilename,
+      });
 
-  if (user.role !== "admin") {
-    throw new AppError("Apenas administradores podem cadastrar pratos.", 403);
-  }
+      await trx("ingredients").insert(
+        ingredients.map(name => ({ dishes_id: id, name, user_id }))
+      );
 
-  // Prato e ingredientes entram juntos ou não entram. Se a transação falhar,
-  // a foto ainda está em tmp/ e o handler de erro do server.js a apaga.
-  await knex.transaction(async trx => {
-    const [dish_id] = await trx("dishes").insert({
-      name,
-      description,
-      price,
-      category_id,
-      user_id,
-      photo: photoFilename,
+      return id;
     });
 
-    await trx("ingredients").insert(
-      ingredients.map(name => ({ dishes_id: dish_id, name, user_id }))
-    );
-  });
+    // Só depois do banco confirmar, a foto vai para a pasta servida em /files.
+    await new DiskStorage().saveFile(photoFilename);
 
-  // Só depois do banco confirmar, a foto vai para a pasta servida em /files.
-  await new DiskStorage().saveFile(photoFilename);
-
-  return response.status(201).json();
+    return response.status(201).json(await findDishWithIngredients(dish_id));
   }
-
 
   async update(request, response) {
     const id = requireId(request.params.id, "Id do prato");
     const { name, description, price, category_id, ingredients } = await validateDish(request.body);
     const user_id = request.user.id;
-
-    const user = await knex("users").where({ id: user_id }).first();
-
-    if (user.role !== "admin") {
-      throw new AppError("Apenas administradores podem editar pratos.", 403);
-    }
 
     const dish = await knex("dishes").where({ id }).first();
 
@@ -107,7 +97,7 @@ class DishesController {
       );
     });
 
-    return response.json("Prato atualizado com sucesso!");
+    return response.json(await findDishWithIngredients(id));
   }
 
   async indexAll(request, response) {
@@ -132,25 +122,18 @@ class DishesController {
 
   async delete(request, response) {
     const id = requireId(request.params.id, "Id do prato");
-    const user_id = request.user.id;
-
-    const user = await knex("users").where({ id: user_id }).first();
-
-    if (user.role !== "admin") {
-      throw new AppError("Apenas administradores podem excluir pratos.", 403);
-    }
 
     const dish = await knex("dishes").where({ id }).first();
 
     if (!dish) {
-      throw new AppError("Prato nao encontrado.", 404);
+      throw new AppError("Prato não encontrado.", 404);
     }
 
     // Os ingredientes saem junto (ON DELETE CASCADE). A foto sai depois do banco.
     await knex("dishes").where({ id }).delete();
     await new DiskStorage().deleteFile(dish.photo);
 
-    return response.json("Prato excluido com sucesso.");
+    return response.status(204).send();
   }
 }
 
