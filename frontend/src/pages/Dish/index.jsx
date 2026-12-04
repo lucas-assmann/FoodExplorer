@@ -12,11 +12,11 @@ import { Footer } from "../../components/footer";
 import { Header } from "../../components/header";
 import { Button } from "../../components/button";
 import { StatusMessage } from "../../components/statusMessage";
+import { PageContainer } from "../../components/pageContainer";
 
 import {
   Back,
   Container,
-  Section,
   Content,
   IngredientsSection,
   Details,
@@ -64,8 +64,8 @@ export function Dish() {
   return (
     <Container>
       <Header />
-      <Section>
-        <Back onClick={() => navigate("/")}><FiArrowLeft size={24} style={{ marginRight: 8 }} /> voltar</Back>
+      <PageContainer>
+        <Back type="button" onClick={() => navigate(-1)}><FiArrowLeft aria-hidden="true" /> voltar</Back>
 
         {loading && <StatusMessage role="status">Carregando...</StatusMessage>}
 
@@ -78,8 +78,8 @@ export function Dish() {
             </div>
 
             <div className="informations">
-              <h2>{dish.name}</h2>
-              <p>{dish.description}</p>
+              <h1>{dish.name}</h1>
+              {dish.description && <p>{dish.description}</p>}
 
               <IngredientsSection>
                 {dish.ingredients.map(ingredient => (
@@ -91,11 +91,11 @@ export function Dish() {
                 <Details>
                   <QuantityControl>
                     <button type="button" onClick={handleDecrease} aria-label="Diminuir quantidade">
-                      <FiMinus size={18} />
+                      <FiMinus />
                     </button>
                     <span>{quantity}</span>
                     <button type="button" onClick={handleIncrease} aria-label="Aumentar quantidade">
-                      <FiPlus size={18} />
+                      <FiPlus />
                     </button>
                   </QuantityControl>
 
@@ -121,7 +121,7 @@ export function Dish() {
             </div>
           </Content>
         )}
-      </Section>
+      </PageContainer>
       <Footer />
     </Container>
   );
