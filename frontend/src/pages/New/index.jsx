@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { FiArrowLeft, FiUpload } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 
 import { api } from "../../services/api";
@@ -9,13 +8,16 @@ import { getErrorMessage } from "../../utils/errors";
 
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
+import { PageContainer } from "../../components/pageContainer";
+import { BackButton } from "../../components/backButton";
+import { PhotoField } from "../../components/photoField";
 import { Input } from "../../components/input";
 import { Textarea } from "../../components/textArea";
 import { Button } from "../../components/button";
 import { CustomSelect } from "../../components/select";
 import { IngredientsItem } from "../../components/ingredientsItem";
 
-import { Container, Back, Form, Photo, Section, IngredientsTags } from "./styles";
+import { Container, Form, Section, IngredientsTags } from "./styles";
 
 // Junta a lista de campos faltando em português: "nome, preço e imagem".
 function listFields(fields) {
@@ -50,10 +52,6 @@ export function New() {
 
   function handleRemoveIngredient(ingredientToRemove) {
     setIngredients(ingredients.filter(ing => ing !== ingredientToRemove));
-  }
-
-  function handleFileChange(event) {
-    setImageFile(event.target.files[0] ?? null);
   }
 
   async function handleCreate(event) {
@@ -100,97 +98,84 @@ export function New() {
   return (
     <Container>
       <Header />
-      <Back onClick={() => navigate(-1)}>
-        <FiArrowLeft size={24} style={{ marginRight: 8 }} />
-        voltar
-      </Back>
 
-      <Form onSubmit={handleCreate} noValidate>
-        <h1>Novo prato</h1>
+      <PageContainer>
+        <BackButton />
 
-        <div className="line-one">
-          <Photo>
-            <label htmlFor="file" className="UploadImage" style={{ cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}>
-              <FiUpload size={20} />
-              {imageFile ? imageFile.name : "Selecione imagem"}
-            </label>
+        <Form onSubmit={handleCreate} noValidate>
+          <h1>Novo prato</h1>
+
+          <div className="line-one">
+            <PhotoField id="photo" file={imageFile} onChange={setImageFile} />
 
             <Input
-              id="file"
-              type="file"
-              onChange={handleFileChange}
-              style={{ display: "none" }}
-              accept="image/jpeg,image/png,image/webp"
+              type="text"
+              placeholder="Ex.: Salada Ceasar"
+              label="Nome"
+              value={name}
+              onChange={e => setName(e.target.value)}
             />
-          </Photo>
 
-          <Input
-            type="text"
-            placeholder="Ex.: Salada Ceasar"
-            label="Nome"
-            value={name}
-            onChange={e => setName(e.target.value)}
-          />
+            <CustomSelect
+              value={category}
+              onChange={setCategory}
+              categories={categories}
+            />
+          </div>
 
-          <CustomSelect
-            value={category}
-            onChange={setCategory}
-            categories={categories}
-          />
-        </div>
+          <div className="line-two">
+            <Section>
+              <label htmlFor="ingredients">Ingredientes</label>
+              <IngredientsTags>
+                {ingredients.map(ingredient => (
+                  <IngredientsItem
+                    key={ingredient}
+                    value={ingredient}
+                    onRemove={() => handleRemoveIngredient(ingredient)}
+                  />
+                ))}
 
-        <div className="line-two">
-          <Section>
-            <label htmlFor="ingredients">Ingredientes</label>
-            <IngredientsTags>
-              {ingredients.map(ingredient => (
                 <IngredientsItem
-                  key={ingredient}
-                  value={ingredient}
-                  onRemove={() => handleRemoveIngredient(ingredient)}
+                  isNew
+                  id="ingredients"
+                  placeholder="Adicionar"
+                  value={newIngredient}
+                  onChange={e => setNewIngredient(e.target.value)}
+                  onKeyDown={e => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      handleAddIngredient();
+                    }
+                  }}
+                  onClick={handleAddIngredient}
                 />
-              ))}
+              </IngredientsTags>
+            </Section>
 
-              <IngredientsItem
-                isNew
-                id="ingredients"
-                placeholder="Adicionar"
-                value={newIngredient}
-                onChange={e => setNewIngredient(e.target.value)}
-                onKeyDown={e => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    handleAddIngredient();
-                  }
-                }}
-                onClick={handleAddIngredient}
-              />
-            </IngredientsTags>
-          </Section>
+            <Input
+              type="number"
+              id="price"
+              placeholder="R$ 00,00"
+              label="Preço"
+              min="0"
+              step="0.01"
+              value={price}
+              onChange={e => setPrice(e.target.value)}
+            />
+          </div>
 
-          <Input
-            type="number"
-            id="price"
-            placeholder="R$ 00,00"
-            label="Preço"
-            min="0"
-            step="0.01"
-            value={price}
-            onChange={e => setPrice(e.target.value)}
+          <Textarea
+            placeholder="Fale brevemente sobre o prato, seus ingredientes e composição"
+            label="Descrição"
+            value={description}
+            onChange={e => setDescription(e.target.value)}
           />
-        </div>
 
-        <Textarea
-          placeholder="Fale brevemente sobre o prato, seus ingredientes e composição"
-          label="Descrição"
-          value={description}
-          onChange={e => setDescription(e.target.value)}
-        />
-
-        <div id="conclusion-button">
-          <Button type="submit" title="Criar prato" loading={saving} className="button-add" />
-        </div>
-      </Form>
+          <div className="actions">
+            <Button type="submit" title="Salvar prato" loading={saving} />
+          </div>
+        </Form>
+      </PageContainer>
 
       <Footer />
     </Container>

@@ -10,6 +10,7 @@ export function IngredientsItem({ isNew, value, onClick, onRemove, ...rest }) {
         type="text"
         value={value}
         readOnly={!isNew}
+        size={Math.min(Math.max((value || rest.placeholder || "").length, 6), 24)}
         {...rest}
       />
 

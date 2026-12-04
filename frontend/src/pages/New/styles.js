@@ -1,203 +1,95 @@
 import styled from "styled-components";
 import { DEVICE_BREAKPOINTS } from "../../styles/deviceBreakpoints";
 
+// Estilos do formulário de prato, compartilhados por Novo e Editar (pages/Update/styles.js).
 export const Container = styled.div`
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  min-height: 100vh;
-`;
-
-export const Back = styled.button`
   display: flex;
-  background: transparent;
-  border: none;
-  color: ${({ theme }) => theme.COLORS.LIGHT_300};
-  font-family: ${({ theme }) => theme.FONTS.POPPINS[300].regular.fontFamily};
-  font-size: 16px;
-  margin-bottom: 35px;
-  margin-top: 10px;
-  justify-self: start;
-  align-items: center;
-  margin-left: 28px;
-
-  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-
-    margin-left: 200px;
-  }
+  flex-direction: column;
+  min-height: 100vh;
 `;
 
 export const Form = styled.form`
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  margin: 0 auto;
-  width: 364px;
+  gap: 24px;
+  margin-bottom: 54px;
 
-  .input-wrapper {
-    width: 100%;
+  h1 {
+    color: ${({ theme }) => theme.COLORS.LIGHT_300};
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(28px, 3vw, 32px);
+    font-weight: 500;
   }
 
-  Input {
-
+  .line-one,
+  .line-two {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
-  textarea {
-    width: 100%;
+  .actions {
+    display: flex;
+    gap: 32px;
   }
 
-  button {
-    width: 100%;
-    margin-bottom: 24px;
+  .actions > button {
+    flex: 1;
   }
-  
-  .label-file {
-    display: none;
+
+  .actions .secondary {
+    background-color: ${({ theme }) => theme.COLORS.DARK_800};
   }
 
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    display: flex;
-    width: 1120px;
-    
-    button {
-      width: 348px;
-    }
+    gap: 32px;
 
     .line-one {
-      display: flex;
-      height: 80px;
-      align-items: center;
-      justify-content: space-between;
+      grid-template-columns: 230px minmax(0, 1fr) 364px;
+      align-items: end;
+      gap: 32px;
     }
 
     .line-two {
-      display: flex;
-      min-height: 80px;
-      align-items: center;
-      justify-content: space-between;
-
-      #price {
-        width: 222px !important;
-      }
+      grid-template-columns: minmax(0, 1fr) 250px;
+      align-items: end;
+      gap: 32px;
     }
 
-    input {
-      height: 48px;
-      border: none;
-      border-radius: 8px;
-      color: ${({ theme }) => theme.COLORS.LIGHT_100};
-      font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
-      width: 463px;
+    .actions {
+      justify-content: flex-end;
     }
 
-    .label-file {
-      margin-bottom: 20px;
-      font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
-      color: ${({ theme }) => theme.COLORS.LIGHT_400};
-      align-items: start;
-      justify-content: start;
-      text-align: start;
-      display: flex;
-    }
-
-    #conclusion-button {
-      display: flex;
-      align-items: center !important;
-      justify-content: end !important;
-      width: 1120px;
-    }
-
-    #save-changes {
-      width: 172px;
-    }
-  }
-`;
-
-export const Photo = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  position: relative;
-  margin-bottom: 24px;
-
-  input[type="file"] {
-    display: none;
-  }
-
-  .UploadImage {
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    background-color: ${({ theme }) => theme.COLORS.DARK_800};
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    border-radius: 4px;
-    font-weight: 500;
-    user-select: none;
-    transition: background-color 0.3s ease;
-    position: absolute;
-    height: 48px;
-    width: 364px;
-
-    &:hover {
-      background-color: ${({ theme }) => theme.COLORS.DARK_200};
-    }
-
-  }
-
-  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    height: 48px;
-    width: 229px;
-    align-items: center;
-    justify-content: center;
-    
-    .UploadImage {
-      width: 229px;
-      position: absolute;
-      left: 0px;
-      top: 25px;
-    }
-
-    .input-wrapper {
-      width: 100%;
-      display: none;
+    .actions > button {
+      flex: 0 0 auto;
+      width: auto;
+      min-width: 172px;
     }
   }
 `;
 
 export const Section = styled.div`
-  label {
-    margin-bottom: 16px;
-  }
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 
-  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    width: 837px;
-
-    label {
-      margin-bottom: -5px;
-    }
+  > label {
+    margin-bottom: 8px;
+    color: ${({ theme }) => theme.COLORS.LIGHT_400};
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
   }
 `;
 
+// Etiquetas de ingrediente: quebram a linha em vez de vazar por cima do preço.
 export const IngredientsTags = styled.div`
   display: flex;
   flex-wrap: wrap;
-  background-color: ${({ theme }) => theme.COLORS.DARK_800};
-  gap: 16px;
+  align-items: center;
+  gap: 12px 16px;
+  min-height: 48px;
   padding: 8px;
+
+  background-color: ${({ theme }) => theme.COLORS.DARK_800};
   border-radius: 8px;
-  margin-top: 16px;
-  width: 100%;
-  max-width: 364px;
-
-  > div {
-    margin: 0;
-  }
-
-  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    width: 837px;
-    max-width: 837px;
-    margin-bottom: 10px;
-    min-height: 48px;
-  }
 `;

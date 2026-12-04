@@ -1,48 +1,53 @@
 import styled from "styled-components";
-import { DEVICE_BREAKPOINTS } from "../../styles/deviceBreakpoints";
 
+// Etiqueta de ingrediente (cinza) ou campo de adicionar (tracejado).
+// A largura acompanha o texto, então o nome aparece inteiro.
 export const Container = styled.div`
+  display: inline-flex;
   align-items: center;
-  display: flex;
+  height: 32px;
+  max-width: 100%;
+  padding: 0 8px 0 14px;
 
-  background-color: ${({ theme, $isNew }) => $isNew ? "transparent" : theme.COLORS.LIGHT_600};
-
-  border: ${({ theme, $isNew }) => $isNew ? `2px dashed ${theme.COLORS.LIGHT_500}` : "none"};
-  border-radius: 10px;
-  margin: 0;
-
-  > button {
-    border: none;
-    background: none;
-    margin: 0 !important;
-    padding-right: 8px ;
-    margin-top: 3px 
-  }
-
-  .button-delete {
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
-
-  }
-
-  .button-add {
-    color: ${({ theme }) => theme.COLORS.LIGHT_500};
-  }
+  background-color: ${({ theme, $isNew }) => ($isNew ? "transparent" : theme.COLORS.LIGHT_600)};
+  border: ${({ theme, $isNew }) => ($isNew ? `1px dashed ${theme.COLORS.LIGHT_500}` : "none")};
+  border-radius: 8px;
 
   > input {
-    width: 90px !important;
-    height: 32px !important;
-    padding: 8px 0px 8px 16px;
+    field-sizing: content;
+    min-width: 6ch;
+    max-width: 24ch;
+    height: 100%;
 
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
     background: transparent;
     border: 0;
+    outline: none;
+    color: ${({ theme }) => theme.COLORS.LIGHT_100};
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
 
     &::placeholder {
       color: ${({ theme }) => theme.COLORS.LIGHT_500};
     }
   }
 
-  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
+  > button {
+    display: flex;
+    margin-left: 6px;
+    padding: 2px;
+    background: none;
+    border: none;
+  }
 
+  .button-delete {
+    color: ${({ theme }) => theme.COLORS.LIGHT_100};
+  }
+
+  .button-add {
+    color: ${({ theme }) => theme.COLORS.LIGHT_500};
+  }
+
+  &:focus-within {
+    outline: 2px solid ${({ theme }) => theme.COLORS.CAKE_200};
   }
 `;
