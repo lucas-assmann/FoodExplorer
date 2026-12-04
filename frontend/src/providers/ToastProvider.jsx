@@ -1,9 +1,8 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { ToastList } from "../components/toast";
+import { ToastContext } from "../hooks/toast";
 
 const TOAST_DURATION_MS = 4000;
-
-const ToastContext = createContext(null);
 
 // Avisos que aparecem na própria tela, no lugar do alert() do navegador.
 function ToastProvider({ children }) {
@@ -34,8 +33,4 @@ function ToastProvider({ children }) {
   );
 }
 
-function useToast() {
-  return useContext(ToastContext);
-}
-
-export { ToastProvider, useToast };
+export { ToastProvider };

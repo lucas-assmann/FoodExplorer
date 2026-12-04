@@ -1,12 +1,11 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { api, setUnauthorizedHandler } from "../services/api";
 import { getErrorMessage } from "../utils/errors";
-import { useToast } from "./toast";
+import { AuthContext } from "../hooks/auth";
+import { useToast } from "../hooks/toast";
 
 const USER_KEY = "@foodexplorer:user";
 const TOKEN_KEY = "@foodexplorer:token";
-
-const AuthContext = createContext({});
 
 // Guarda só o que o front usa. Sessões antigas tinham o usuário inteiro, com o hash da senha.
 function toSessionUser(user) {
@@ -88,9 +87,4 @@ function AuthProvider({ children }) {
   );
 }
 
-function useAuth() {
-  const context = useContext(AuthContext);
-  return context;
-}
-
-export { AuthProvider, useAuth };
+export { AuthProvider };
