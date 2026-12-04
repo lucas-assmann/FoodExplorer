@@ -3,7 +3,10 @@ const multer = require("multer");
 const crypto = require("crypto");
 const AppError = require("../utils/AppError");
 
-const TMP_FOLDER = path.resolve(__dirname, "..", "..", "tmp");
+// TMP_FOLDER no ambiente permite aos testes usar uma pasta descartável.
+const TMP_FOLDER = process.env.TMP_FOLDER
+  ? path.resolve(process.env.TMP_FOLDER)
+  : path.resolve(__dirname, "..", "..", "tmp");
 const UPLOADS_FOLDER = path.resolve(TMP_FOLDER, "uploads");
 
 const MAX_FILE_SIZE_MB = 2;
