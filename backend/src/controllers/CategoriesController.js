@@ -1,8 +1,8 @@
-const knex = require("../database/knex");
+const CategoriesRepository = require("../repositories/CategoriesRepository");
 
 class CategoriesController {
   async index(request, response) {
-    const categories = await knex("category").select("id", "name").orderBy("id");
+    const categories = await new CategoriesRepository().findAll();
 
     return response.json(categories);
   }
