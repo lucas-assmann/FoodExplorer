@@ -52,7 +52,13 @@ export function Menu() {
 
         <nav className="options">
           {user.role === USER_ROLE.ADMIN && (
-            <ButtonText title="Novo prato" onClick={() => navigate("/new")} />
+            <>
+              <ButtonText title="Novo prato" onClick={() => navigate("/new")} />
+              <ButtonText title="Pedidos" onClick={() => navigate("/orders")} />
+            </>
+          )}
+          {user.role === USER_ROLE.USER && (
+            <ButtonText title="Histórico de pedidos" onClick={() => navigate("/orders")} />
           )}
           <ButtonText title="Sair" onClick={handleSignOut} />
         </nav>

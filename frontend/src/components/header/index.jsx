@@ -2,10 +2,10 @@ import { CiMenuBurger, CiReceipt } from "react-icons/ci";
 import { MdHexagon } from "react-icons/md";
 import { useMediaQuery } from "react-responsive";
 import { FiLogOut, FiSearch } from "react-icons/fi";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
-import { DesktopContainer, MobileContainer, Logo, IconButton, Search } from "./styles";
+import { DesktopContainer, MobileContainer, Logo, IconButton, Search, Links } from "./styles";
 import { Button } from "../button";
 import { SearchResults } from "../searchResults";
 import { useAuth } from "../../hooks/auth";
@@ -90,6 +90,14 @@ function DesktopHeader() {
           />
           {searched && <SearchResults dishes={dishes} onSelect={handleSelect} />}
         </Search>
+
+        <Links aria-label="Atalhos">
+          {isAdmin ? (
+            <Link to="/orders">Pedidos</Link>
+          ) : (
+            <Link to="/orders">Histórico de pedidos</Link>
+          )}
+        </Links>
 
         <div className="action">
           {isAdmin ? (

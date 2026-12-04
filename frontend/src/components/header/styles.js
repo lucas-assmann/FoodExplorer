@@ -146,3 +146,21 @@ export const Search = styled.div`
     color: ${({ theme }) => theme.COLORS.LIGHT_450};
   }
 `;
+
+export const Links = styled.nav`
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+
+  a {
+    color: ${({ theme }) => theme.COLORS.LIGHT_300};
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  a:hover {
+    color: ${({ theme }) => theme.COLORS.LIGHT_100};
+  }
+`;
