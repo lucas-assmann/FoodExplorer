@@ -90,6 +90,7 @@ export function PhotoField({ id, file, currentUrl, onChange }) {
         <input
           id={id}
           type="file"
+          aria-label="Imagem do prato"
           accept="image/jpeg,image/png,image/webp"
           onChange={event => onChange(event.target.files[0] ?? null)}
         />

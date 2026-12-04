@@ -21,7 +21,7 @@ export const Main = styled.div`
     display: flex;
     align-items: center;
     gap: 8px;
-    color: ${({ theme }) => theme.COLORS.LIGHT_700};
+    color: ${({ theme }) => theme.COLORS.LIGHT_500};
     font-family: "Roboto", sans-serif;
     font-weight: 700;
     font-size: 18px;

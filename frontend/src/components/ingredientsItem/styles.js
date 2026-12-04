@@ -9,9 +9,18 @@ export const Container = styled.div`
   max-width: 100%;
   padding: 0 8px 0 14px;
 
-  background-color: ${({ theme, $isNew }) => ($isNew ? "transparent" : theme.COLORS.LIGHT_600)};
+  background-color: ${({ theme, $isNew }) => ($isNew ? "transparent" : theme.COLORS.LIGHT_700)};
   border: ${({ theme, $isNew }) => ($isNew ? `1px dashed ${theme.COLORS.LIGHT_500}` : "none")};
   border-radius: 8px;
+
+  > .label {
+    color: ${({ theme }) => theme.COLORS.LIGHT_100};
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
   > input {
     field-sizing: content;
@@ -27,7 +36,7 @@ export const Container = styled.div`
     font-size: 16px;
 
     &::placeholder {
-      color: ${({ theme }) => theme.COLORS.LIGHT_500};
+      color: ${({ theme }) => theme.COLORS.LIGHT_400};
     }
   }
 

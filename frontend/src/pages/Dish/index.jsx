@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { FiClipboard, FiPlus, FiMinus, FiArrowLeft } from "react-icons/fi";
+import { FiClipboard, FiPlus, FiMinus } from "react-icons/fi";
 
 import { api } from "../../services/api";
 import { formatPrice, photoUrl } from "../../utils/format";
@@ -13,9 +13,9 @@ import { Header } from "../../components/header";
 import { Button } from "../../components/button";
 import { StatusMessage } from "../../components/statusMessage";
 import { PageContainer } from "../../components/pageContainer";
+import { BackButton } from "../../components/backButton";
 
 import {
-  Back,
   Container,
   Content,
   IngredientsSection,
@@ -65,7 +65,7 @@ export function Dish() {
     <Container>
       <Header />
       <PageContainer>
-        <Back type="button" onClick={() => navigate(-1)}><FiArrowLeft aria-hidden="true" /> voltar</Back>
+        <BackButton />
 
         {loading && <StatusMessage role="status">Carregando...</StatusMessage>}
 

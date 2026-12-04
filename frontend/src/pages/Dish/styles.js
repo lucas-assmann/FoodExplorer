@@ -7,25 +7,6 @@ export const Container = styled.div`
   min-height: 100vh;
 `;
 
-export const Back = styled.button`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 36px 0 16px;
-
-  background: none;
-  border: none;
-  color: ${({ theme }) => theme.COLORS.LIGHT_300};
-  font-family: "Poppins", sans-serif;
-  font-size: 24px;
-  font-weight: 500;
-
-  svg {
-    width: 28px;
-    height: 28px;
-  }
-`;
-
 // Uma coluna no celular; foto à esquerda e informações à direita a partir de 1024px.
 export const Content = styled.section`
   display: flex;

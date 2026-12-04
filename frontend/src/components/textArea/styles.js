@@ -29,7 +29,7 @@ export const Container = styled.div`
   }
 
   textarea::placeholder {
-    color: ${({ theme }) => theme.COLORS.LIGHT_500};
+    color: ${({ theme }) => theme.COLORS.LIGHT_400};
   }
 
   textarea:focus {

@@ -143,6 +143,6 @@ export const Search = styled.div`
   }
 
   input::placeholder {
-    color: ${({ theme }) => theme.COLORS.LIGHT_500};
+    color: ${({ theme }) => theme.COLORS.LIGHT_400};
   }
 `;
