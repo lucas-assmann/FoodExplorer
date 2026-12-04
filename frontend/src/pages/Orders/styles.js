@@ -10,7 +10,8 @@ export const Container = styled.div`
     padding-bottom: 48px;
   }
 
-  a {
+  /* Só os links do conteúdo: o cabeçalho tem as próprias cores. */
+  main a {
     color: ${({ theme }) => theme.COLORS.CAKE_200};
   }
 `;

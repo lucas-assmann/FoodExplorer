@@ -95,7 +95,10 @@ function DesktopHeader() {
           {isAdmin ? (
             <Link to="/orders">Pedidos</Link>
           ) : (
-            <Link to="/orders">Histórico de pedidos</Link>
+            <>
+              <Link to="/favorites">Meus favoritos</Link>
+              <Link to="/orders">Histórico de pedidos</Link>
+            </>
           )}
         </Links>
 

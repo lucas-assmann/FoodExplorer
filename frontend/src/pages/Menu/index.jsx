@@ -58,7 +58,10 @@ export function Menu() {
             </>
           )}
           {user.role === USER_ROLE.USER && (
-            <ButtonText title="Histórico de pedidos" onClick={() => navigate("/orders")} />
+            <>
+              <ButtonText title="Meus favoritos" onClick={() => navigate("/favorites")} />
+              <ButtonText title="Histórico de pedidos" onClick={() => navigate("/orders")} />
+            </>
           )}
           <ButtonText title="Sair" onClick={handleSignOut} />
         </nav>

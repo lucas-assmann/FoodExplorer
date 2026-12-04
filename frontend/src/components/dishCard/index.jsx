@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { FiPenTool } from "react-icons/fi";
 
 import { QuantityControl } from "../quantityControl";
+import { FavoriteButton } from "../favoriteButton";
 import { useAuth } from "../../hooks/auth";
 import { useCart } from "../../hooks/cart";
 import { useToast } from "../../hooks/toast";
@@ -12,7 +13,6 @@ import { MAX_QUANTITY } from "../../providers/CartProvider";
 import { Container } from "./styles";
 
 // Card de um prato no carrossel. Cada card tem a sua própria quantidade.
-// O coração (favoritos) volta na Fase 6, quando existir no back.
 export function DishCard({ dish }) {
   const [quantity, setQuantity] = useState(1);
   const navigate = useNavigate();
@@ -30,6 +30,8 @@ export function DishCard({ dish }) {
 
   return (
     <Container>
+      {!isAdmin && <FavoriteButton dish={dish} className="favorite" />}
+
       {isAdmin && (
         <button
           type="button"

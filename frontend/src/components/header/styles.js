@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { DEVICE_BREAKPOINTS } from "../../styles/deviceBreakpoints";
 
 export const Logo = styled.button`
   display: flex;
@@ -92,7 +93,7 @@ export const DesktopContainer = styled.header`
   .inner {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 24px;
 
     max-width: 1120px;
     margin-inline: auto;
@@ -100,8 +101,22 @@ export const DesktopContainer = styled.header`
   }
 
   .action {
-    width: 216px;
     flex-shrink: 0;
+  }
+
+  .action button {
+    padding-inline: 24px;
+  }
+
+  /* Com os links do cliente, a busca precisa do espaço entre 1024 e 1279px. */
+  @media (min-width: ${DEVICE_BREAKPOINTS.XL}) {
+    .inner {
+      gap: 32px;
+    }
+
+    .action {
+      width: 216px;
+    }
   }
 `;
 
@@ -150,7 +165,12 @@ export const Search = styled.div`
 export const Links = styled.nav`
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
+
+  @media (min-width: ${DEVICE_BREAKPOINTS.XL}) {
+    gap: 24px;
+  }
+
   flex-shrink: 0;
 
   a {

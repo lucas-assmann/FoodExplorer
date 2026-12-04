@@ -17,6 +17,12 @@ export const Container = styled.article`
   border-radius: 8px;
   text-align: center;
 
+  .favorite {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+  }
+
   .edit {
     position: absolute;
     top: 12px;

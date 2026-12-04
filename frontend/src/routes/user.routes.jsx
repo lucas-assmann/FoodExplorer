@@ -1,22 +1,27 @@
 import { Routes, Route } from "react-router-dom";
 
 import { CartProvider } from "../providers/CartProvider";
+import { FavoritesProvider } from "../providers/FavoritesProvider";
 import { Home } from "../pages/Home";
 import { Menu } from "../pages/Menu";
 import { Dish } from "../pages/Dish";
 import { Cart } from "../pages/Cart";
 import { Orders } from "../pages/Orders";
+import { Favorites } from "../pages/Favorites";
 
 export function UserRoutes() {
   return (
     <CartProvider>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/menu" element={<Menu />} />
-        <Route path="/dishes/:id" element={<Dish />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/orders" element={<Orders />} />
-      </Routes>
+      <FavoritesProvider>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/menu" element={<Menu />} />
+          <Route path="/dishes/:id" element={<Dish />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/favorites" element={<Favorites />} />
+        </Routes>
+      </FavoritesProvider>
     </CartProvider>
   )
 }
