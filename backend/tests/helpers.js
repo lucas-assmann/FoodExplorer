@@ -26,6 +26,9 @@ async function setupDatabase() {
 }
 
 async function clearTables() {
+  await knex("order_items").del();
+  await knex("orders").del();
+  await knex("favorites").del();
   await knex("ingredients").del();
   await knex("dishes").del();
   await knex("users").del();
