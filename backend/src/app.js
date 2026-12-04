@@ -30,7 +30,7 @@ app.use((request, response) => {
   });
 });
 
-app.use((error, request, response, next) => {
+app.use((error, request, response, _next) => {
   // Se a requisição falhou depois do upload, a imagem enviada não serve para nada.
   if (request.file?.path) {
     fs.unlink(request.file.path, () => {});
