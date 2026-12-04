@@ -4,6 +4,7 @@ export default {
     LIGHT_200: "#FFFAF1",
     LIGHT_300: "#E1E1E6",
     LIGHT_400: "#C4C4CC",
+    LIGHT_450: "#A0A0AB", // placeholders: 6,7:1 sobre os campos, mais apagado que o texto digitado
     LIGHT_500: "#7C7C8A",
     LIGHT_600: "#76797B",
     LIGHT_700: "#4D585E",

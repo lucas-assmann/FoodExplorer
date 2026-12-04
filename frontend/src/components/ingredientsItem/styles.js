@@ -36,7 +36,7 @@ export const Container = styled.div`
     font-size: 16px;
 
     &::placeholder {
-      color: ${({ theme }) => theme.COLORS.LIGHT_400};
+      color: ${({ theme }) => theme.COLORS.LIGHT_450};
     }
   }
 
