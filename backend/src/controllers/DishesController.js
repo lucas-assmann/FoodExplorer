@@ -1,109 +1,50 @@
-const knex = require("../database/knex");
 const AppError = require("../utils/AppError");
-const {
-  requireString,
-  optionalString,
-  requireNumber,
-  requireId,
-  requireStringArray,
-} = require("../utils/validation");
-const { findDishWithIngredients, searchDishes } = require("../repositories/dishes");
+const { optionalString, requireId } = require("../utils/validation");
+const { parseDishBody } = require("../validators/dishValidator");
+const DishesRepository = require("../repositories/DishesRepository");
+const CategoriesRepository = require("../repositories/CategoriesRepository");
 const DiskStorage = require("../providers/DiskStorage");
+const DishCreateService = require("../services/DishCreateService");
+const DishUpdateService = require("../services/DishUpdateService");
+const DishDeleteService = require("../services/DishDeleteService");
 
-// Regras usadas tanto na criação quanto na edição de um prato.
-async function validateDish(body) {
-  const dish = {
-    name: requireString(body.name, "Nome", { min: 2, max: 60 }),
-    description: optionalString(body.description, "Descrição", { max: 300 }),
-    price: requireNumber(body.price, "Preço", { min: 0.01, max: 9999.99 }),
-    category_id: requireId(body.category_id, "Id da categoria"),
-    ingredients: requireStringArray(body.ingredients, "Ingredientes", {
-      minItems: 1,
-      maxItems: 20,
-      maxLength: 40,
-    }),
-  };
-
-  const category = await knex("category").where({ id: dish.category_id }).first();
-
-  if (!category) {
-    throw new AppError("Categoria inválida.", 400);
-  }
-
-  return dish;
-}
-
+// A permissão de admin é conferida pelo middleware verifyUserAuthorization nas rotas.
 class DishesController {
-  // A permissão de admin é conferida pelo middleware verifyUserAuthorization nas rotas.
   async create(request, response) {
     if (!request.file) {
       throw new AppError("Envie a foto do prato.", 400);
     }
 
-    const { name, description, price, ingredients, category_id } = await validateDish(request.body);
-    const user_id = request.user.id;
-    const photoFilename = request.file.filename;
+    const dish = parseDishBody(request.body);
 
-    // Prato e ingredientes entram juntos ou não entram. Se a transação falhar,
-    // a foto ainda está em tmp/ e o handler de erro do server.js a apaga.
-    const dish_id = await knex.transaction(async trx => {
-      const [id] = await trx("dishes").insert({
-        name,
-        description,
-        price,
-        category_id,
-        user_id,
-        photo: photoFilename,
-      });
-
-      await trx("ingredients").insert(
-        ingredients.map(name => ({ dishes_id: id, name, user_id }))
-      );
-
-      return id;
+    const dishCreateService = new DishCreateService(
+      new DishesRepository(),
+      new CategoriesRepository(),
+      new DiskStorage()
+    );
+    const created = await dishCreateService.execute({
+      dish,
+      user_id: request.user.id,
+      photoFilename: request.file.filename,
     });
 
-    // Só depois do banco confirmar, a foto vai para a pasta servida em /files.
-    await new DiskStorage().saveFile(photoFilename);
-
-    return response.status(201).json(await findDishWithIngredients(dish_id));
+    return response.status(201).json(created);
   }
 
   async update(request, response) {
     const id = requireId(request.params.id, "Id do prato");
-    const { name, description, price, category_id, ingredients } = await validateDish(request.body);
-    const user_id = request.user.id;
+    const dish = parseDishBody(request.body);
 
-    const dish = await knex("dishes").where({ id }).first();
+    const dishUpdateService = new DishUpdateService(new DishesRepository(), new CategoriesRepository());
+    const updated = await dishUpdateService.execute({ id, dish, user_id: request.user.id });
 
-    if (!dish) {
-      throw new AppError("Prato não encontrado.", 404);
-    }
-
-    // Prato e ingredientes mudam juntos: se algo falhar, nada fica meio editado.
-    await knex.transaction(async trx => {
-      await trx("dishes").where({ id }).update({
-        name,
-        description,
-        price,
-        category_id,
-        updated_at: trx.fn.now(),
-      });
-
-      await trx("ingredients").where({ dishes_id: id }).del();
-
-      await trx("ingredients").insert(
-        ingredients.map(name => ({ name, dishes_id: id, user_id }))
-      );
-    });
-
-    return response.json(await findDishWithIngredients(id));
+    return response.json(updated);
   }
 
   async indexAll(request, response) {
     const search = optionalString(request.query.search, "Busca", { max: 60 });
 
-    const dishes = await searchDishes(search);
+    const dishes = await new DishesRepository().search(search);
 
     return response.json(dishes);
   }
@@ -111,7 +52,7 @@ class DishesController {
   async indexOne(request, response) {
     const id = requireId(request.params.id, "Id do prato");
 
-    const dish = await findDishWithIngredients(id);
+    const dish = await new DishesRepository().findWithIngredients(id);
 
     if (!dish) {
       throw new AppError("Prato não encontrado.", 404);
@@ -123,15 +64,8 @@ class DishesController {
   async delete(request, response) {
     const id = requireId(request.params.id, "Id do prato");
 
-    const dish = await knex("dishes").where({ id }).first();
-
-    if (!dish) {
-      throw new AppError("Prato não encontrado.", 404);
-    }
-
-    // Os ingredientes saem junto (ON DELETE CASCADE). A foto sai depois do banco.
-    await knex("dishes").where({ id }).delete();
-    await new DiskStorage().deleteFile(dish.photo);
+    const dishDeleteService = new DishDeleteService(new DishesRepository(), new DiskStorage());
+    await dishDeleteService.execute(id);
 
     return response.status(204).send();
   }
