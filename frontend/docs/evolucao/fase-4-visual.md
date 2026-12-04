@@ -108,7 +108,7 @@ A fase manteve as cores, as fontes e a estrutura originais e reescreveu os estil
 
 | Par | Antes | Depois |
 |---|---|---|
-| Placeholder sobre campo | 4,19 (LIGHT_500) | 10,56 a 11,53 (LIGHT_400) |
+| Placeholder sobre campo | 4,19 (LIGHT_500) | 6,65 a 7,07 (LIGHT_450, novo no tema) |
 | Texto branco na etiqueta de ingrediente | 4,38 (LIGHT_600) | 7,31 (LIGHT_700) |
 | Logo do rodapé | 2,63 (LIGHT_700) | 4,67 (LIGHT_500) |
 
@@ -135,10 +135,8 @@ A fase manteve as cores, as fontes e a estrutura originais e reescreveu os estil
 | Home do cliente no celular | — | ![](depois-fase-4/13-home-cliente-mobile.png) |
 | Prato no celular | — | ![](depois-fase-4/14-prato-cliente-mobile.png) |
 
-## Pontos para o proprietário revisar
-- **Placeholder mais claro:** para passar no contraste, o placeholder passou a usar o mesmo cinza dos rótulos (LIGHT_400). Agora "Ex.: Salada Ceasar" quase parece um valor preenchido. Há duas saídas:
-  - criar no tema um cinza intermediário só para placeholders, por exemplo um tom entre LIGHT_400 e LIGHT_500, com cerca de 7:1;
-  - voltar ao LIGHT_500 do Figma, aceitando o 4,19:1.
+## Decisão tomada depois da revisão
+- **Placeholder:** para passar no contraste, o placeholder tinha ido para o cinza dos rótulos (LIGHT_400) e parecia um valor preenchido. O proprietário escolheu um cinza intermediário. Entrou no tema `LIGHT_450` (`#A0A0AB`), com 6,65:1 sobre os campos e 7,07:1 sobre a área de ingredientes, visivelmente mais apagado que o texto digitado (commit `0ec4f52`).
 - **"Salvar prato":** é o rótulo do Figma para o botão de criar. Antes estava "Criar prato".
 
 ## O que não foi testado ou ficou para depois
