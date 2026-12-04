@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { Container, Banner, Content, DishSliderWrapper, Main } from "./styles";
+import { Container, Banner, Content, DishSliderWrapper, RetryButton } from "./styles";
+import { PageContainer } from "../../components/pageContainer";
 import { StatusMessage as Status } from "../../components/statusMessage";
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
 import { Button } from "../../components/button";
-import Banner_img from "../../assets/banner.svg";
+import Banner_img from "../../assets/banner.webp";
 import { DishSlider } from "../../components/swiper";
 import { api } from "../../services/api";
 import { getErrorMessage } from "../../utils/errors";
@@ -49,11 +50,11 @@ export function Home() {
     <Container>
       <Header />
 
-      <Main>
+      <PageContainer>
         <Banner>
-          <img src={Banner_img} alt="" />
+          <img src={Banner_img} alt="" width="720" height="915" />
           <Content>
-            <strong>Sabores inigualáveis</strong>
+            <h1>Sabores inigualáveis</h1>
             <p>Sinta o cuidado do preparo com ingredientes selecionados.</p>
           </Content>
         </Banner>
@@ -63,7 +64,9 @@ export function Home() {
         {!loading && error && (
           <Status role="alert">
             <span>{error}</span>
-            <Button title="Tentar de novo" onClick={loadHome} />
+            <RetryButton>
+              <Button title="Tentar de novo" onClick={loadHome} />
+            </RetryButton>
           </Status>
         )}
 
@@ -77,7 +80,7 @@ export function Home() {
             <DishSlider dishes={section.dishes} />
           </DishSliderWrapper>
         ))}
-      </Main>
+      </PageContainer>
 
       <Footer />
     </Container>

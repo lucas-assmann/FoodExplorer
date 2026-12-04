@@ -2,100 +2,75 @@ import styled from "styled-components";
 import { DEVICE_BREAKPOINTS } from "../../styles/deviceBreakpoints";
 
 export const Container = styled.div`
-  display: grid;
-  grid-template-rows: auto 1fr auto;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
 `;
 
-export const Banner = styled.div`
-  display: flex;
+// Faixa escura com a imagem "saindo" pela esquerda, como no layout original.
+export const Banner = styled.section`
   position: relative;
-  width: 376px;
-  margin: 0 auto;
-  margin-top: 44px;
+  display: flex;
+  align-items: center;
 
-  background-color: ${({ theme }) => theme.COLORS.DARK_700};
-
-  height: 120px;
-  margin-bottom: 62px;
+  height: clamp(120px, 24vw, 260px);
+  margin-top: clamp(44px, 12vw, 164px);
+  margin-bottom: clamp(40px, 6vw, 62px);
 
   border-radius: 3px;
+  background-color: ${({ theme }) => theme.COLORS.DARK_700};
 
   > img {
-    width: 191px;
-    height: 149px;
-    margin-bottom: 50px;
     position: absolute;
-    top: -30px;
-    left: -30px;
-  }
+    left: clamp(-70px, -5vw, -24px);
+    bottom: 0;
 
-  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    width: 1120px;
-    height: 260px;
-    margin-top: 164px;
-
-    > img {
-      width: 656px;
-      height: 412px;
-      position: absolute;
-      top: -150px;
-      left: -100px;
-    }
+    width: clamp(160px, 48%, 540px);
+    height: auto;
+    aspect-ratio: 191 / 149;
+    object-fit: cover;
+    object-position: top;
+    pointer-events: none;
   }
 `;
 
 export const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin-left: 40%;
-  align-items: center;
-  gap: 3px;
+  width: 56%;
+  margin-left: auto;
+  padding-right: clamp(12px, 4vw, 64px);
 
-  strong {
-    font-size: 18px;
+  h1 {
+    font-family: "Poppins", sans-serif;
     font-weight: 600;
-    margin-right: 33px;
+    font-size: clamp(18px, 3.6vw, 40px);
+    line-height: 1.2;
+    color: ${({ theme }) => theme.COLORS.LIGHT_300};
   }
 
   p {
-    font-size: 12px;
+    margin-top: 4px;
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(12px, 1.5vw, 16px);
+    color: ${({ theme }) => theme.COLORS.LIGHT_300};
   }
 
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    margin-left: 50%;
-
-    strong {
-      font-size: 40px;
-    }
-
-    p {
-      font-size: 16px;
-      font-weight: 200;
-    }
+    width: 50%;
   }
 `;
 
-export const DishSliderWrapper = styled.div`
-  width: 376px;
-  margin: 0 auto;
-  margin-bottom: 25px;
+export const DishSliderWrapper = styled.section`
+  margin-bottom: clamp(24px, 4vw, 48px);
 
   h2 {
     margin-bottom: 24px;
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: ${({ theme }) => theme.FONTS.POPPINS[400].fontFamily};
-    font-size: 22px;
-    font-weight: 400;
-  }
-
-  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    width: 1120px;
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(18px, 2.4vw, 32px);
+    font-weight: 500;
   }
 `;
 
-export const Main = styled.main`
-  width: 100%;
-  margin: 0 auto;
+export const RetryButton = styled.div`
+  width: 216px;
 `;

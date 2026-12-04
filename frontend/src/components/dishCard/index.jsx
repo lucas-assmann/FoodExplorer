@@ -1,17 +1,15 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { FiHeart, FiPenTool } from "react-icons/fi";
+import { Link, useNavigate } from "react-router-dom";
+import { FiPenTool } from "react-icons/fi";
 
 import { QuantityControl } from "../quantityControl";
 import { useAuth } from "../../hooks/auth";
 import { USER_ROLE } from "../../utils/roles";
 import { formatPrice, photoUrl } from "../../utils/format";
+import { Container } from "./styles";
 
-// O visual do card continua o do carrossel (components/swiper/styles.js).
-import { Container } from "../swiper/styles";
-
-// Cada card tem a sua própria quantidade. Antes, um único estado era
-// compartilhado por todos os cards da seção.
+// Card de um prato no carrossel. Cada card tem a sua própria quantidade.
+// O coração (favoritos) volta na Fase 6, quando existir no back.
 export function DishCard({ dish }) {
   const [quantity, setQuantity] = useState(1);
   const navigate = useNavigate();
@@ -21,37 +19,34 @@ export function DishCard({ dish }) {
 
   return (
     <Container>
-      {isAdmin ? (
+      {isAdmin && (
         <button
           type="button"
-          className="propriety"
+          className="edit"
           onClick={() => navigate(`/dishes/update/${dish.id}`)}
           aria-label={`Editar ${dish.name}`}
         >
-          <FiPenTool size={24} />
+          <FiPenTool />
         </button>
-      ) : (
-        <div className="propriety"><FiHeart size={24} /></div>
       )}
 
-      <img
-        style={{ cursor: "pointer" }}
-        onClick={() => navigate(`/dishes/${dish.id}`)}
-        src={photoUrl(dish.photo)}
-        alt={dish.name}
-      />
-      <h2>{dish.name}</h2>
-      <span className="description">{dish.description}</span>
-      <p>{formatPrice(dish.price)}</p>
+      <Link to={`/dishes/${dish.id}`} className="open">
+        <img src={photoUrl(dish.photo)} alt={dish.name} loading="lazy" />
+        <h3>{dish.name}</h3>
+      </Link>
+
+      {dish.description && <p className="description">{dish.description}</p>}
+
+      <strong className="price">{formatPrice(dish.price)}</strong>
 
       {!isAdmin && (
-        <div className="select">
+        <div className="actions">
           <QuantityControl
             quantity={quantity}
             onIncrease={() => setQuantity(prev => prev + 1)}
             onDecrease={() => setQuantity(prev => (prev > 1 ? prev - 1 : 1))}
           />
-          <button type="button" className="button-add">Incluir</button>
+          <button type="button" className="include">incluir</button>
         </div>
       )}
     </Container>
