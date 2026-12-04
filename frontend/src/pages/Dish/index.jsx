@@ -6,6 +6,9 @@ import { api } from "../../services/api";
 import { formatPrice, photoUrl } from "../../utils/format";
 import { getErrorMessage } from "../../utils/errors";
 import { useAuth } from "../../hooks/auth";
+import { useCart } from "../../hooks/cart";
+import { useToast } from "../../hooks/toast";
+import { MAX_QUANTITY } from "../../providers/CartProvider";
 import { USER_ROLE } from "../../utils/roles";
 
 import { Footer } from "../../components/footer";
@@ -32,6 +35,8 @@ export function Dish() {
   const navigate = useNavigate();
   const { id } = useParams();
   const { user } = useAuth();
+  const cart = useCart();
+  const toast = useToast();
 
   useEffect(() => {
     let ignore = false;
@@ -58,7 +63,13 @@ export function Dish() {
     };
   }, [id]);
 
-  const handleIncrease = () => setQuantity(prev => prev + 1);
+  const handleIncrease = () => setQuantity(prev => Math.min(MAX_QUANTITY, prev + 1));
+
+  function handleInclude() {
+    cart.add(dish, quantity);
+    toast.success(`${quantity}× ${dish.name} no pedido.`);
+    setQuantity(1);
+  }
   const handleDecrease = () => setQuantity(prev => (prev > 1 ? prev - 1 : 1));
 
   return (
@@ -103,10 +114,12 @@ export function Dish() {
                     className="mobile"
                     icon={FiClipboard}
                     title={`pedir ∙ ${formatPrice(dish.price * quantity)}`}
+                    onClick={handleInclude}
                   />
                   <Button
                     className="desktop"
                     title={`incluir ∙ ${formatPrice(dish.price * quantity)}`}
+                    onClick={handleInclude}
                   />
                 </Details>
               )}

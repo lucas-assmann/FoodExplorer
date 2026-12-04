@@ -9,6 +9,7 @@ import { DesktopContainer, MobileContainer, Logo, IconButton, Search } from "./s
 import { Button } from "../button";
 import { SearchResults } from "../searchResults";
 import { useAuth } from "../../hooks/auth";
+import { useCart } from "../../hooks/cart";
 import { useDishSearch } from "../../hooks/useDishSearch";
 import { USER_ROLE } from "../../utils/roles";
 
@@ -26,6 +27,7 @@ function HeaderLogo({ isAdmin }) {
 function MobileHeader() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { count } = useCart();
   const isAdmin = user.role === USER_ROLE.ADMIN;
 
   return (
@@ -39,9 +41,14 @@ function MobileHeader() {
       {isAdmin ? (
         <span className="spacer" />
       ) : (
-        <IconButton type="button" className="receipt" aria-label="Pedidos (0)">
+        <IconButton
+          type="button"
+          className="receipt"
+          onClick={() => navigate("/cart")}
+          aria-label={`Meu pedido, ${count} ${count === 1 ? "item" : "itens"}`}
+        >
           <CiReceipt />
-          <span className="badge">0</span>
+          <span className="badge">{count}</span>
         </IconButton>
       )}
     </MobileContainer>
@@ -50,6 +57,7 @@ function MobileHeader() {
 
 function DesktopHeader() {
   const { user, signOut } = useAuth();
+  const { count } = useCart();
   const navigate = useNavigate();
   const isAdmin = user.role === USER_ROLE.ADMIN;
 
@@ -87,7 +95,7 @@ function DesktopHeader() {
           {isAdmin ? (
             <Button title="Novo prato" onClick={() => navigate("/new")} />
           ) : (
-            <Button title="Pedidos (0)" icon={CiReceipt} />
+            <Button title={`Pedidos (${count})`} icon={CiReceipt} onClick={() => navigate("/cart")} />
           )}
         </div>
 

@@ -4,8 +4,11 @@ import { FiPenTool } from "react-icons/fi";
 
 import { QuantityControl } from "../quantityControl";
 import { useAuth } from "../../hooks/auth";
+import { useCart } from "../../hooks/cart";
+import { useToast } from "../../hooks/toast";
 import { USER_ROLE } from "../../utils/roles";
 import { formatPrice, photoUrl } from "../../utils/format";
+import { MAX_QUANTITY } from "../../providers/CartProvider";
 import { Container } from "./styles";
 
 // Card de um prato no carrossel. Cada card tem a sua própria quantidade.
@@ -14,8 +17,16 @@ export function DishCard({ dish }) {
   const [quantity, setQuantity] = useState(1);
   const navigate = useNavigate();
   const { user } = useAuth();
+  const cart = useCart();
+  const toast = useToast();
 
   const isAdmin = user.role === USER_ROLE.ADMIN;
+
+  function handleInclude() {
+    cart.add(dish, quantity);
+    toast.success(`${quantity}× ${dish.name} no pedido.`);
+    setQuantity(1);
+  }
 
   return (
     <Container>
@@ -43,10 +54,10 @@ export function DishCard({ dish }) {
         <div className="actions">
           <QuantityControl
             quantity={quantity}
-            onIncrease={() => setQuantity(prev => prev + 1)}
+            onIncrease={() => setQuantity(prev => Math.min(MAX_QUANTITY, prev + 1))}
             onDecrease={() => setQuantity(prev => (prev > 1 ? prev - 1 : 1))}
           />
-          <button type="button" className="include">incluir</button>
+          <button type="button" className="include" onClick={handleInclude}>incluir</button>
         </div>
       )}
     </Container>
