@@ -5,6 +5,7 @@ const sessionsRoutes = require("./sessions.routes");
 const dishesRoutes = require("./dishes.routes");
 const categoriesRoutes = require("./categories.routes");
 const favoritesRoutes = require("./favorites.routes");
+const ordersRoutes = require("./orders.routes");
 
 const routes = Router();
 
@@ -13,5 +14,6 @@ routes.use("/sessions", sessionsRoutes);
 routes.use("/dishes", dishesRoutes);
 routes.use("/categories", categoriesRoutes);
 routes.use("/favorites", favoritesRoutes);
+routes.use("/orders", ordersRoutes);
 
 module.exports = routes;
