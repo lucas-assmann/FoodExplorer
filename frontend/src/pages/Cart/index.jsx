@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { FiTrash2, FiCheckCircle } from "react-icons/fi";
+import { FiTrash2 } from "react-icons/fi";
 
 import { api } from "../../services/api";
 import { useCart } from "../../hooks/cart";
 import { useToast } from "../../hooks/toast";
 import { formatPrice, photoUrl } from "../../utils/format";
-import { orderCode } from "../../utils/orders";
 import { getErrorMessage } from "../../utils/errors";
 import { describeCartChanges } from "../../utils/cartChanges";
 
@@ -20,7 +19,8 @@ import { QuantityControl } from "../../components/quantityControl";
 import { MAX_QUANTITY } from "../../providers/CartProvider";
 
 import { Payment } from "./Payment";
-import { Container, Columns, Title, Notice, List, Item, Summary, Approved } from "./styles";
+import { Container, Columns, Title, Notice, List, Item, Summary } from "./styles";
+import { Approved } from "./Approved";
 
 // Tempo do "Processando o pagamento…", só para a simulação parecer um pagamento.
 const SIMULATED_PAYMENT_MS = 1200;
@@ -71,8 +71,10 @@ export function Cart() {
         items: items.map(({ dish_id, quantity }) => ({ dish_id, quantity })),
       });
 
+      // O pedido não guarda foto: leva as do carrinho para o comprovante.
+      const photos = Object.fromEntries(items.map(item => [item.dish_id, item.photo]));
       clear();
-      setPlacedOrder(data);
+      setPlacedOrder({ ...data, photos });
     } catch (error) {
       toast.error(getErrorMessage(error, "Não foi possível enviar o pedido. Tente de novo."));
     } finally {
@@ -84,16 +86,7 @@ export function Cart() {
   function renderContent() {
     if (placedOrder) {
       return (
-        <Approved role="status">
-          <FiCheckCircle aria-hidden="true" />
-          <h1>Pagamento aprovado!</h1>
-          <p>
-            O pedido {orderCode(placedOrder.id)} foi enviado para a cozinha.
-            Total: {formatPrice(placedOrder.total)}.
-          </p>
-          <Link to="/orders">Acompanhar o pedido</Link>
-          <Link to="/">Voltar ao cardápio</Link>
-        </Approved>
+        <Approved order={placedOrder} photos={placedOrder.photos} />
       );
     }
 

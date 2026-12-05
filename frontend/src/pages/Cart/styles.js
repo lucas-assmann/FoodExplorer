@@ -189,32 +189,3 @@ export const Columns = styled.div`
     }
   }
 `;
-
-export const Approved = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 48px 0;
-  text-align: center;
-
-  > svg {
-    width: 96px;
-    height: 96px;
-    color: ${({ theme }) => theme.COLORS.MINT_100};
-  }
-
-  h1 {
-    color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(24px, 3vw, 32px);
-  }
-
-  p {
-    max-width: 480px;
-    color: ${({ theme }) => theme.COLORS.LIGHT_400};
-    font-family: var(--font-text);
-    font-size: 18px;
-  }
-`;
