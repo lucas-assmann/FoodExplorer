@@ -19,6 +19,41 @@ const as = (req, token) => req.set("Authorization", `Bearer ${token}`);
 const placeOrder = (items, token = userToken) => as(request.post("/orders"), token).send({ items });
 
 describe("POST /orders", () => {
+  test("recusa pedido de quem não tem endereço com 400", async () => {
+    const semEndereco = await createUser({ profile: false });
+    const session = await request.post("/sessions").send({ email: semEndereco.email, password: semEndereco.password });
+
+    const response = await placeOrder([{ dish_id: bolo, quantity: 1 }], session.body.token);
+
+    expect(response.status).toBe(400);
+    expect(response.body.message).toBe("Cadastre um endereço de entrega antes de fazer o pedido.");
+    expect(await knex("orders").count("* as total").first()).toEqual({ total: 0 });
+  });
+
+  test("guarda uma cópia do endereço e do telefone de entrega", async () => {
+    const response = await placeOrder([{ dish_id: bolo, quantity: 1 }]);
+
+    expect(response.status).toBe(201);
+    expect(response.body).toMatchObject({
+      delivery_address: "Avenida Paulista, 1000, Bela Vista, São Paulo/SP, CEP 01310-100",
+      delivery_phone: "11912345678",
+    });
+  });
+
+  test("mudar o endereço depois não altera o pedido antigo", async () => {
+    const order = await placeOrder([{ dish_id: bolo, quantity: 1 }]);
+
+    await as(request.put("/users/me"), userToken).send({
+      name: "Quem Pediu",
+      address: { cep: "20000-000", street: "Rua Nova", number: "5", neighborhood: "Centro", city: "Rio de Janeiro", state: "RJ" },
+    });
+
+    const list = await as(request.get("/orders"), userToken);
+    const same = list.body.find(item => item.id === order.body.id);
+
+    expect(same.delivery_address).toBe("Avenida Paulista, 1000, Bela Vista, São Paulo/SP, CEP 01310-100");
+  });
+
   test("cria o pedido pendente com o total calculado pelo banco", async () => {
     const response = await placeOrder([
       { dish_id: bolo, quantity: 2 },

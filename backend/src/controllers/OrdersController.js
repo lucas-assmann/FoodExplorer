@@ -2,6 +2,7 @@ const { requireId } = require("../utils/validation");
 const { parseOrderItems } = require("../validators/orderValidator");
 const OrdersRepository = require("../repositories/OrdersRepository");
 const DishesRepository = require("../repositories/DishesRepository");
+const UsersRepository = require("../repositories/UsersRepository");
 const OrderCreateService = require("../services/OrderCreateService");
 const OrderQuoteService = require("../services/OrderQuoteService");
 const OrderStatusUpdateService = require("../services/OrderStatusUpdateService");
@@ -10,7 +11,11 @@ class OrdersController {
   async create(request, response) {
     const items = parseOrderItems(request.body.items);
 
-    const orderCreateService = new OrderCreateService(new OrdersRepository(), new DishesRepository());
+    const orderCreateService = new OrderCreateService(
+      new OrdersRepository(),
+      new DishesRepository(),
+      new UsersRepository()
+    );
     const order = await orderCreateService.execute({ user_id: request.user.id, items });
 
     return response.status(201).json(order);

@@ -4,9 +4,9 @@ const ORDER_COLUMNS = ["orders.*", "users.name as user_name"];
 
 class OrdersRepository {
   // Pedido e itens entram juntos ou não entram.
-  async create({ user_id, total, items }) {
+  async create({ user_id, total, delivery_address, delivery_phone, items }) {
     return knex.transaction(async trx => {
-      const [id] = await trx("orders").insert({ user_id, total });
+      const [id] = await trx("orders").insert({ user_id, total, delivery_address, delivery_phone });
 
       await trx("order_items").insert(items.map(item => ({ ...item, order_id: id })));
 
