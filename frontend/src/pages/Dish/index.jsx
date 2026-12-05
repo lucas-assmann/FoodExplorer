@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { FiClipboard, FiPlus, FiMinus } from "react-icons/fi";
+import { FiClipboard } from "react-icons/fi";
 
 import { api } from "../../services/api";
 import { formatPrice, photoUrl } from "../../utils/format";
@@ -8,7 +8,6 @@ import { getErrorMessage } from "../../utils/errors";
 import { useAuth } from "../../hooks/auth";
 import { useCart } from "../../hooks/cart";
 import { useCategories } from "../../hooks/useCategories";
-import { MAX_QUANTITY } from "../../providers/CartProvider";
 import { USER_ROLE } from "../../utils/roles";
 
 import { Footer } from "../../components/footer";
@@ -17,18 +16,20 @@ import { Button } from "../../components/button";
 import { StatusMessage } from "../../components/statusMessage";
 import { PageContainer } from "../../components/pageContainer";
 import { BackButton } from "../../components/backButton";
+import { DishSlider } from "../../components/swiper";
 
 import {
   Container,
   Content,
   IngredientsSection,
   Details,
-  QuantityControl
+  Related
 } from "./styles";
 
 export function Dish() {
-  const [quantity, setQuantity] = useState(1);
   const [dish, setDish] = useState(null);
+  // Outros pratos da mesma categoria, para o carrossel embaixo.
+  const [related, setRelated] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -43,6 +44,8 @@ export function Dish() {
 
     setLoading(true);
     setError(null);
+    // Ao trocar de prato pelo carrossel, a página volta ao topo.
+    window.scrollTo({ top: 0 });
 
     api.get(`/dishes/${id}`)
       .then(response => {
@@ -63,14 +66,34 @@ export function Dish() {
     };
   }, [id]);
 
-  const handleIncrease = () => setQuantity(prev => Math.min(MAX_QUANTITY, prev + 1));
+  // Carrossel: busca a lista de pratos e fica com os da mesma categoria.
+  // Se falhar, a página só fica sem o carrossel.
+  useEffect(() => {
+    if (!dish) return undefined;
 
+    let ignore = false;
+
+    api.get("/dishes")
+      .then(response => {
+        if (ignore) return;
+        setRelated(response.data.filter(item =>
+          item.category_id === dish.category_id && item.id !== dish.id
+        ));
+      })
+      .catch(() => {
+        if (!ignore) setRelated([]);
+      });
+
+    return () => {
+      ignore = true;
+    };
+  }, [dish]);
+
+  // Põe 1 unidade e abre a sacola, onde a quantidade se ajusta.
   function handleInclude() {
-    cart.add(dish, quantity);
+    cart.add(dish, 1);
     cart.open();
-    setQuantity(1);
   }
-  const handleDecrease = () => setQuantity(prev => (prev > 1 ? prev - 1 : 1));
 
   const category = dish && categories.find(item => item.id === dish.category_id);
 
@@ -102,25 +125,15 @@ export function Dish() {
 
               {user.role === USER_ROLE.USER && (
                 <Details>
-                  <QuantityControl>
-                    <button type="button" onClick={handleDecrease} aria-label="Diminuir quantidade">
-                      <FiMinus />
-                    </button>
-                    <span>{quantity}</span>
-                    <button type="button" onClick={handleIncrease} aria-label="Aumentar quantidade">
-                      <FiPlus />
-                    </button>
-                  </QuantityControl>
-
                   <Button
                     className="mobile"
                     icon={FiClipboard}
-                    title={`Pedir · ${formatPrice(dish.price * quantity)}`}
+                    title={`Pedir · ${formatPrice(dish.price)}`}
                     onClick={handleInclude}
                   />
                   <Button
                     className="desktop"
-                    title={`Incluir · ${formatPrice(dish.price * quantity)}`}
+                    title={`Incluir · ${formatPrice(dish.price)}`}
                     onClick={handleInclude}
                   />
                 </Details>
@@ -135,6 +148,12 @@ export function Dish() {
               )}
             </div>
           </Content>
+        )}
+
+        {!loading && !error && dish && related.length > 0 && (
+          <Related>
+            <DishSlider title={`Mais em ${category?.name ?? "pratos"}`} dishes={related} />
+          </Related>
         )}
       </PageContainer>
       <Footer />

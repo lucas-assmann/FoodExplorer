@@ -109,7 +109,7 @@ export const Details = styled.div`
 
   > button {
     flex: 1;
-    max-width: 240px;
+    max-width: 360px;
     height: 48px;
   }
 
@@ -136,34 +136,9 @@ export const Details = styled.div`
   }
 `;
 
-export const QuantityControl = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-shrink: 0;
-
-  button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    background: none;
-    border: none;
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
-
-    svg {
-      width: 24px;
-      height: 24px;
-    }
-  }
-
-  span {
-    min-width: 28px;
-    text-align: center;
-    color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: var(--font-text);
-    font-weight: 600;
-    font-size: 20px;
-  }
+// Carrossel "Mais em <categoria>", separado do prato por uma linha.
+export const Related = styled.section`
+  margin-bottom: 48px;
+  padding-top: 32px;
+  border-top: 1px solid ${({ theme }) => theme.COLORS.DARK_1000};
 `;
