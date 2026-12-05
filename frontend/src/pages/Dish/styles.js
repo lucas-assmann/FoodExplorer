@@ -38,19 +38,19 @@ export const Content = styled.section`
 
   h1 {
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: var(--font-text);
-    font-weight: 500;
-    font-size: clamp(27px, 4vw, 40px);
-    line-height: 1.2;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(32px, 4.5vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
 
   p {
-    max-width: 640px;
-    color: ${({ theme }) => theme.COLORS.LIGHT_300};
+    max-width: 52ch;
+    color: ${({ theme }) => theme.COLORS.LIGHT_400};
     font-family: var(--font-text);
-    font-weight: 300;
-    font-size: clamp(16px, 2vw, 24px);
-    line-height: 1.4;
+    font-size: clamp(16px, 1.6vw, 18px);
+    line-height: 1.6;
   }
 
   .edit {
@@ -83,16 +83,16 @@ export const IngredientsSection = styled.div`
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px 16px;
+  gap: 8px;
 
+  /* Pílulas com contorno. */
   span {
-    padding: 4px 10px;
-    border-radius: 5px;
-    background-color: ${({ theme }) => theme.COLORS.DARK_1000};
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
+    padding: 5px 14px;
+    border: 1px solid ${({ theme }) => theme.COLORS.DARK_1100};
+    border-radius: 999px;
+    color: ${({ theme }) => theme.COLORS.LIGHT_400};
     font-family: var(--font-text);
     font-size: 14px;
-    font-weight: 500;
   }
 
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
@@ -123,6 +123,7 @@ export const Details = styled.div`
 
     > button {
       flex: 0 0 auto;
+      padding-inline: 28px;
     }
 
     .mobile {
@@ -162,7 +163,7 @@ export const QuantityControl = styled.div`
     text-align: center;
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
     font-family: var(--font-text);
-    font-weight: 700;
-    font-size: 22px;
+    font-weight: 600;
+    font-size: 20px;
   }
 `;

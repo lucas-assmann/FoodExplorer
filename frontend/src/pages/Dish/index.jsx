@@ -7,6 +7,7 @@ import { formatPrice, photoUrl } from "../../utils/format";
 import { getErrorMessage } from "../../utils/errors";
 import { useAuth } from "../../hooks/auth";
 import { useCart } from "../../hooks/cart";
+import { useCategories } from "../../hooks/useCategories";
 import { useToast } from "../../hooks/toast";
 import { MAX_QUANTITY } from "../../providers/CartProvider";
 import { USER_ROLE } from "../../utils/roles";
@@ -37,6 +38,7 @@ export function Dish() {
   const { user } = useAuth();
   const cart = useCart();
   const toast = useToast();
+  const { categories } = useCategories();
 
   useEffect(() => {
     let ignore = false;
@@ -72,11 +74,13 @@ export function Dish() {
   }
   const handleDecrease = () => setQuantity(prev => (prev > 1 ? prev - 1 : 1));
 
+  const category = dish && categories.find(item => item.id === dish.category_id);
+
   return (
     <Container>
       <Header />
       <PageContainer>
-        <BackButton />
+        <BackButton label="Cardápio" current={category?.name} />
 
         {loading && <StatusMessage role="status">Carregando...</StatusMessage>}
 
@@ -113,12 +117,12 @@ export function Dish() {
                   <Button
                     className="mobile"
                     icon={FiClipboard}
-                    title={`pedir ∙ ${formatPrice(dish.price * quantity)}`}
+                    title={`Pedir · ${formatPrice(dish.price * quantity)}`}
                     onClick={handleInclude}
                   />
                   <Button
                     className="desktop"
-                    title={`incluir ∙ ${formatPrice(dish.price * quantity)}`}
+                    title={`Incluir · ${formatPrice(dish.price * quantity)}`}
                     onClick={handleInclude}
                   />
                 </Details>
