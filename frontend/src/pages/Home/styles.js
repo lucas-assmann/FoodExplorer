@@ -7,25 +7,28 @@ export const Container = styled.div`
   min-height: 100vh;
 `;
 
-// Faixa escura com a imagem "saindo" pela esquerda, como no layout original.
+// Painel com os macarons "saindo" pela esquerda, como no layout original,
+// com cantos arredondados e contorno fino (Fase 7, opção B do banner).
+// No celular o painel fica mais alto, para o texto não ficar espremido.
 export const Banner = styled.section`
   position: relative;
   display: flex;
   align-items: center;
 
-  height: clamp(120px, 24vw, 260px);
-  margin-top: clamp(44px, 12vw, 164px);
+  height: clamp(176px, 26vw, 280px);
+  margin-top: clamp(56px, 12vw, 140px);
   margin-bottom: clamp(40px, 6vw, 62px);
 
-  border-radius: 3px;
+  border: 1px solid ${({ theme }) => theme.COLORS.DARK_1100};
+  border-radius: clamp(18px, 2vw, 24px);
   background-color: ${({ theme }) => theme.COLORS.DARK_700};
 
   > img {
     position: absolute;
-    left: clamp(-70px, -5vw, -24px);
+    left: clamp(-24px, -2vw, -12px);
     bottom: 0;
 
-    width: clamp(160px, 48%, 540px);
+    width: clamp(170px, 46%, 540px);
     height: auto;
     aspect-ratio: 191 / 149;
     object-fit: cover;
@@ -35,23 +38,24 @@ export const Banner = styled.section`
 `;
 
 export const Content = styled.div`
-  width: 56%;
+  width: 52%;
   margin-left: auto;
-  padding-right: clamp(12px, 4vw, 64px);
+  padding-right: clamp(14px, 4vw, 56px);
 
   h1 {
     font-family: var(--font-display);
     font-weight: 400;
     letter-spacing: -0.02em;
-    font-size: clamp(18px, 3.6vw, 40px);
-    line-height: 1.2;
-    color: ${({ theme }) => theme.COLORS.LIGHT_300};
+    font-size: clamp(26px, 4.4vw, 56px);
+    line-height: 1.05;
+    color: ${({ theme }) => theme.COLORS.LIGHT_100};
   }
 
   p {
-    margin-top: 4px;
+    margin-top: clamp(6px, 1vw, 10px);
     font-family: var(--font-text);
-    font-size: clamp(12px, 1.5vw, 16px);
+    font-size: clamp(13px, 1.4vw, 17px);
+    line-height: 1.4;
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
   }
 
