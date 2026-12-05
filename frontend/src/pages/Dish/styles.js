@@ -2,183 +2,143 @@ import styled from "styled-components";
 import { DEVICE_BREAKPOINTS } from "../../styles/deviceBreakpoints";
 
 export const Container = styled.div`
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  min-height: 100vh;
-
-  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    width: 100%;
-    margin: 0 auto;
-  }
-`;
-
-export const Section = styled.div`
-  place-items: center; 
-  padding: 0rem 3.5rem 2rem;
-`;
-
-
-export const Back = styled.button`
   display: flex;
-  background: transparent;
-  border: none;
-  color: ${({ theme }) => theme.COLORS.LIGHT_300};
-  font-family: ${({ theme }) => theme.FONTS.POPPINS[300].regular.fontFamily};
-  margin-top: 36px;
-  font-size: 24px;
-  margin-bottom: 16px;
-  justify-self: start;
-  align-items: center;
+  flex-direction: column;
+  min-height: 100vh;
 `;
 
-
-export const Content = styled.div`
+// Uma coluna no celular; foto à esquerda e informações à direita a partir de 1024px.
+export const Content = styled.section`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 48px;
   text-align: center;
-  max-width: 1368px;
 
-  .edit {
-    margin-top: 24px; 
-    margin: 24px auto;
+  .image {
+    width: min(264px, 70vw);
+    flex-shrink: 0;
   }
 
-  h2 {
-    margin-top: 16px;
-    font-family: ${({ theme }) => theme.FONTS.POPPINS[300].regular.fontFamily};
+  .image img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .informations {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  h1 {
+    color: ${({ theme }) => theme.COLORS.LIGHT_300};
+    font-family: var(--font-display);
     font-weight: 400;
-    font-size: 27px;
+    font-size: clamp(32px, 4.5vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
 
   p {
-    margin-top: 16px;
-    font-weight: 300;
-    width: 100%;
+    max-width: 52ch;
+    color: ${({ theme }) => theme.COLORS.LIGHT_400};
+    font-family: var(--font-text);
+    font-size: clamp(16px, 1.6vw, 18px);
+    line-height: 1.6;
   }
 
-  img {
-    width: 264px;
-    height: 264px;
-    margin: 0 auto;
+  .edit {
+    width: 100%;
+    max-width: 316px;
   }
 
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    display: flex;
-    height: 390px;
-    gap: 47px;
-    margin: 0 auto;
-    justify-content: center;
+    flex-direction: row;
     align-items: center;
-    margin-top: 42px;
+    gap: 48px;
+    margin-top: 24px;
+    text-align: left;
+
+    .image {
+      width: min(390px, 36vw);
+    }
+
+    .informations {
+      align-items: flex-start;
+    }
 
     .edit {
-      margin: 24px 0 0 0;
-    }
-
-    img {
-      width: 390px;
-      height: 390px;
-    }
-
-    h2 {
-      text-align: left;
-      font-size: 40px;
-    }
-
-    p {
-      text-align: left;
-      font-size: 24px;
+      width: 160px;
     }
   }
 `;
 
 export const IngredientsSection = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 
+  /* Pílulas com contorno. */
   span {
-    background-color: ${({ theme }) => theme.COLORS.DARK_1000};
-    font-family: ${({ theme }) => theme.FONTS.POPPINS[100].fontFamily};
-    border-radius: 5px;
-    padding: 4px 8px;
+    padding: 5px 14px;
+    border: 1px solid ${({ theme }) => theme.COLORS.DARK_1100};
+    border-radius: 999px;
+    color: ${({ theme }) => theme.COLORS.LIGHT_400};
+    font-family: var(--font-text);
     font-size: 14px;
   }
 
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    display: flex;
-
-    height: 32px;
-    text-align: center;
+    justify-content: flex-start;
   }
 `;
 
 export const Details = styled.div`
   display: flex;
-  margin-top: 48px;
-  height: 38px;
   align-items: center;
+  justify-content: center;
+  gap: 16px;
   width: 100%;
 
-  justify-content: space-around;
-
-  Button {
-    height: 38px;
-    max-width: 188px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
+  > button {
+    flex: 1;
+    max-width: 360px;
+    height: 48px;
   }
 
   .desktop {
     display: none;
   }
 
-  .mobile {
-    display: flex;
-  }
-
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    justify-content: start;
-    gap: 30px;
-    
+    justify-content: flex-start;
+    gap: 32px;
+
+    > button {
+      flex: 0 0 auto;
+      padding-inline: 28px;
+    }
+
     .mobile {
       display: none;
     }
+
     .desktop {
       display: flex;
-      height: 48px;
-      width: 162px;
     }
   }
 `;
 
-
-export const QuantityControl = styled.div`
-  display: flex;
-  align-items: center;
-  height: 38px;
-  justify-content: space-between;
-  width: 112px;
-
-  button {
-    background: none;
-    border: none;
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    cursor: pointer;
-    transition: transform 0.2s;
-    width: 27px;
-    height: 27px;
-
-    &:hover {
-      transform: scale(1.1);
-    }
-  }
-
-  span {
-    font-size: 22px;
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    text-align: center;
-    font-family: ${({ theme }) => theme.FONTS.POPPINS[300].regular.fontFamily};
-  }
+// Carrossel "Mais em <categoria>", separado do prato por uma linha.
+export const Related = styled.section`
+  margin-bottom: 48px;
+  padding-top: 32px;
+  border-top: 1px solid ${({ theme }) => theme.COLORS.DARK_1000};
 `;

@@ -1,35 +1,33 @@
 import styled from "styled-components";
 import { DEVICE_BREAKPOINTS } from "../../styles/deviceBreakpoints";
 
+// Ocupa a largura do contêiner; quem precisar de outra largura define no pai.
 export const Container = styled.button`
-  width: 316px;
+  width: 100%;
+  height: 56px;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
   background-color: ${({ theme }) => theme.COLORS.TOMATO_100};
   color: ${({ theme }) => theme.COLORS.LIGHT_100};
-  font-family: ${({ theme }) => theme.FONTS.POPPINS[100].fontFamily};
+  font-family: var(--font-text);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
 
-  height: 56px;
   border: 0;
-  padding: 0 16px;
-  border-radius: 5px;
-  font-weight: 400;
-  align-items: center;
-  display: flex;
-  justify-content: center;
-
-  font-size: 14px;
+  border-radius: 999px;
 
   &:disabled {
-    opacity: 1;
     filter: grayscale(0.7) brightness(1.3);
     cursor: not-allowed;
   }
 
-  &:danger {
-    background-color: ${({ theme }) => theme.COLORS.DARK_800};
-  }
-
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    width: 216px;
     height: 48px;
   }
 `;

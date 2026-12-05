@@ -1,24 +1,32 @@
-import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
-import { FiArrowLeft, FiUpload } from "react-icons/fi";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { api } from "../../services/api";
+import { useToast } from "../../hooks/toast";
+import { useCategories } from "../../hooks/useCategories";
+import { getErrorMessage } from "../../utils/errors";
+import { photoUrl } from "../../utils/format";
 
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
+import { PageContainer } from "../../components/pageContainer";
+import { BackButton } from "../../components/backButton";
+import { PhotoField } from "../../components/photoField";
 import { Input } from "../../components/input";
 import { Textarea } from "../../components/textArea";
 import { Button } from "../../components/button";
 import { CustomSelect } from "../../components/select";
 import { IngredientsItem } from "../../components/ingredientsItem";
-import { useNavigate } from "react-router-dom";
+import { StatusMessage } from "../../components/statusMessage";
+import { ConfirmDialog } from "../../components/confirmDialog";
 
-import { Container, Back, Form, Photo, Section, IngredientsTags } from "./styles";
+import { Container, Form, Section, IngredientsTags } from "./styles";
 
 export function Update() {
   const { id } = useParams();
-
-  const { navigate } = useNavigate();
+  const navigate = useNavigate();
+  const toast = useToast();
+  const { categories } = useCategories();
 
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
@@ -26,38 +34,43 @@ export function Update() {
   const [category, setCategory] = useState("");
   const [ingredients, setIngredients] = useState([]);
   const [newIngredient, setNewIngredient] = useState("");
+  const [currentPhoto, setCurrentPhoto] = useState(null);
   const [photoFile, setPhotoFile] = useState(null);
-  const [photoPreview, setPhotoPreview] = useState(null);
 
-  const categoryMap = {
-    pratos: 1,
-    bebidas: 2,
-    sobremesas: 3,
-  };
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
+  const [saving, setSaving] = useState(false);
+  // Trava imediata contra duplo clique: o estado `saving` só muda no próximo render.
+  const submitting = useRef(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    async function fetchDish() {
-      try {
-        const response = await api.get(`/dishes/${id}`);
-        const dish = response.data;
+    let ignore = false;
 
+    api.get(`/dishes/${id}`)
+      .then(({ data: dish }) => {
+        if (ignore) return;
         setName(dish.name);
-        setPrice(dish.price);
-        setDescription(dish.description);
+        setPrice(String(dish.price));
+        setDescription(dish.description ?? "");
         setCategory(dish.category_id);
+        setIngredients(dish.ingredients.map(ing => ing.name));
+        setCurrentPhoto(dish.photo);
+      })
+      .catch(err => {
+        if (ignore) return;
+        setLoadError(err.response?.status === 404
+          ? "Prato não encontrado."
+          : getErrorMessage(err, "Não foi possível carregar o prato."));
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
 
-        const ingredientNames = dish.ingredients.map(ing => ing.name);
-        setIngredients(ingredientNames);
-
-        if (dish.photo) {
-          setPhotoPreview(`${api.defaults.baseURL}/files/${dish.photo}`);
-        }
-      } catch (error) {
-        console.error("Erro ao buscar prato:", error);
-      }
-    }
-
-    fetchDish();
+    return () => {
+      ignore = true;
+    };
   }, [id]);
 
   function handleAddIngredient() {
@@ -68,156 +81,172 @@ export function Update() {
     }
   }
 
-  async function handleDelete(dishId) {
-  const confirmDelete = window.confirm("Tem certeza que deseja excluir este prato?");
-  if (!confirmDelete) return;
-
-  try {
-    await api.delete(`/dishes/${dishId}`);
-    alert("Prato excluído com sucesso!");
-    navigate("/");
-  } catch (error) {
-    console.log(error)
-  }
-  }
-
-
   function handleRemoveIngredient(ingredientToRemove) {
     setIngredients(ingredients.filter(ing => ing !== ingredientToRemove));
   }
 
-  function handlePhotoChange(event) {
-    const file = event.target.files[0];
-    if (file) {
-      setPhotoFile(file);
-      setPhotoPreview(URL.createObjectURL(file));
+  const closeConfirm = useCallback(() => {
+    if (!deleting) setConfirmOpen(false);
+  }, [deleting]);
+
+  async function handleDelete() {
+    setDeleting(true);
+
+    try {
+      await api.delete(`/dishes/${id}`);
+      toast.success("Prato excluído.");
+      navigate("/");
+    } catch (error) {
+      toast.error(getErrorMessage(error, "Não foi possível excluir o prato."));
+      setDeleting(false);
+      setConfirmOpen(false);
     }
   }
 
-  async function handleUpdate() {
-    if (!name || !price || !category || ingredients.length === 0) {
-      return alert("Preencha todos os campos.");
+  async function handleUpdate(event) {
+    event?.preventDefault();
+
+    if (submitting.current) return;
+
+    if (!name.trim() || !price || !category || ingredients.length === 0) {
+      return toast.error("Preencha nome, categoria, ingredientes e preço.");
     }
 
+    submitting.current = true;
+    setSaving(true);
+
     try {
-      const updatedDish = {
+      await api.put(`/dishes/${id}`, {
         name,
         price,
         description,
-        category_id: categoryMap[category],
+        category_id: category,
         ingredients,
-      };
-
-      await api.put(`/dishes/${id}`, updatedDish);
+      });
 
       if (photoFile) {
         const formData = new FormData();
         formData.append("photo", photoFile);
-
-        await api.patch(`/dishes/photo/${id}`, formData, {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        });
+        await api.patch(`/dishes/photo/${id}`, formData);
       }
 
-      alert("Prato atualizado com sucesso!");
+      toast.success("Prato atualizado!");
+      navigate(`/dishes/${id}`);
     } catch (error) {
-      alert("Erro ao atualizar prato.");
-      console.error(error);
+      toast.error(getErrorMessage(error, "Não foi possível atualizar o prato."));
+      submitting.current = false;
+      setSaving(false);
     }
   }
 
   return (
     <Container>
       <Header />
-      <Back onClick={() => navigate(-1)}>
-        <FiArrowLeft size={24} style={{ marginRight: 8 }} />
-        voltar
-      </Back>
 
-      <Form>
-        <h1>Editar prato</h1>
+      <PageContainer>
+        <BackButton />
 
-        <div className="line-one">
-          <Photo>
-            <label htmlFor="photo-upload" className="label-file">
-              Imagem do prato
-            </label>
-            <div>
-              {photoPreview && <img src={photoPreview} alt="Preview do prato" style={{ maxWidth: 150, borderRadius: 8, display: "none" }} />}
-              <label htmlFor="photo-upload" className="UploadImage">
-                <FiUpload size={20} />
-                Selecione imagem
-              </label>
-              <input
-                id="photo-upload"
-                type="file"
-                accept="image/*"
-                onChange={handlePhotoChange}
-                style={{ display: "none" }}
+        {loading && <StatusMessage role="status">Carregando...</StatusMessage>}
+
+        {!loading && loadError && <StatusMessage role="alert">{loadError}</StatusMessage>}
+
+        {!loading && !loadError && (
+          <Form onSubmit={handleUpdate} noValidate>
+            <h1>Editar prato</h1>
+
+            <div className="line-one">
+              <PhotoField
+                id="photo"
+                file={photoFile}
+                currentUrl={currentPhoto ? photoUrl(currentPhoto) : null}
+                onChange={setPhotoFile}
+              />
+
+              <Input
+                type="text"
+                placeholder="Ex.: Salada Ceasar"
+                label="Nome"
+                value={name}
+                onChange={e => setName(e.target.value)}
+              />
+
+              <CustomSelect
+                value={category}
+                onChange={setCategory}
+                categories={categories}
               />
             </div>
-          </Photo>
 
-          <Input
-            type="text"
-            placeholder="Ex.: Salada Ceasar"
-            label="Nome"
-            value={name}
-            onChange={e => setName(e.target.value)}
-          />
+            <div className="line-two">
+              <Section>
+                <label htmlFor="ingredients">Ingredientes</label>
+                <IngredientsTags>
+                  {ingredients.map(ingredient => (
+                    <IngredientsItem
+                      key={ingredient}
+                      value={ingredient}
+                      onRemove={() => handleRemoveIngredient(ingredient)}
+                    />
+                  ))}
 
-          <CustomSelect
-            value={category}
-            onChange={setCategory}
-          />
-        </div>
+                  <IngredientsItem
+                    isNew
+                    id="ingredients"
+                    placeholder="Adicionar"
+                    value={newIngredient}
+                    onChange={e => setNewIngredient(e.target.value)}
+                    onKeyDown={e => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        handleAddIngredient();
+                      }
+                    }}
+                    onClick={handleAddIngredient}
+                  />
+                </IngredientsTags>
+              </Section>
 
-        <div className="line-two">
-          <Section>
-            <label htmlFor="ingredients">Ingredientes</label>
-            <IngredientsTags>
-              {ingredients.map((ingredient, index) => (
-                <IngredientsItem
-                  key={index}
-                  value={ingredient}
-                  onRemove={() => handleRemoveIngredient(ingredient)}
-                />
-              ))}
-
-              <IngredientsItem
-                isNew
-                placeholder="Adicionar"
-                value={newIngredient}
-                onChange={e => setNewIngredient(e.target.value)}
-                onClick={handleAddIngredient}
+              <Input
+                type="number"
+                id="price"
+                placeholder="R$ 00,00"
+                label="Preço"
+                min="0"
+                step="0.01"
+                value={price}
+                onChange={e => setPrice(e.target.value)}
               />
-            </IngredientsTags>
-          </Section>
+            </div>
 
-          <Input
-            type="number"
-            id="price"
-            placeholder="R$ 00,00"
-            label="Preço"
-            value={price}
-            onChange={e => setPrice(e.target.value)}
-          />
-        </div>
+            <Textarea
+              placeholder="Fale brevemente sobre o prato, seus ingredientes e composição"
+              label="Descrição"
+              value={description}
+              onChange={e => setDescription(e.target.value)}
+            />
 
-        <Textarea
-          placeholder="Fale brevemente sobre o prato, seus ingredientes e composição"
-          label="Descrição"
-          value={description}
-          onChange={e => setDescription(e.target.value)}
-        />
+            <div className="actions">
+              <Button
+                title="Excluir prato"
+                className="secondary"
+                onClick={() => setConfirmOpen(true)}
+                disabled={saving}
+              />
+              <Button type="submit" title="Salvar alterações" loading={saving} />
+            </div>
+          </Form>
+        )}
+      </PageContainer>
 
-        <div id="conclusion-button">
-          <Button title="Exluir prato" onClick={() => handleDelete(id)} className="delete" />
-          <Button title="Salvar alterações" onClick={handleUpdate} className="save" />
-        </div>
-      </Form>
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Excluir prato?"
+        message={`"${name}" vai sair do cardápio e não dá para desfazer.`}
+        confirmLabel="Excluir"
+        onConfirm={handleDelete}
+        onCancel={closeConfirm}
+        loading={deleting}
+      />
 
       <Footer />
     </Container>
