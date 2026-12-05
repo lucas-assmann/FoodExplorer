@@ -166,7 +166,7 @@ export const Panel = styled.aside`
 
     strong {
       color: ${({ theme }) => theme.COLORS.CAKE_200};
-      font-family: var(--font-display);
+      font-family: var(--font-text);
       font-weight: 600;
       font-size: 24px;
     }

@@ -76,7 +76,7 @@ export const Container = styled.article`
   .price {
     margin-right: auto;
     color: ${({ theme }) => theme.COLORS.CAKE_200};
-    font-family: var(--font-display);
+    font-family: var(--font-text);
     font-weight: 600;
     font-size: 20px;
     white-space: nowrap;
