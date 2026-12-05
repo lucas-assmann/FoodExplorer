@@ -16,6 +16,29 @@ describe("POST /sessions", () => {
     expect(response.body.user).toEqual({ id: user.id, name: user.name, role: "user" });
   });
 
+  test("entra com o e-mail escrito com outras maiúsculas", async () => {
+    const user = await createUser({ email: "bia@teste.com" });
+
+    const response = await request
+      .post("/sessions")
+      .send({ email: "  Bia@Teste.com ", password: user.password });
+
+    expect(response.status).toBe(200);
+    expect(response.body.user.id).toBe(user.id);
+  });
+
+  // Contas antigas podem ter o e-mail gravado com maiúsculas.
+  test("entra numa conta antiga gravada com maiúsculas", async () => {
+    const user = await createUser({ email: "Caio@Teste.com" });
+
+    const response = await request
+      .post("/sessions")
+      .send({ email: "caio@teste.com", password: user.password });
+
+    expect(response.status).toBe(200);
+    expect(response.body.user.id).toBe(user.id);
+  });
+
   test("recusa senha errada com 401", async () => {
     const user = await createUser();
 

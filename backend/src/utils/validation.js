@@ -39,7 +39,8 @@ function requireEmail(value) {
     fail("E-mail inválido.");
   }
 
-  return email;
+  // Maiúsculas não diferenciam e-mails: Ana@x.com e ana@x.com são o mesmo.
+  return email.toLowerCase();
 }
 
 function requireNumber(value, label, { min, max } = {}) {

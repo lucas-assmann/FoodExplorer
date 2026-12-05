@@ -4,7 +4,9 @@ const SessionCreateService = require("../services/SessionCreateService");
 
 class SessionsUserController {
   async create(request, response) {
-    const email = requireString(request.body.email, "E-mail");
+    // Sem checar o formato: um e-mail inválido recebe a mesma resposta de
+    // "e-mail ou senha incorretos".
+    const email = requireString(request.body.email, "E-mail").toLowerCase();
     const password = requireString(request.body.password, "Senha");
 
     const sessionCreateService = new SessionCreateService(new UsersRepository());

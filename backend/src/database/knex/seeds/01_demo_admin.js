@@ -5,7 +5,7 @@ const { hash } = require("bcryptjs");
 // Cria (ou atualiza) a conta de admin de demonstração a partir do .env.
 // Não apaga outros usuários.
 exports.seed = async function (knex) {
-  const email = process.env.DEMO_ADMIN_EMAIL?.trim();
+  const email = process.env.DEMO_ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.DEMO_ADMIN_PASSWORD?.trim();
 
   if (!email || !password) {

@@ -2,8 +2,9 @@ const knex = require("../database/knex");
 
 class UsersRepository {
   // Com o hash da senha: uso interno (login e checagem de e-mail).
+  // Compara sem diferenciar maiúsculas.
   async findByEmail(email) {
-    return knex("users").where({ email }).first();
+    return knex("users").whereRaw("lower(email) = ?", [email.toLowerCase()]).first();
   }
 
   async create({ name, email, password }) {

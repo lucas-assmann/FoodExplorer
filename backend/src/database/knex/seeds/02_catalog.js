@@ -82,7 +82,7 @@ const DISHES = [
 // Recria o catálogo de demonstração: categorias, pratos, ingredientes e fotos.
 // Depende do admin criado por 01_demo_admin.js.
 exports.seed = async function (knex) {
-  const adminEmail = process.env.DEMO_ADMIN_EMAIL?.trim();
+  const adminEmail = process.env.DEMO_ADMIN_EMAIL?.trim().toLowerCase();
   const admin = adminEmail && (await knex("users").where({ email: adminEmail }).first());
 
   if (!admin) {

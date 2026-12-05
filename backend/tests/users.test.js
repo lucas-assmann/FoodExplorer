@@ -32,14 +32,20 @@ describe("POST /users", () => {
     expect(response.body.message).toBe("Este e-mail já está cadastrado.");
   });
 
-  // Regra decidida pelo proprietário em 2026-12-04: maiúsculas não diferenciam e-mails.
-  // A correção ficou para depois da Fase 5. Quando ela entrar, troque test.failing por test.
-  test.failing("trata e-mails que só diferem nas maiúsculas como o mesmo e-mail", async () => {
+  // Regra do proprietário: maiúsculas não diferenciam e-mails.
+  test("trata e-mails que só diferem nas maiúsculas como o mesmo e-mail", async () => {
     await request.post("/users").send(validUser);
 
     const response = await request.post("/users").send({ ...validUser, email: "Ana@teste.com" });
 
     expect(response.status).toBe(409);
+  });
+
+  test("grava o e-mail em minúsculas", async () => {
+    const response = await request.post("/users").send({ ...validUser, email: "Ana.Souza@Teste.COM" });
+
+    expect(response.status).toBe(201);
+    expect(response.body.email).toBe("ana.souza@teste.com");
   });
 
   test.each([
