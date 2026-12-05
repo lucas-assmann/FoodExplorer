@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { FiTrash2 } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { FiTrash2, FiCheckCircle } from "react-icons/fi";
 
 import { api } from "../../services/api";
 import { useCart } from "../../hooks/cart";
 import { useToast } from "../../hooks/toast";
 import { formatPrice, photoUrl } from "../../utils/format";
+import { orderCode } from "../../utils/orders";
 import { getErrorMessage } from "../../utils/errors";
 import { describeCartChanges } from "../../utils/cartChanges";
 
@@ -18,16 +19,22 @@ import { StatusMessage } from "../../components/statusMessage";
 import { QuantityControl } from "../../components/quantityControl";
 import { MAX_QUANTITY } from "../../providers/CartProvider";
 
-import { Container, Title, Notice, List, Item, Summary } from "./styles";
+import { Payment } from "./Payment";
+import { Container, Columns, Title, Notice, List, Item, Summary, Approved } from "./styles";
+
+// Tempo do "Processando o pagamento…", só para a simulação parecer um pagamento.
+const SIMULATED_PAYMENT_MS = 1200;
 
 export function Cart() {
   const { items, total, setQuantity, remove, clear, sync } = useCart();
   const toast = useToast();
-  const navigate = useNavigate();
 
-  const [sending, setSending] = useState(false);
+  // No celular, uma etapa por vez: o pedido e depois o pagamento.
+  const [step, setStep] = useState("order");
+  const [paying, setPaying] = useState(false);
+  const [placedOrder, setPlacedOrder] = useState(null);
   // Trava contra duplo clique: o estado só muda no próximo render.
-  const sendingRef = useRef(false);
+  const payingRef = useRef(false);
 
   // Avisos de pratos que saíram do cardápio ou mudaram de preço.
   const [changes, setChanges] = useState([]);
@@ -45,30 +52,117 @@ export function Cart() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function handleCheckout() {
-    if (sendingRef.current) return;
-    sendingRef.current = true;
-    setSending(true);
+  async function handlePay() {
+    if (payingRef.current) return;
+    payingRef.current = true;
+    setPaying(true);
 
     try {
       // Preço ou cardápio mudou desde que a página abriu: o cliente confere antes.
       if (await refreshCart()) {
-        toast.error("Seu pedido mudou. Confira o total antes de finalizar.");
+        setStep("order");
+        toast.error("Seu pedido mudou. Confira o total antes de pagar.");
         return;
       }
 
-      await api.post("/orders", {
+      await new Promise(resolve => setTimeout(resolve, SIMULATED_PAYMENT_MS));
+
+      const { data } = await api.post("/orders", {
         items: items.map(({ dish_id, quantity }) => ({ dish_id, quantity })),
       });
+
       clear();
-      toast.success("Pedido enviado! Acompanhe o status no histórico.");
-      navigate("/orders");
+      setPlacedOrder(data);
     } catch (error) {
       toast.error(getErrorMessage(error, "Não foi possível enviar o pedido. Tente de novo."));
     } finally {
-      sendingRef.current = false;
-      setSending(false);
+      payingRef.current = false;
+      setPaying(false);
     }
+  }
+
+  function renderContent() {
+    if (placedOrder) {
+      return (
+        <Approved role="status">
+          <FiCheckCircle aria-hidden="true" />
+          <h1>Pagamento aprovado!</h1>
+          <p>
+            O pedido {orderCode(placedOrder.id)} foi enviado para a cozinha.
+            Total: {formatPrice(placedOrder.total)}.
+          </p>
+          <Link to="/orders">Acompanhar o pedido</Link>
+          <Link to="/">Voltar ao cardápio</Link>
+        </Approved>
+      );
+    }
+
+    if (items.length === 0) {
+      return (
+        <>
+          <Title>Meu pedido</Title>
+          <StatusMessage>
+            Seu carrinho está vazio.
+            <Link to="/">Ver o cardápio</Link>
+          </StatusMessage>
+        </>
+      );
+    }
+
+    return (
+      <Columns $step={step}>
+        <section className="order" aria-labelledby="order-title">
+          <Title id="order-title">Meu pedido</Title>
+
+          {changes.length > 0 && (
+            <Notice role="status">
+              {changes.map(message => <p key={message}>{message}</p>)}
+            </Notice>
+          )}
+
+          <List>
+            {items.map(item => (
+              <Item key={item.dish_id}>
+                <img src={photoUrl(item.photo)} alt="" />
+                <div className="info">
+                  <Link to={`/dishes/${item.dish_id}`}>{item.name}</Link>
+                  <span className="price">{formatPrice(item.price * item.quantity)}</span>
+                </div>
+                <div className="quantity">
+                  <QuantityControl
+                    quantity={item.quantity}
+                    onIncrease={() => setQuantity(item.dish_id, Math.min(MAX_QUANTITY, item.quantity + 1))}
+                    onDecrease={() => setQuantity(item.dish_id, item.quantity - 1)}
+                  />
+                </div>
+                <button
+                  type="button"
+                  className="remove"
+                  onClick={() => remove(item.dish_id)}
+                  aria-label={`Remover ${item.name} do pedido`}
+                  disabled={paying}
+                >
+                  <FiTrash2 />
+                </button>
+              </Item>
+            ))}
+          </List>
+
+          <Summary>
+            <p>Total: <strong>{formatPrice(total)}</strong></p>
+            <Button title="Avançar" className="next" onClick={() => setStep("payment")} />
+          </Summary>
+        </section>
+
+        <section className="payment" aria-labelledby="payment-title">
+          <Title id="payment-title">Pagamento</Title>
+          <Payment total={total} paying={paying} onPay={handlePay} />
+          <button type="button" className="back-to-order" onClick={() => setStep("order")} disabled={paying}>
+            Voltar ao pedido
+          </button>
+        </section>
+      </Columns>
+    );
   }
 
   return (
@@ -76,54 +170,7 @@ export function Cart() {
       <Header />
       <PageContainer>
         <BackButton />
-        <Title>Meu pedido</Title>
-
-        {changes.length > 0 && (
-          <Notice role="status">
-            {changes.map(message => <p key={message}>{message}</p>)}
-          </Notice>
-        )}
-
-        {items.length === 0 ? (
-          <StatusMessage>
-            Seu carrinho está vazio.
-            <Link to="/">Ver o cardápio</Link>
-          </StatusMessage>
-        ) : (
-          <>
-            <List>
-              {items.map(item => (
-                <Item key={item.dish_id}>
-                  <img src={photoUrl(item.photo)} alt="" />
-                  <div className="info">
-                    <Link to={`/dishes/${item.dish_id}`}>{item.name}</Link>
-                    <span className="price">{formatPrice(item.price * item.quantity)}</span>
-                  </div>
-                  <div className="quantity">
-                    <QuantityControl
-                      quantity={item.quantity}
-                      onIncrease={() => setQuantity(item.dish_id, Math.min(MAX_QUANTITY, item.quantity + 1))}
-                      onDecrease={() => setQuantity(item.dish_id, item.quantity - 1)}
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    className="remove"
-                    onClick={() => remove(item.dish_id)}
-                    aria-label={`Remover ${item.name} do pedido`}
-                  >
-                    <FiTrash2 />
-                  </button>
-                </Item>
-              ))}
-            </List>
-
-            <Summary>
-              <p>Total: <strong>{formatPrice(total)}</strong></p>
-              <Button title="Finalizar pedido" onClick={handleCheckout} loading={sending} />
-            </Summary>
-          </>
-        )}
+        {renderContent()}
       </PageContainer>
       <Footer />
     </Container>

@@ -145,3 +145,76 @@ export const Summary = styled.div`
     }
   }
 `;
+
+// Celular: uma etapa por vez ($step). Desktop: pedido e pagamento lado a lado.
+export const Columns = styled.div`
+  section.order {
+    display: ${({ $step }) => ($step === "order" ? "block" : "none")};
+  }
+
+  section.payment {
+    display: ${({ $step }) => ($step === "payment" ? "flex" : "none")};
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .back-to-order {
+    align-self: flex-start;
+    padding: 0;
+    background: none;
+    border: none;
+    color: ${({ theme }) => theme.COLORS.CAKE_200};
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+  }
+
+  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
+    display: grid;
+    grid-template-columns: 1fr minmax(360px, 480px);
+    align-items: start;
+    gap: 64px;
+
+    section.order {
+      display: block;
+    }
+
+    section.payment {
+      display: flex;
+      gap: 0;
+    }
+
+    .next,
+    .back-to-order {
+      display: none;
+    }
+  }
+`;
+
+export const Approved = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 0;
+  text-align: center;
+
+  > svg {
+    width: 96px;
+    height: 96px;
+    color: ${({ theme }) => theme.COLORS.MINT_100};
+  }
+
+  h1 {
+    color: ${({ theme }) => theme.COLORS.LIGHT_300};
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: clamp(24px, 3vw, 32px);
+  }
+
+  p {
+    max-width: 480px;
+    color: ${({ theme }) => theme.COLORS.LIGHT_400};
+    font-family: "Roboto", sans-serif;
+    font-size: 18px;
+  }
+`;
