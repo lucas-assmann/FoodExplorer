@@ -6,7 +6,7 @@ function Authentication(request, response, next) {
   const authHeader = request.headers.authorization;
 
   if (!authHeader) {
-    throw new AppError("JWT token is missing", 401);
+    throw new AppError("Faça login para continuar.", 401);
   }
 
   const [, token] = authHeader.split(" ");
@@ -18,7 +18,7 @@ function Authentication(request, response, next) {
 
     return next();
   } catch {
-    throw new AppError("Invalid JWT token", 401);
+    throw new AppError("Sessão inválida ou expirada. Faça login novamente.", 401);
   }
 }
 

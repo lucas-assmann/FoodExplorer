@@ -1,2 +1,12 @@
 node_modules
 .env
+
+# Banco local (recriado com npm run migrate && npm run seed)
+src/database/*.db
+
+# Imagens enviadas em tempo de execucao
+tmp/*
+!tmp/.gitkeep
+!tmp/uploads/
+tmp/uploads/*
+!tmp/uploads/.gitkeep

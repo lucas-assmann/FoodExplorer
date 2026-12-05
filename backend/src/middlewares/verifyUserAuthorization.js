@@ -5,7 +5,7 @@ function verifyUserAuthorization(roleToVerify) {
     const { role } = request.user;
 
     if (role !== roleToVerify) {
-      throw new AppError("Unauthorized", 401);
+      throw new AppError("Acesso negado.", 403);
     }
 
     return next();

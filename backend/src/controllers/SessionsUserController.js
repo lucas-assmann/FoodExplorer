@@ -1,33 +1,18 @@
-const knex = require("../database/knex");
-const AppError = require("../utils/AppError");
-const { compare } = require("bcryptjs");
-const authConfig = require("../configs/auth");
-const { sign } = require("jsonwebtoken");
+const { requireString } = require("../utils/validation");
+const UsersRepository = require("../repositories/UsersRepository");
+const SessionCreateService = require("../services/SessionCreateService");
 
 class SessionsUserController {
   async create(request, response) {
-    const { email, password } = request.body;
+    // Sem checar o formato: um e-mail inválido recebe a mesma resposta de
+    // "e-mail ou senha incorretos".
+    const email = requireString(request.body.email, "E-mail").toLowerCase();
+    const password = requireString(request.body.password, "Senha");
 
-    const user = await knex("users").where({ email }).first();
+    const sessionCreateService = new SessionCreateService(new UsersRepository());
+    const session = await sessionCreateService.execute({ email, password });
 
-    if (!user) {
-      throw new AppError("E-mail ou senha incorretos!", 401);
-    }
-
-    const passwordMatched = await compare(password, user.password);
-
-    if (!passwordMatched) {
-      throw new AppError("E-mail ou senha incorretos!", 401);
-    }
-
-    const { secret, expiresIn } = authConfig.jwt;
-
-    const token = sign({ role: user.role }, secret, {
-      subject: String(user.id),
-      expiresIn,
-    });
-
-    return response.status(200).json({ user, token });
+    return response.status(200).json(session);
   }
 }
 
