@@ -21,6 +21,7 @@ import { MAX_QUANTITY } from "../../providers/CartProvider";
 import { Payment } from "./Payment";
 import { Container, Columns, Title, Notice, List, Item, Summary } from "./styles";
 import { Approved } from "./Approved";
+import { Delivery } from "./Delivery";
 
 // Tempo do "Processando o pagamento…", só para a simulação parecer um pagamento.
 const SIMULATED_PAYMENT_MS = 1200;
@@ -39,6 +40,26 @@ export function Cart() {
   // Avisos de pratos que saíram do cardápio ou mudaram de preço.
   const [changes, setChanges] = useState([]);
 
+  // Perfil com o endereço de entrega (null enquanto carrega).
+  const [profile, setProfile] = useState(null);
+
+  useEffect(() => {
+    let ignore = false;
+
+    api.get("/users/me")
+      .then(({ data }) => {
+        if (!ignore) setProfile(data);
+      })
+      .catch(err => {
+        if (!ignore) toast.error(getErrorMessage(err, "Não foi possível carregar o endereço de entrega."));
+      });
+
+    return () => {
+      ignore = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Confere o carrinho com o back. Devolve true se algo mudou.
   async function refreshCart() {
     const messages = describeCartChanges(await sync());
@@ -54,6 +75,12 @@ export function Cart() {
 
   async function handlePay() {
     if (payingRef.current) return;
+
+    if (!profile?.address) {
+      toast.error("Salve o endereço de entrega antes de pagar.");
+      return;
+    }
+
     payingRef.current = true;
     setPaying(true);
 
@@ -149,6 +176,7 @@ export function Cart() {
 
         <section className="payment" aria-labelledby="payment-title">
           <Title id="payment-title">Pagamento</Title>
+          {profile && <Delivery profile={profile} onSaved={setProfile} disabled={paying} />}
           <Payment total={total} paying={paying} onPay={handlePay} />
           <button type="button" className="back-to-order" onClick={() => setStep("order")} disabled={paying}>
             Voltar ao pedido

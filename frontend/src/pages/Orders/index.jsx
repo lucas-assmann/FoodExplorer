@@ -8,6 +8,7 @@ import { USER_ROLE } from "../../utils/roles";
 import { formatDateTime, formatPrice } from "../../utils/format";
 import { ORDER_STATUS, orderCode, statusLabel } from "../../utils/orders";
 import { getErrorMessage } from "../../utils/errors";
+import { formatPhone } from "../../utils/profile";
 
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
@@ -103,7 +104,16 @@ export function Orders() {
                   <time dateTime={order.created_at}>{formatDateTime(order.created_at)}</time>
                 </div>
 
-                {isAdmin && <p className="customer">{order.user_name}</p>}
+                {isAdmin && (
+                  <p className="customer">
+                    {order.user_name}
+                    {order.delivery_phone && <span> · {formatPhone(order.delivery_phone)}</span>}
+                  </p>
+                )}
+
+                {order.delivery_address && (
+                  <p className="address">Entrega: {order.delivery_address}</p>
+                )}
 
                 <p className="items">
                   {order.items.map(item => `${item.quantity} × ${item.name}`).join(", ")}

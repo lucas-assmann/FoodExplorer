@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "../../components/button";
 import { formatDateTime, formatPrice, photoUrl } from "../../utils/format";
 import { ORDER_STATUS, orderCode } from "../../utils/orders";
+import { formatPhone } from "../../utils/profile";
 import { Receipt } from "./approvedStyles";
 
 // Comprovante mostrado depois do pagamento simulado.
@@ -58,6 +59,14 @@ export function Approved({ order, photos = {} }) {
         <span>Total</span>
         <strong>{formatPrice(order.total)}</strong>
       </p>
+
+      {order.delivery_address && (
+        <div className="delivery">
+          <span>Entregar em</span>
+          <p>{order.delivery_address}</p>
+          {order.delivery_phone && <p className="phone">{formatPhone(order.delivery_phone)}</p>}
+        </div>
+      )}
 
       <div className="actions">
         <Button title="Acompanhar o pedido" onClick={() => navigate("/orders")} />

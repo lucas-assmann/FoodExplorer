@@ -171,6 +171,29 @@ export const Receipt = styled.div`
     }
   }
 
+  .delivery {
+    width: 100%;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed ${({ theme }) => theme.COLORS.DARK_1100};
+    color: ${({ theme }) => theme.COLORS.LIGHT_300};
+    text-align: left;
+    overflow-wrap: anywhere;
+
+    span {
+      display: block;
+      margin-bottom: 4px;
+      color: ${({ theme }) => theme.COLORS.LIGHT_400};
+      font-size: 14px;
+    }
+
+    .phone {
+      margin-top: 2px;
+      color: ${({ theme }) => theme.COLORS.LIGHT_500};
+      font-size: 14px;
+    }
+  }
+
   .actions {
     display: flex;
     flex-direction: column;

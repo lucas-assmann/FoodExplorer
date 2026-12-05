@@ -65,6 +65,12 @@ export const OrderCard = styled.li`
     overflow-wrap: anywhere;
   }
 
+  .address {
+    color: ${({ theme }) => theme.COLORS.LIGHT_500};
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
   .total strong {
     color: ${({ theme }) => theme.COLORS.CAKE_200};
   }
