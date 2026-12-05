@@ -31,13 +31,15 @@ export const Arrow = styled.button`
   width: 32px;
   height: 32px;
 
+  /* Círculo com contorno, como o botão de voltar. */
   background: none;
-  border: none;
+  border: 1px solid ${({ theme }) => theme.COLORS.DARK_1100};
+  border-radius: 50%;
   color: ${({ theme }) => theme.COLORS.LIGHT_100};
 
   svg {
-    width: 28px;
-    height: 28px;
+    width: 18px;
+    height: 18px;
   }
 
   &.swiper-button-disabled,
@@ -51,8 +53,8 @@ export const Arrow = styled.button`
     height: 40px;
 
     svg {
-      width: 36px;
-      height: 36px;
+      width: 20px;
+      height: 20px;
     }
   }
 `;

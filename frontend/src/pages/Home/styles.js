@@ -40,8 +40,9 @@ export const Content = styled.div`
   padding-right: clamp(12px, 4vw, 64px);
 
   h1 {
-    font-family: var(--font-text);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
     font-size: clamp(18px, 3.6vw, 40px);
     line-height: 1.2;
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
@@ -65,9 +66,9 @@ export const DishSliderWrapper = styled.section`
   h2 {
     margin-bottom: 24px;
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: var(--font-text);
-    font-size: clamp(18px, 2.4vw, 32px);
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2.6vw, 30px);
+    font-weight: 400;
   }
 `;
 
