@@ -8,7 +8,6 @@ import { getErrorMessage } from "../../utils/errors";
 import { useAuth } from "../../hooks/auth";
 import { useCart } from "../../hooks/cart";
 import { useCategories } from "../../hooks/useCategories";
-import { useToast } from "../../hooks/toast";
 import { MAX_QUANTITY } from "../../providers/CartProvider";
 import { USER_ROLE } from "../../utils/roles";
 
@@ -37,7 +36,6 @@ export function Dish() {
   const { id } = useParams();
   const { user } = useAuth();
   const cart = useCart();
-  const toast = useToast();
   const { categories } = useCategories();
 
   useEffect(() => {
@@ -69,7 +67,7 @@ export function Dish() {
 
   function handleInclude() {
     cart.add(dish, quantity);
-    toast.success(`${quantity}× ${dish.name} no pedido.`);
+    cart.open();
     setQuantity(1);
   }
   const handleDecrease = () => setQuantity(prev => (prev > 1 ? prev - 1 : 1));

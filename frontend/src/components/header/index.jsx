@@ -27,7 +27,7 @@ function HeaderLogo({ isAdmin }) {
 function MobileHeader() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { count } = useCart();
+  const { count, open } = useCart();
   const isAdmin = user.role === USER_ROLE.ADMIN;
 
   return (
@@ -44,7 +44,7 @@ function MobileHeader() {
         <IconButton
           type="button"
           className="receipt"
-          onClick={() => navigate("/cart")}
+          onClick={open}
           aria-label={`Meu pedido, ${count} ${count === 1 ? "item" : "itens"}`}
         >
           <CiReceipt />
@@ -57,7 +57,7 @@ function MobileHeader() {
 
 function DesktopHeader() {
   const { user, signOut } = useAuth();
-  const { count } = useCart();
+  const { count, open } = useCart();
   const navigate = useNavigate();
   const isAdmin = user.role === USER_ROLE.ADMIN;
 
@@ -108,7 +108,7 @@ function DesktopHeader() {
           {isAdmin ? (
             <Button title="Novo prato" onClick={() => navigate("/new")} />
           ) : (
-            <Button title={`Pedidos (${count})`} icon={CiReceipt} onClick={() => navigate("/cart")} />
+            <Button title={`Pedidos (${count})`} icon={CiReceipt} onClick={open} />
           )}
         </div>
 

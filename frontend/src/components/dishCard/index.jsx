@@ -4,24 +4,23 @@ import { FiEdit2 } from "react-icons/fi";
 import { FavoriteButton } from "../favoriteButton";
 import { useAuth } from "../../hooks/auth";
 import { useCart } from "../../hooks/cart";
-import { useToast } from "../../hooks/toast";
 import { USER_ROLE } from "../../utils/roles";
 import { formatPrice, photoUrl } from "../../utils/format";
 import { Container } from "./styles";
 
-// Card de um prato no carrossel. O "Incluir" põe 1 unidade no pedido;
-// a quantidade se ajusta na página do prato ou no carrinho.
+// Card de um prato no carrossel. O "Incluir" põe 1 unidade no pedido e
+// abre a sacola, onde a quantidade se ajusta.
 export function DishCard({ dish }) {
   const navigate = useNavigate();
   const { user } = useAuth();
   const cart = useCart();
-  const toast = useToast();
 
   const isAdmin = user.role === USER_ROLE.ADMIN;
 
+  // Inclui e abre a sacola lateral, que mostra o pedido.
   function handleInclude() {
     cart.add(dish, 1);
-    toast.success(`${dish.name} no pedido.`);
+    cart.open();
   }
 
   return (

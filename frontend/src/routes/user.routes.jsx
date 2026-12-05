@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 
 import { CartProvider } from "../providers/CartProvider";
 import { FavoritesProvider } from "../providers/FavoritesProvider";
+import { CartDrawer } from "../components/cartDrawer";
 import { Home } from "../pages/Home";
 import { Menu } from "../pages/Menu";
 import { Dish } from "../pages/Dish";
@@ -21,6 +22,7 @@ export function UserRoutes() {
           <Route path="/orders" element={<Orders />} />
           <Route path="/favorites" element={<Favorites />} />
         </Routes>
+        <CartDrawer />
       </FavoritesProvider>
     </CartProvider>
   )

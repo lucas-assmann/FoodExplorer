@@ -38,6 +38,10 @@ function clampQuantity(quantity) {
 function CartProvider({ children }) {
   const { user } = useAuth();
   const [items, setItems] = useState(() => loadCart(user.id));
+  // Sacola lateral (CartDrawer), aberta pelo "Incluir" e pelo botão "Pedidos".
+  const [isOpen, setIsOpen] = useState(false);
+  const open = useCallback(() => setIsOpen(true), []);
+  const close = useCallback(() => setIsOpen(false), []);
 
   // Para o sync() ler os itens atuais sem ser recriado a cada mudança.
   const itemsRef = useRef(items);
@@ -119,8 +123,12 @@ function CartProvider({ children }) {
       0
     );
 
-    return { items, count, total: totalInCents / 100, add, setQuantity, remove, clear, sync };
-  }, [items, sync]);
+    return {
+      items, count, total: totalInCents / 100,
+      add, setQuantity, remove, clear, sync,
+      isOpen, open, close,
+    };
+  }, [items, sync, isOpen, open, close]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

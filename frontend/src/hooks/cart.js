@@ -9,6 +9,9 @@ const EMPTY_CART = {
   setQuantity: () => {},
   remove: () => {},
   clear: () => {},
+  isOpen: false,
+  open: () => {},
+  close: () => {},
 };
 
 // O CartProvider (em src/providers) preenche este contexto.
