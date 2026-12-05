@@ -40,6 +40,7 @@ export function Menu() {
             <>
               <ButtonText title="Meus favoritos" onClick={() => navigate("/favorites")} />
               <ButtonText title="Histórico de pedidos" onClick={() => navigate("/orders")} />
+              <ButtonText title="Meu perfil" onClick={() => navigate("/profile")} />
             </>
           )}
           <ButtonText title="Sair" onClick={handleSignOut} />

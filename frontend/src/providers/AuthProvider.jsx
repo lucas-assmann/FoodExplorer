@@ -68,6 +68,13 @@ function AuthProvider({ children }) {
     }
   }
 
+  // Depois de editar o perfil: o nome novo aparece no app sem novo login.
+  function updateUser(user) {
+    const sessionUser = toSessionUser(user);
+    localStorage.setItem(USER_KEY, JSON.stringify(sessionUser));
+    setData(current => ({ ...current, user: sessionUser }));
+  }
+
   function signOut() {
     clearStoredSession();
     setData({});
@@ -81,7 +88,7 @@ function AuthProvider({ children }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ signIn, user: data.user, signOut }}>
+    <AuthContext.Provider value={{ signIn, user: data.user, signOut, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

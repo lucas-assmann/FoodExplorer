@@ -44,6 +44,32 @@ export const Form = styled.form`
     display: none;
   }
 
+  .optional {
+    border-top: 1px solid ${({ theme }) => theme.COLORS.DARK_1000};
+    padding-top: 20px;
+  }
+
+  .optional summary {
+    cursor: pointer;
+    color: ${({ theme }) => theme.COLORS.LIGHT_300};
+    font-weight: 600;
+  }
+
+  .optional summary span {
+    color: ${({ theme }) => theme.COLORS.LIGHT_500};
+    font-weight: 400;
+  }
+
+  .optional[open] summary {
+    margin-bottom: 12px;
+  }
+
+  .optional .hint {
+    margin-bottom: 20px;
+    color: ${({ theme }) => theme.COLORS.LIGHT_500};
+    font-size: 14px;
+  }
+
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
     padding: 64px;
     border-radius: 24px;

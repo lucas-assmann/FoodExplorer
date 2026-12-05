@@ -8,11 +8,14 @@ import { useNavigate } from "react-router-dom";
 import { api } from "../../services/api";
 import { useToast } from "../../hooks/toast";
 import { getErrorMessage } from "../../utils/errors";
+import { ProfileFields } from "../../components/profileFields";
+import { EMPTY_PROFILE, toProfilePayload } from "../../utils/profile";
 
 export function SignUp() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [profile, setProfile] = useState(EMPTY_PROFILE);
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
@@ -28,7 +31,7 @@ export function SignUp() {
     setLoading(true);
 
     try {
-      await api.post("/users", { name, email, password });
+      await api.post("/users", { name, email, password, ...toProfilePayload(profile) });
       toast.success("Conta criada! Faça login para continuar.");
       navigate("/");
     } catch (error) {
@@ -67,6 +70,13 @@ export function SignUp() {
           value={password}
           onChange={e => setPassword(e.target.value)}
         />
+        {/* Opcional: dá para preencher agora ou depois, em "Meu perfil". */}
+        <details className="optional">
+          <summary>Dados de entrega <span>(opcional)</span></summary>
+          <p className="hint">Se preferir, preencha depois em “Meu perfil” ou na hora de pagar.</p>
+          <ProfileFields value={profile} onChange={setProfile} />
+        </details>
+
         <Button type="submit" title="Criar conta" loading={loading} />
         <ButtonText title="Já tenho uma conta" onClick={() => navigate("/")} />
       </Form>

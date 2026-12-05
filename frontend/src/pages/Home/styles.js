@@ -71,3 +71,29 @@ export const DishSliderWrapper = styled.section`
 export const RetryButton = styled.div`
   width: 216px;
 `;
+
+// Aviso de aniversário, acima do banner.
+export const BirthdayNotice = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0 0;
+  padding: 14px 20px;
+
+  border: 1px solid ${({ theme }) => theme.COLORS.CAKE_200};
+  border-radius: 16px;
+  background-color: ${({ theme }) => theme.COLORS.DARK_700};
+  color: ${({ theme }) => theme.COLORS.LIGHT_300};
+
+  .cake {
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  strong {
+    color: ${({ theme }) => theme.COLORS.LIGHT_100};
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 18px;
+  }
+`;

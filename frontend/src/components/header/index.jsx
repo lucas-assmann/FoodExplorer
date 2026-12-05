@@ -1,7 +1,7 @@
 import { CiMenuBurger, CiReceipt } from "react-icons/ci";
 import { MdHexagon } from "react-icons/md";
 import { useMediaQuery } from "react-responsive";
-import { FiLogOut } from "react-icons/fi";
+import { FiLogOut, FiUser } from "react-icons/fi";
 import { NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 import { DesktopContainer, MobileContainer, Logo, IconButton, Links } from "./styles";
@@ -95,7 +95,13 @@ function DesktopHeader() {
           )}
         </div>
 
-        <IconButton type="button" onClick={handleSignOut} aria-label="Sair">
+        {!isAdmin && (
+          <IconButton type="button" onClick={() => navigate("/profile")} aria-label="Meu perfil" title="Meu perfil">
+            <FiUser />
+          </IconButton>
+        )}
+
+        <IconButton type="button" onClick={handleSignOut} aria-label="Sair" title="Sair">
           <FiLogOut />
         </IconButton>
       </div>
