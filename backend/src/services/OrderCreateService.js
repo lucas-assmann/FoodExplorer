@@ -1,36 +1,25 @@
 const AppError = require("../utils/AppError");
+const OrderQuoteService = require("./OrderQuoteService");
 
 class OrderCreateService {
   constructor(ordersRepository, dishesRepository) {
     this.ordersRepository = ordersRepository;
-    this.dishesRepository = dishesRepository;
+    this.orderQuoteService = new OrderQuoteService(dishesRepository);
   }
 
   // items: [{ dish_id, quantity }], já validados e sem repetição.
+  // Nome e preço vêm sempre do banco e ficam copiados no item.
   async execute({ user_id, items }) {
-    const dishes = await this.dishesRepository.findByIds(items.map(item => item.dish_id));
+    const quote = await this.orderQuoteService.execute(items);
 
-    if (dishes.length !== items.length) {
+    if (quote.missing_dish_ids.length > 0) {
       throw new AppError("Um dos pratos do pedido não existe mais.", 400);
     }
 
-    const dishById = new Map(dishes.map(dish => [dish.id, dish]));
-
-    const orderItems = items.map(({ dish_id, quantity }) => {
-      const { name, price } = dishById.get(dish_id);
-      return { dish_id, name, price, quantity };
-    });
-
-    // Soma em centavos, para não acumular erro de ponto flutuante.
-    const totalInCents = orderItems.reduce(
-      (sum, item) => sum + Math.round(item.price * 100) * item.quantity,
-      0
-    );
-
     const id = await this.ordersRepository.create({
       user_id,
-      total: totalInCents / 100,
-      items: orderItems,
+      total: quote.total,
+      items: quote.items.map(({ dish_id, name, price, quantity }) => ({ dish_id, name, price, quantity })),
     });
 
     return this.ordersRepository.findWithItems(id);

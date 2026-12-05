@@ -3,6 +3,7 @@ const { parseOrderItems } = require("../validators/orderValidator");
 const OrdersRepository = require("../repositories/OrdersRepository");
 const DishesRepository = require("../repositories/DishesRepository");
 const OrderCreateService = require("../services/OrderCreateService");
+const OrderQuoteService = require("../services/OrderQuoteService");
 const OrderStatusUpdateService = require("../services/OrderStatusUpdateService");
 
 class OrdersController {
@@ -13,6 +14,15 @@ class OrdersController {
     const order = await orderCreateService.execute({ user_id: request.user.id, items });
 
     return response.status(201).json(order);
+  }
+
+  // Preços atuais do carrinho, sem gravar nada.
+  async quote(request, response) {
+    const items = parseOrderItems(request.body.items);
+
+    const quote = await new OrderQuoteService(new DishesRepository()).execute(items);
+
+    return response.json(quote);
   }
 
   // O cliente vê os próprios pedidos; o admin vê todos.

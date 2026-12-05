@@ -11,7 +11,7 @@ class DishesRepository {
   }
 
   async findByIds(ids) {
-    return knex("dishes").whereIn("id", ids).select("id", "name", "price");
+    return knex("dishes").whereIn("id", ids).select("id", "name", "price", "photo");
   }
 
   // Prato com a lista de ingredientes, ou null se não existir.

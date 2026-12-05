@@ -11,6 +11,7 @@ const ordersRoutes = Router();
 ordersRoutes.use(Authentication);
 
 ordersRoutes.post("/", verifyUserAuthorization("user"), ordersController.create);
+ordersRoutes.post("/quote", verifyUserAuthorization("user"), ordersController.quote);
 ordersRoutes.get("/", ordersController.index);
 ordersRoutes.patch("/:id/status", verifyUserAuthorization("admin"), ordersController.updateStatus);
 
