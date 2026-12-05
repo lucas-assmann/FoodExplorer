@@ -6,7 +6,7 @@ class UserCreateService {
     this.usersRepository = usersRepository;
   }
 
-  async execute({ name, email, password }) {
+  async execute({ name, email, password, profile }) {
     const existing = await this.usersRepository.findByEmail(email);
 
     if (existing) {
@@ -15,7 +15,7 @@ class UserCreateService {
 
     const hashedPassword = await hash(password, 8);
 
-    const id = await this.usersRepository.create({ name, email, password: hashedPassword });
+    const id = await this.usersRepository.create({ name, email, password: hashedPassword, profile });
 
     return this.usersRepository.findPublicById(id);
   }

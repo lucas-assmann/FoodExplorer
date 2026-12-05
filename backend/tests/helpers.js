@@ -36,7 +36,20 @@ async function clearTables() {
 
 let userCount = 0;
 
-async function createUser({ role = "user", email, password = "senha123" } = {}) {
+// Endereço e telefone de teste, gravados nos clientes por padrão (o pedido exige endereço).
+const TEST_PROFILE = {
+  phone: "11912345678",
+  address_cep: "01310-100",
+  address_street: "Avenida Paulista",
+  address_number: "1000",
+  address_complement: null,
+  address_neighborhood: "Bela Vista",
+  address_city: "São Paulo",
+  address_state: "SP",
+};
+
+// `profile: false` cria o cliente sem telefone nem endereço.
+async function createUser({ role = "user", email, password = "senha123", profile = role === "user" } = {}) {
   userCount += 1;
   const user = {
     name: `Pessoa ${userCount}`,
@@ -44,7 +57,11 @@ async function createUser({ role = "user", email, password = "senha123" } = {}) 
     role,
   };
 
-  const [id] = await knex("users").insert({ ...user, password: await hash(password, 4) });
+  const [id] = await knex("users").insert({
+    ...user,
+    ...(profile ? TEST_PROFILE : {}),
+    password: await hash(password, 4),
+  });
 
   return { id, ...user, password };
 }

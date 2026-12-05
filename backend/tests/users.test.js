@@ -10,7 +10,9 @@ describe("POST /users", () => {
     const response = await request.post("/users").send(validUser);
 
     expect(response.status).toBe(201);
-    expect(Object.keys(response.body).sort()).toEqual(["email", "id", "name", "role"]);
+    expect(Object.keys(response.body).sort()).toEqual(
+      ["address", "birth_date", "email", "id", "name", "phone", "role"]
+    );
     expect(response.body).toMatchObject({ name: "Ana Souza", email: "ana@teste.com", role: "user" });
   });
 
