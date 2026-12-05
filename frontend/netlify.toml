@@ -1,0 +1,10 @@
+# Deploy no Netlify, com "frontend" como Base directory do site.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Rotas do React Router: qualquer caminho abre o index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
