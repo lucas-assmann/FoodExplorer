@@ -14,8 +14,13 @@ export const Container = styled.div`
     height: 28px;
     background: none;
     border: none;
+    border-radius: 50%;
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
     cursor: pointer;
+
+    &:hover {
+      background-color: ${({ theme }) => theme.COLORS.DARK_900};
+    }
   }
 
   .quantity {

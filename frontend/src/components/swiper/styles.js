@@ -42,10 +42,16 @@ export const Arrow = styled.button`
     height: 18px;
   }
 
+  &:hover:not(.swiper-button-disabled) {
+    border-color: ${({ theme }) => theme.COLORS.LIGHT_500};
+    background-color: ${({ theme }) => theme.COLORS.DARK_900};
+  }
+
   &.swiper-button-disabled,
   &.swiper-button-lock {
     opacity: 0.25;
     cursor: default;
+    pointer-events: none;
   }
 
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {

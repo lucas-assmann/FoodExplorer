@@ -77,6 +77,11 @@ export const Panel = styled.aside`
       width: 20px;
       height: 20px;
     }
+
+    &:hover {
+      border-color: ${({ theme }) => theme.COLORS.LIGHT_500};
+      background-color: ${({ theme }) => theme.COLORS.DARK_900};
+    }
   }
 
   .notice {

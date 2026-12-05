@@ -36,8 +36,13 @@ const Button = styled.button`
     font-weight: 500;
   }
 
+  .circle {
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
   &:hover .circle {
     border-color: ${({ theme }) => theme.COLORS.LIGHT_500};
+    background-color: ${({ theme }) => theme.COLORS.DARK_900};
   }
 `;
 

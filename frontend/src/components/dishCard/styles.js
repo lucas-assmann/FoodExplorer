@@ -107,6 +107,26 @@ export const Container = styled.article`
       width: 18px;
       height: 18px;
     }
+
+    &:hover:not(:disabled) {
+      border-color: ${({ theme }) => theme.COLORS.LIGHT_500};
+      background-color: ${({ theme }) => theme.COLORS.DARK_900};
+    }
+  }
+
+  /* A foto aproxima um pouco ao passar o mouse. */
+  .photo img {
+    transition: transform 0.3s ease;
+  }
+
+  .photo:hover img {
+    transform: scale(1.04);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo:hover img {
+      transform: none;
+    }
   }
 
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {

@@ -23,6 +23,7 @@ const Button = styled.button`
 
   &:hover {
     border-color: ${({ theme }) => theme.COLORS.FAV_100};
+    background-color: ${({ theme }) => theme.COLORS.DARK_900};
   }
 `;
 

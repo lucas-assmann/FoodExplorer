@@ -42,13 +42,36 @@ export default createGlobalStyle`
     font-family: inherit;
   }
 
+  /* Movimento dos botões: ao passar o mouse, clareiam; ao pressionar,
+     encolhem um pouco, como se afundassem. Os botões com contorno também
+     ganham fundo no hover (nos estilos de cada um). */
   button, a {
     cursor: pointer;
-    transition: filter 0.2s;
+    transition:
+      transform 0.15s ease,
+      filter 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
   }
 
   button:hover:not(:disabled), a:hover {
-    filter: brightness(0.9);
+    filter: brightness(1.2);
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.95);
+    transition-duration: 0.06s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button, a {
+      transition: none;
+    }
+
+    button:active:not(:disabled) {
+      transform: none;
+    }
   }
 
   :focus-visible {

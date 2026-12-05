@@ -190,6 +190,11 @@ export const Links = styled.nav`
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
   }
 
+  a:not([aria-current="page"]):hover {
+    background-color: ${({ theme }) => theme.COLORS.DARK_1000};
+    color: ${({ theme }) => theme.COLORS.LIGHT_100};
+  }
+
   a[aria-current="page"] {
     background-color: ${({ theme }) => theme.COLORS.DARK_1100};
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
