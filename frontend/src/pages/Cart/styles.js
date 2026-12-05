@@ -25,6 +25,20 @@ export const Title = styled.h1`
   font-size: clamp(24px, 3vw, 32px);
 `;
 
+export const Notice = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 24px;
+  padding: 16px;
+
+  color: ${({ theme }) => theme.COLORS.LIGHT_300};
+  background-color: ${({ theme }) => theme.COLORS.DARK_800};
+  border-left: 4px solid ${({ theme }) => theme.COLORS.CARROT_100};
+  border-radius: 8px;
+  font-family: "Roboto", sans-serif;
+`;
+
 export const List = styled.ul`
   display: flex;
   flex-direction: column;

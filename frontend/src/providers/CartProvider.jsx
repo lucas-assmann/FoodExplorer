@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CartContext } from "../hooks/cart";
 import { useAuth } from "../hooks/auth";
+import { api } from "../services/api";
 
 export const MAX_QUANTITY = 99;
 
@@ -32,13 +33,50 @@ function clampQuantity(quantity) {
 
 // Carrinho do cliente, guardado no navegador e separado por usuário.
 // O preço daqui é só para mostrar: no pedido, o back usa o preço do banco.
+// O sync() traz do back o nome, o preço e a foto atuais e tira os pratos
+// que saíram do cardápio.
 function CartProvider({ children }) {
   const { user } = useAuth();
   const [items, setItems] = useState(() => loadCart(user.id));
 
+  // Para o sync() ler os itens atuais sem ser recriado a cada mudança.
+  const itemsRef = useRef(items);
+
   useEffect(() => {
+    itemsRef.current = items;
     localStorage.setItem(storageKey(user.id), JSON.stringify(items));
   }, [user.id, items]);
+
+  // Devolve os nomes dos pratos removidos e dos que mudaram de preço.
+  const sync = useCallback(async () => {
+    const current = itemsRef.current;
+
+    if (current.length === 0) return { removed: [], repriced: [] };
+
+    const { data } = await api.post("/orders/quote", {
+      items: current.map(({ dish_id, quantity }) => ({ dish_id, quantity })),
+    });
+
+    const quoted = new Map(data.items.map(item => [item.dish_id, item]));
+    const missing = new Set(data.missing_dish_ids);
+
+    const removed = current.filter(item => missing.has(item.dish_id)).map(item => item.name);
+    const repriced = current
+      .filter(item => quoted.has(item.dish_id) && Number(quoted.get(item.dish_id).price) !== item.price)
+      .map(item => quoted.get(item.dish_id).name);
+
+    // A quantidade pode ter mudado durante a requisição: fica a da tela.
+    setItems(latest => latest
+      .filter(item => !missing.has(item.dish_id))
+      .map(item => {
+        const fresh = quoted.get(item.dish_id);
+        return fresh
+          ? { ...item, name: fresh.name, price: Number(fresh.price), photo: fresh.photo }
+          : item;
+      }));
+
+    return { removed, repriced };
+  }, []);
 
   const value = useMemo(() => {
     function add(dish, quantity) {
@@ -81,8 +119,8 @@ function CartProvider({ children }) {
       0
     );
 
-    return { items, count, total: totalInCents / 100, add, setQuantity, remove, clear };
-  }, [items]);
+    return { items, count, total: totalInCents / 100, add, setQuantity, remove, clear, sync };
+  }, [items, sync]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

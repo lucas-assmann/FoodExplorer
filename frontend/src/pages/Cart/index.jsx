@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FiTrash2 } from "react-icons/fi";
 
@@ -7,6 +7,7 @@ import { useCart } from "../../hooks/cart";
 import { useToast } from "../../hooks/toast";
 import { formatPrice, photoUrl } from "../../utils/format";
 import { getErrorMessage } from "../../utils/errors";
+import { describeCartChanges } from "../../utils/cartChanges";
 
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
@@ -17,10 +18,10 @@ import { StatusMessage } from "../../components/statusMessage";
 import { QuantityControl } from "../../components/quantityControl";
 import { MAX_QUANTITY } from "../../providers/CartProvider";
 
-import { Container, Title, List, Item, Summary } from "./styles";
+import { Container, Title, Notice, List, Item, Summary } from "./styles";
 
 export function Cart() {
-  const { items, total, setQuantity, remove, clear } = useCart();
+  const { items, total, setQuantity, remove, clear, sync } = useCart();
   const toast = useToast();
   const navigate = useNavigate();
 
@@ -28,12 +29,34 @@ export function Cart() {
   // Trava contra duplo clique: o estado só muda no próximo render.
   const sendingRef = useRef(false);
 
+  // Avisos de pratos que saíram do cardápio ou mudaram de preço.
+  const [changes, setChanges] = useState([]);
+
+  // Confere o carrinho com o back. Devolve true se algo mudou.
+  async function refreshCart() {
+    const messages = describeCartChanges(await sync());
+    setChanges(messages);
+    return messages.length > 0;
+  }
+
+  useEffect(() => {
+    // Sem a cotação, o carrinho continua com os dados guardados.
+    refreshCart().catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   async function handleCheckout() {
     if (sendingRef.current) return;
     sendingRef.current = true;
     setSending(true);
 
     try {
+      // Preço ou cardápio mudou desde que a página abriu: o cliente confere antes.
+      if (await refreshCart()) {
+        toast.error("Seu pedido mudou. Confira o total antes de finalizar.");
+        return;
+      }
+
       await api.post("/orders", {
         items: items.map(({ dish_id, quantity }) => ({ dish_id, quantity })),
       });
@@ -54,6 +77,12 @@ export function Cart() {
       <PageContainer>
         <BackButton />
         <Title>Meu pedido</Title>
+
+        {changes.length > 0 && (
+          <Notice role="status">
+            {changes.map(message => <p key={message}>{message}</p>)}
+          </Notice>
+        )}
 
         {items.length === 0 ? (
           <StatusMessage>
