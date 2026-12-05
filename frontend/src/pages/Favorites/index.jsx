@@ -1,18 +1,18 @@
 import { Link } from "react-router-dom";
 
 import { useFavorites } from "../../hooks/favorites";
-import { photoUrl } from "../../utils/format";
 
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
 import { BackButton } from "../../components/backButton";
 import { PageContainer } from "../../components/pageContainer";
 import { StatusMessage } from "../../components/statusMessage";
+import { DishCard } from "../../components/dishCard";
 
-import { Container, Title, Grid, Card } from "./styles";
+import { Container, Title, Grid } from "./styles";
 
 export function Favorites() {
-  const { dishes, loading, toggle } = useFavorites();
+  const { dishes, loading } = useFavorites();
 
   return (
     <Container>
@@ -32,16 +32,11 @@ export function Favorites() {
 
         {!loading && dishes.length > 0 && (
           <Grid>
+            {/* O coração do card tira o prato desta lista. */}
             {dishes.map(dish => (
-              <Card key={dish.id}>
-                <img src={photoUrl(dish.photo)} alt="" />
-                <div>
-                  <Link to={`/dishes/${dish.id}`}>{dish.name}</Link>
-                  <button type="button" onClick={() => toggle(dish)}>
-                    Remover dos favoritos
-                  </button>
-                </div>
-              </Card>
+              <li key={dish.id}>
+                <DishCard dish={dish} />
+              </li>
             ))}
           </Grid>
         )}

@@ -24,9 +24,9 @@ export const Dialog = styled.div`
 
   h2 {
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    font-family: var(--font-text);
+    font-family: var(--font-display);
     font-size: 22px;
-    font-weight: 500;
+    font-weight: 400;
   }
 
   p {
@@ -50,7 +50,7 @@ export const Dialog = styled.div`
 
   .cancel {
     border: none;
-    border-radius: 5px;
+    border-radius: 999px;
     background-color: ${({ theme }) => theme.COLORS.DARK_800};
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
     font-family: var(--font-text);

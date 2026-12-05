@@ -1,6 +1,7 @@
 import styled from "styled-components";
 
-// Etiqueta de ingrediente (cinza) ou campo de adicionar (tracejado).
+// Etiqueta de ingrediente (pílula com contorno, como na página do prato)
+// ou campo de adicionar (tracejado).
 // A largura acompanha o texto, então o nome aparece inteiro.
 export const Container = styled.div`
   display: inline-flex;
@@ -9,14 +10,14 @@ export const Container = styled.div`
   max-width: 100%;
   padding: 0 8px 0 14px;
 
-  background-color: ${({ theme, $isNew }) => ($isNew ? "transparent" : theme.COLORS.LIGHT_700)};
-  border: ${({ theme, $isNew }) => ($isNew ? `1px dashed ${theme.COLORS.LIGHT_500}` : "none")};
-  border-radius: 8px;
+  background-color: transparent;
+  border: 1px ${({ $isNew }) => ($isNew ? "dashed" : "solid")} ${({ theme }) => theme.COLORS.LIGHT_600};
+  border-radius: 999px;
 
   > .label {
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
     font-family: var(--font-text);
-    font-size: 16px;
+    font-size: 15px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

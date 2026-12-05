@@ -21,7 +21,7 @@ export const Container = styled.div`
 
     background-color: ${({ theme }) => theme.COLORS.DARK_900};
     border: none;
-    border-radius: 8px;
+    border-radius: 12px;
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
     font-family: var(--font-text);
     font-size: 16px;

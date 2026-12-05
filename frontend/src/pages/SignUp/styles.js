@@ -15,8 +15,8 @@ export const Container = styled.div`
     display: flex;
     align-items: center;
     gap: 10px;
-    font-family: var(--font-text);
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: clamp(32px, 8vw, 42px);
     white-space: nowrap;
 
@@ -46,14 +46,14 @@ export const Form = styled.form`
 
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
     padding: 64px;
-    border-radius: 16px;
+    border-radius: 24px;
     background-color: ${({ theme }) => theme.COLORS.DARK_700};
 
     > p {
       display: block;
       text-align: center;
-      font-family: var(--font-text);
-      font-weight: 500;
+      font-family: var(--font-display);
+      font-weight: 400;
       font-size: 32px;
       color: ${({ theme }) => theme.COLORS.LIGHT_100};
     }

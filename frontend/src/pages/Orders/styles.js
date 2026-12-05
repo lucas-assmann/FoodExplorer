@@ -19,8 +19,8 @@ export const Container = styled.div`
 export const Title = styled.h1`
   margin-bottom: 24px;
   color: ${({ theme }) => theme.COLORS.LIGHT_300};
-  font-family: var(--font-text);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 400;
   font-size: clamp(24px, 3vw, 32px);
 `;
 
@@ -39,7 +39,7 @@ export const OrderCard = styled.li`
 
   background-color: ${({ theme }) => theme.COLORS.DARK_200};
   border: 1px solid ${({ theme }) => theme.COLORS.DARK_1000};
-  border-radius: 8px;
+  border-radius: 16px;
   color: ${({ theme }) => theme.COLORS.LIGHT_400};
   font-family: var(--font-text);
   font-size: 14px;
@@ -95,17 +95,17 @@ export const Status = styled.span`
 
 export const StatusSelect = styled.select`
   height: 40px;
-  padding: 0 12px;
+  padding: 0 14px;
 
+  /* Pílula com o contorno na cor do status. */
   background-color: ${({ theme }) => theme.COLORS.DARK_900};
-  color: ${({ theme }) => theme.COLORS.LIGHT_400};
-  border: none;
-  border-left: 6px solid ${({ $status, theme }) => ({
+  color: ${({ theme }) => theme.COLORS.LIGHT_300};
+  border: 1px solid ${({ $status, theme }) => ({
     pendente: theme.COLORS.TOMATO_300,
     preparando: theme.COLORS.CARROT_100,
     entregue: theme.COLORS.MINT_100,
   })[$status] ?? theme.COLORS.LIGHT_500};
-  border-radius: 5px;
+  border-radius: 999px;
   font-family: var(--font-text);
   font-size: 14px;
   cursor: pointer;

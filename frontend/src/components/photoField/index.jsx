@@ -22,7 +22,7 @@ const Field = styled.div`
     padding: 0 14px;
 
     background-color: ${({ theme }) => theme.COLORS.DARK_800};
-    border-radius: 8px;
+    border-radius: 12px;
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
     font-family: var(--font-text);
     font-size: 14px;

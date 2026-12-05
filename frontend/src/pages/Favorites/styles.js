@@ -19,53 +19,14 @@ export const Container = styled.div`
 export const Title = styled.h1`
   margin-bottom: 24px;
   color: ${({ theme }) => theme.COLORS.LIGHT_300};
-  font-family: var(--font-text);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 400;
   font-size: clamp(24px, 3vw, 32px);
 `;
 
 export const Grid = styled.ul`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 24px 32px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
   list-style: none;
-`;
-
-export const Card = styled.li`
-  display: flex;
-  align-items: center;
-  gap: 16px;
-
-  img {
-    width: 72px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-
-  div {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    min-width: 0;
-  }
-
-  div a {
-    color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: var(--font-text);
-    font-weight: 500;
-    font-size: 18px;
-    overflow-wrap: anywhere;
-  }
-
-  button {
-    padding: 0;
-    background: none;
-    border: none;
-    color: ${({ theme }) => theme.COLORS.TOMATO_400};
-    font-family: var(--font-text);
-    font-size: 12px;
-  }
 `;

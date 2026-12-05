@@ -20,8 +20,8 @@ export const Container = styled.div`
 export const Title = styled.h1`
   margin-bottom: 24px;
   color: ${({ theme }) => theme.COLORS.LIGHT_300};
-  font-family: var(--font-text);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 400;
   font-size: clamp(24px, 3vw, 32px);
 `;
 
@@ -35,7 +35,7 @@ export const Notice = styled.div`
   color: ${({ theme }) => theme.COLORS.LIGHT_300};
   background-color: ${({ theme }) => theme.COLORS.DARK_800};
   border-left: 4px solid ${({ theme }) => theme.COLORS.CARROT_100};
-  border-radius: 8px;
+  border-radius: 16px;
   font-family: var(--font-text);
 `;
 
@@ -59,7 +59,7 @@ export const Item = styled.li`
 
   background-color: ${({ theme }) => theme.COLORS.DARK_200};
   border: 1px solid ${({ theme }) => theme.COLORS.DARK_300};
-  border-radius: 8px;
+  border-radius: 16px;
 
   img {
     grid-area: photo;
@@ -78,8 +78,8 @@ export const Item = styled.li`
 
     a {
       color: ${({ theme }) => theme.COLORS.LIGHT_300};
-      font-family: var(--font-text);
-      font-weight: 500;
+      font-family: var(--font-display);
+      font-weight: 400;
       font-size: 18px;
       overflow-wrap: anywhere;
     }
@@ -206,8 +206,8 @@ export const Approved = styled.div`
 
   h1 {
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: var(--font-text);
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-weight: 400;
     font-size: clamp(24px, 3vw, 32px);
   }
 

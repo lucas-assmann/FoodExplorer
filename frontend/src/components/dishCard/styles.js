@@ -44,7 +44,8 @@ export const Container = styled.article`
     letter-spacing: -0.01em;
   }
 
-  h3 a {
+  /* && vence a regra "main a" das páginas que pintam os links de ciano. */
+  && h3 a {
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
 
     display: -webkit-box;

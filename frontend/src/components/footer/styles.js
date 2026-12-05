@@ -22,8 +22,8 @@ export const Main = styled.div`
     align-items: center;
     gap: 8px;
     color: ${({ theme }) => theme.COLORS.LIGHT_500};
-    font-family: var(--font-text);
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 18px;
   }
 

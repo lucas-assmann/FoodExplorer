@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const PaymentPanel = styled.div`
   border: 1px solid ${({ theme }) => theme.COLORS.LIGHT_600};
-  border-radius: 8px;
+  border-radius: 16px;
   overflow: hidden;
 
   .content {

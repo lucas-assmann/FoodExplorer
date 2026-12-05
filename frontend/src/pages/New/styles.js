@@ -16,9 +16,9 @@ export const Form = styled.form`
 
   h1 {
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: var(--font-text);
+    font-family: var(--font-display);
     font-size: clamp(28px, 3vw, 32px);
-    font-weight: 500;
+    font-weight: 400;
   }
 
   .line-one,
@@ -91,5 +91,5 @@ export const IngredientsTags = styled.div`
   padding: 8px;
 
   background-color: ${({ theme }) => theme.COLORS.DARK_800};
-  border-radius: 8px;
+  border-radius: 12px;
 `;
