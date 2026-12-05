@@ -6,6 +6,7 @@ import { Menu } from "../pages/Menu";
 import { New } from "../pages/New";
 import { Update } from "../pages/Update";
 import { Orders } from "../pages/Orders";
+import { Search } from "../pages/Search";
 
 export function AdminRoutes() {
   return (
@@ -16,6 +17,7 @@ export function AdminRoutes() {
       <Route path="/new" element={<New />} />
       <Route path="/dishes/update/:id" element={<Update />} />
       <Route path="/orders" element={<Orders />} />
+      <Route path="/search" element={<Search />} />
     </Routes>
   )
 }

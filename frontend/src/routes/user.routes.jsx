@@ -9,6 +9,7 @@ import { Dish } from "../pages/Dish";
 import { Cart } from "../pages/Cart";
 import { Orders } from "../pages/Orders";
 import { Favorites } from "../pages/Favorites";
+import { Search } from "../pages/Search";
 
 export function UserRoutes() {
   return (
@@ -21,6 +22,7 @@ export function UserRoutes() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/orders" element={<Orders />} />
           <Route path="/favorites" element={<Favorites />} />
+          <Route path="/search" element={<Search />} />
         </Routes>
         <CartDrawer />
       </FavoritesProvider>

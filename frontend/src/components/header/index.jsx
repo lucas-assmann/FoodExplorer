@@ -1,16 +1,14 @@
 import { CiMenuBurger, CiReceipt } from "react-icons/ci";
 import { MdHexagon } from "react-icons/md";
 import { useMediaQuery } from "react-responsive";
-import { FiLogOut, FiSearch } from "react-icons/fi";
-import { NavLink, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { FiLogOut } from "react-icons/fi";
+import { NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
-import { DesktopContainer, MobileContainer, Logo, IconButton, Search, Links } from "./styles";
+import { DesktopContainer, MobileContainer, Logo, IconButton, Links } from "./styles";
 import { Button } from "../button";
-import { SearchResults } from "../searchResults";
+import { SearchBox } from "../searchBox";
 import { useAuth } from "../../hooks/auth";
 import { useCart } from "../../hooks/cart";
-import { useDishSearch } from "../../hooks/useDishSearch";
 import { USER_ROLE } from "../../utils/roles";
 
 function HeaderLogo({ isAdmin }) {
@@ -59,19 +57,13 @@ function DesktopHeader() {
   const { user, signOut } = useAuth();
   const { count, open } = useCart();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const [params] = useSearchParams();
   const isAdmin = user.role === USER_ROLE.ADMIN;
-
-  const [search, setSearch] = useState("");
-  const { results: dishes, searched } = useDishSearch(search);
 
   function handleSignOut() {
     navigate("/");
     signOut();
-  }
-
-  function handleSelect(dishId) {
-    setSearch("");
-    navigate(`/dishes/${dishId}`);
   }
 
   return (
@@ -79,17 +71,8 @@ function DesktopHeader() {
       <div className="inner">
         <HeaderLogo isAdmin={isAdmin} />
 
-        <Search>
-          <FiSearch aria-hidden="true" />
-          <input
-            type="search"
-            placeholder="Busque por pratos ou ingredientes"
-            aria-label="Buscar pratos ou ingredientes"
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-          />
-          {searched && <SearchResults dishes={dishes} onSelect={handleSelect} />}
-        </Search>
+        {/* Na página de resultados, a busca já vem com o termo. */}
+        <SearchBox initialTerm={pathname === "/search" ? params.get("q") ?? "" : ""} />
 
         {/* O NavLink marca a página atual com aria-current="page". */}
         <Links aria-label="Seções">

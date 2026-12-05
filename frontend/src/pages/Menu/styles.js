@@ -37,14 +37,9 @@ export const Content = styled.main`
   margin: 36px auto;
   padding-inline: clamp(16px, 6vw, 28px);
 
+  /* A mesma busca do cabeçalho do desktop, um pouco mais alta para o toque. */
   .search {
-    position: relative;
-  }
-
-  /* Busca em pílula, como no cabeçalho do desktop. */
-  .search .input-wrapper {
-    border-radius: 999px;
-    padding: 0 18px;
+    height: 52px;
   }
 
   .options {
