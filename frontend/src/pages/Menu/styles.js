@@ -26,8 +26,8 @@ export const Header = styled.header`
   }
 
   p {
-    font-family: var(--font-text);
-    font-size: 22px;
+    font-family: var(--font-display);
+    font-size: 24px;
   }
 `;
 
@@ -41,6 +41,12 @@ export const Content = styled.main`
     position: relative;
   }
 
+  /* Busca em pílula, como no cabeçalho do desktop. */
+  .search .input-wrapper {
+    border-radius: 999px;
+    padding: 0 18px;
+  }
+
   .options {
     display: flex;
     flex-direction: column;
@@ -52,9 +58,9 @@ export const Content = styled.main`
     padding: 12px 10px;
     border-bottom: 1px solid ${({ theme }) => theme.COLORS.DARK_1000};
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: var(--font-text);
+    font-family: var(--font-display);
     font-size: 24px;
-    font-weight: 300;
+    font-weight: 400;
     text-align: left;
   }
 `;

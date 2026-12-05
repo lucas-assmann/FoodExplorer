@@ -2,7 +2,7 @@ import { CiMenuBurger, CiReceipt } from "react-icons/ci";
 import { MdHexagon } from "react-icons/md";
 import { useMediaQuery } from "react-responsive";
 import { FiLogOut, FiSearch } from "react-icons/fi";
-import { Link, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 import { DesktopContainer, MobileContainer, Logo, IconButton, Search, Links } from "./styles";
@@ -91,13 +91,15 @@ function DesktopHeader() {
           {searched && <SearchResults dishes={dishes} onSelect={handleSelect} />}
         </Search>
 
-        <Links aria-label="Atalhos">
+        {/* O NavLink marca a página atual com aria-current="page". */}
+        <Links aria-label="Seções">
+          <NavLink to="/" end>Cardápio</NavLink>
           {isAdmin ? (
-            <Link to="/orders">Pedidos</Link>
+            <NavLink to="/orders">Pedidos</NavLink>
           ) : (
             <>
-              <Link to="/favorites">Meus favoritos</Link>
-              <Link to="/orders">Histórico de pedidos</Link>
+              <NavLink to="/favorites">Favoritos</NavLink>
+              <NavLink to="/orders">Histórico</NavLink>
             </>
           )}
         </Links>

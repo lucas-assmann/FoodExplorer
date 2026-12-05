@@ -19,8 +19,8 @@ export const Container = styled.div`
     width: 100%;
     height: 48px;
     background-color: ${({ theme }) => theme.COLORS.DARK_900};
-    border-radius: 8px;
-    padding: 0 14px;
+    border-radius: 12px;
+    padding: 0 16px;
     gap: 8px;
   }
 

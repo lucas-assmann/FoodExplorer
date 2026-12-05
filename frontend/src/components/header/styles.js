@@ -14,9 +14,10 @@ export const Logo = styled.button`
     display: flex;
     align-items: center;
     gap: 10px;
-    font-family: var(--font-text);
-    font-weight: 700;
-    font-size: clamp(20px, 2vw, 24px);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(20px, 2vw, 23px);
+    letter-spacing: -0.01em;
     white-space: nowrap;
   }
 
@@ -30,6 +31,7 @@ export const Logo = styled.button`
     color: ${({ theme }) => theme.COLORS.CAKE_200};
     font-family: var(--font-text);
     font-size: 12px;
+    font-weight: 500;
     line-height: 1;
   }
 `;
@@ -48,8 +50,8 @@ export const IconButton = styled.button`
   color: ${({ theme }) => theme.COLORS.LIGHT_100};
 
   svg {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
   }
 
   .badge {
@@ -68,6 +70,7 @@ export const IconButton = styled.button`
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
     font-family: var(--font-text);
     font-size: 12px;
+    font-weight: 600;
   }
 `;
 
@@ -97,7 +100,7 @@ export const DesktopContainer = styled.header`
 
     max-width: 1120px;
     margin-inline: auto;
-    padding: 24px clamp(16px, 4vw, 32px);
+    padding: 20px clamp(16px, 4vw, 32px);
   }
 
   .action {
@@ -108,14 +111,14 @@ export const DesktopContainer = styled.header`
     padding-inline: 24px;
   }
 
-  /* Com os links do cliente, a busca precisa do espaço entre 1024 e 1279px. */
+  /* Com as abas, a busca precisa do espaço entre 1024 e 1279px. */
+  .inner {
+    gap: 16px;
+  }
+
   @media (min-width: ${DEVICE_BREAKPOINTS.XL}) {
     .inner {
-      gap: 32px;
-    }
-
-    .action {
-      width: 216px;
+      gap: 24px;
     }
   }
 `;
@@ -128,11 +131,11 @@ export const Search = styled.div`
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 48px;
-  padding: 0 14px;
+  height: 46px;
+  padding: 0 18px;
 
   background-color: ${({ theme }) => theme.COLORS.DARK_900};
-  border-radius: 8px;
+  border-radius: 999px;
 
   &:focus-within {
     outline: 2px solid ${({ theme }) => theme.COLORS.LIGHT_500};
@@ -154,7 +157,7 @@ export const Search = styled.div`
     outline: none;
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
     font-family: var(--font-text);
-    font-size: 16px;
+    font-size: 15px;
   }
 
   input::placeholder {
@@ -162,25 +165,33 @@ export const Search = styled.div`
   }
 `;
 
+// Abas em pílula; a página atual fica com o fundo mais claro.
 export const Links = styled.nav`
   display: flex;
   align-items: center;
-  gap: 16px;
-
-  @media (min-width: ${DEVICE_BREAKPOINTS.XL}) {
-    gap: 24px;
-  }
-
   flex-shrink: 0;
+  padding: 4px;
+
+  background-color: ${({ theme }) => theme.COLORS.DARK_900};
+  border-radius: 999px;
 
   a {
-    color: ${({ theme }) => theme.COLORS.LIGHT_300};
+    padding: 7px 14px;
+    border-radius: 999px;
+
+    color: ${({ theme }) => theme.COLORS.LIGHT_400};
     font-family: var(--font-text);
-    font-size: 16px;
+    font-size: 14px;
+    font-weight: 500;
     white-space: nowrap;
   }
 
   a:hover {
+    color: ${({ theme }) => theme.COLORS.LIGHT_100};
+  }
+
+  a[aria-current="page"] {
+    background-color: ${({ theme }) => theme.COLORS.DARK_1100};
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
   }
 `;

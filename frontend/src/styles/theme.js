@@ -19,6 +19,7 @@ export default {
     DARK_800: "#0D161B",
     DARK_900: "#0D1D25",
     DARK_1000: "#192227",
+    DARK_1100: "#1C3540", // aba ativa do cabeçalho, sobre o DARK_900
 
     TOMATO_100: "#750310",
     TOMATO_200: "#92000E",
