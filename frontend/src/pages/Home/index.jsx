@@ -76,8 +76,7 @@ export function Home() {
 
         {!loading && !error && sections.map(section => (
           <DishSliderWrapper key={section.id}>
-            <h2>{section.name}</h2>
-            <DishSlider dishes={section.dishes} />
+            <DishSlider title={section.name} dishes={section.dishes} />
           </DishSliderWrapper>
         ))}
       </PageContainer>

@@ -8,9 +8,10 @@ import "swiper/css";
 import { Content, Arrow } from "./styles";
 import { DishCard } from "../dishCard";
 
-// Carrossel de uma categoria: 1 card no celular, 2 no tablet e 3 no desktop,
-// com as setas fora da área dos cards.
-export function DishSlider({ dishes }) {
+// Carrossel de uma categoria: 1 card no celular, 2 no tablet e 3 no desktop.
+// Os cards ficam alinhados com o título. Em telas largas as setas ficam na
+// margem, fora do conteúdo; nas menores, na linha do título, à direita.
+export function DishSlider({ title, dishes }) {
   // Os botões ficam em estado (callback ref): o Swiper só liga a navegação
   // depois que os elementos existem no DOM.
   const [prevEl, setPrevEl] = useState(null);
@@ -18,9 +19,17 @@ export function DishSlider({ dishes }) {
 
   return (
     <Content>
-      <Arrow ref={setPrevEl} type="button" aria-label="Pratos anteriores">
-        <FiChevronLeft />
-      </Arrow>
+      <div className="head">
+        <h2>{title}</h2>
+        <div className="nav">
+          <Arrow ref={setPrevEl} type="button" aria-label="Pratos anteriores">
+            <FiChevronLeft />
+          </Arrow>
+          <Arrow ref={setNextEl} type="button" aria-label="Próximos pratos">
+            <FiChevronRight />
+          </Arrow>
+        </div>
+      </div>
 
       <Swiper
         modules={[Navigation, A11y]}
@@ -43,10 +52,6 @@ export function DishSlider({ dishes }) {
           </SwiperSlide>
         ))}
       </Swiper>
-
-      <Arrow ref={setNextEl} type="button" aria-label="Próximos pratos">
-        <FiChevronRight />
-      </Arrow>
     </Content>
   );
 }

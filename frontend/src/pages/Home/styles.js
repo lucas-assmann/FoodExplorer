@@ -66,14 +66,6 @@ export const Content = styled.div`
 
 export const DishSliderWrapper = styled.section`
   margin-bottom: clamp(24px, 4vw, 48px);
-
-  h2 {
-    margin-bottom: 24px;
-    color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: var(--font-display);
-    font-size: clamp(22px, 2.6vw, 30px);
-    font-weight: 400;
-  }
 `;
 
 export const RetryButton = styled.div`
