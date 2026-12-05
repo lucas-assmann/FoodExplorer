@@ -14,7 +14,7 @@ export const Logo = styled.button`
     display: flex;
     align-items: center;
     gap: 10px;
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-weight: 700;
     font-size: clamp(20px, 2vw, 24px);
     white-space: nowrap;
@@ -28,7 +28,7 @@ export const Logo = styled.button`
 
   .admin {
     color: ${({ theme }) => theme.COLORS.CAKE_200};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-size: 12px;
     line-height: 1;
   }
@@ -66,7 +66,7 @@ export const IconButton = styled.button`
 
     background-color: ${({ theme }) => theme.COLORS.TOMATO_100};
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-size: 12px;
   }
 `;
@@ -153,7 +153,7 @@ export const Search = styled.div`
     border: none;
     outline: none;
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
+    font-family: var(--font-text);
     font-size: 16px;
   }
 
@@ -175,7 +175,7 @@ export const Links = styled.nav`
 
   a {
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-size: 16px;
     white-space: nowrap;
   }

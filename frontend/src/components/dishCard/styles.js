@@ -58,7 +58,7 @@ export const Container = styled.article`
   }
 
   h3 {
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-weight: 500;
     font-size: 16px;
     line-height: 1.3;
@@ -76,7 +76,7 @@ export const Container = styled.article`
   .price {
     margin-top: auto;
     color: ${({ theme }) => theme.COLORS.CAKE_200};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-weight: 400;
     font-size: 18px;
   }
@@ -97,7 +97,7 @@ export const Container = styled.article`
     border-radius: 5px;
     background-color: ${({ theme }) => theme.COLORS.TOMATO_100};
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-size: 14px;
     font-weight: 500;
   }
@@ -110,7 +110,7 @@ export const Container = styled.article`
       overflow: hidden;
 
       color: ${({ theme }) => theme.COLORS.LIGHT_400};
-      font-family: "Roboto", sans-serif;
+      font-family: var(--font-text);
       font-size: 14px;
       line-height: 1.5;
     }

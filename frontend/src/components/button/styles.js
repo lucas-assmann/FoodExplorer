@@ -14,13 +14,13 @@ export const Container = styled.button`
 
   background-color: ${({ theme }) => theme.COLORS.TOMATO_100};
   color: ${({ theme }) => theme.COLORS.LIGHT_100};
-  font-family: ${({ theme }) => theme.FONTS.POPPINS[100].fontFamily};
-  font-size: 14px;
-  font-weight: 500;
+  font-family: var(--font-text);
+  font-size: 15px;
+  font-weight: 600;
   white-space: nowrap;
 
   border: 0;
-  border-radius: 5px;
+  border-radius: 999px;
 
   &:disabled {
     filter: grayscale(0.7) brightness(1.3);

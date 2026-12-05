@@ -1,5 +1,9 @@
 import { createGlobalStyle } from "styled-components";
 
+// Fontes dentro do projeto (sem depender do Google Fonts).
+import "@fontsource-variable/fraunces/opsz.css";
+import "@fontsource-variable/figtree";
+
 export default createGlobalStyle`
   * {
     margin: 0;
@@ -9,14 +13,17 @@ export default createGlobalStyle`
 
   :root {
     font-size: 16px;
+    --font-display: "Fraunces Variable", Georgia, serif;
+    --font-text: "Figtree Variable", system-ui, sans-serif;
   }
 
   body {
     min-height: 100vh;
     background-color: ${({ theme }) => theme.COLORS.DARK_400};
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    font-family: ${({ theme }) => theme.FONTS.POPPINS[400].fontFamily};
+    font-family: var(--font-text);
     font-size: 16px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -28,6 +35,11 @@ export default createGlobalStyle`
   a {
     color: inherit;
     text-decoration: none;
+  }
+
+  /* Botões e campos não herdam a fonte do body por padrão. */
+  button, input, select, textarea {
+    font-family: inherit;
   }
 
   button, a {

@@ -11,7 +11,7 @@ export const PaymentPanel = styled.div`
     gap: 24px;
     padding: 24px;
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
   }
 
   .simulation {
@@ -79,7 +79,7 @@ export const Tabs = styled.div`
     background: none;
     border: none;
     border-bottom: 1px solid ${({ theme }) => theme.COLORS.LIGHT_600};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-size: 16px;
   }
 

@@ -24,7 +24,7 @@ export const Dialog = styled.div`
 
   h2 {
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-size: 22px;
     font-weight: 500;
   }
@@ -32,7 +32,7 @@ export const Dialog = styled.div`
   p {
     margin-top: 12px;
     color: ${({ theme }) => theme.COLORS.LIGHT_400};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-size: 16px;
     line-height: 1.5;
   }
@@ -53,7 +53,7 @@ export const Dialog = styled.div`
     border-radius: 5px;
     background-color: ${({ theme }) => theme.COLORS.DARK_800};
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-size: 14px;
     font-weight: 500;
   }

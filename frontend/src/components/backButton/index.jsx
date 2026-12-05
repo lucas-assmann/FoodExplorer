@@ -11,7 +11,7 @@ const Button = styled.button`
   background: none;
   border: none;
   color: ${({ theme }) => theme.COLORS.LIGHT_300};
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-text);
   font-size: 24px;
   font-weight: 500;
 

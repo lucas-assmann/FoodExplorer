@@ -25,7 +25,7 @@ export const Item = styled.div`
   color: ${({ theme }) => theme.COLORS.LIGHT_300};
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-text);
   font-size: 14px;
   line-height: 1.5;
 

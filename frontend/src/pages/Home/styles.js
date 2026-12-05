@@ -40,7 +40,7 @@ export const Content = styled.div`
   padding-right: clamp(12px, 4vw, 64px);
 
   h1 {
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-weight: 600;
     font-size: clamp(18px, 3.6vw, 40px);
     line-height: 1.2;
@@ -49,7 +49,7 @@ export const Content = styled.div`
 
   p {
     margin-top: 4px;
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-size: clamp(12px, 1.5vw, 16px);
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
   }
@@ -65,7 +65,7 @@ export const DishSliderWrapper = styled.section`
   h2 {
     margin-bottom: 24px;
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-size: clamp(18px, 2.4vw, 32px);
     font-weight: 500;
   }

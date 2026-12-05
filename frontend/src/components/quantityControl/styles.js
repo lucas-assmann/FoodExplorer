@@ -22,7 +22,8 @@ export const Container = styled.div`
     min-width: 24px;
     text-align: center;
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: ${({ theme }) => theme.FONTS.ROBOTO.big_bold.fontFamily};
+    font-family: var(--font-text);
     font-size: 20px;
+    font-weight: 600;
   }
 `;

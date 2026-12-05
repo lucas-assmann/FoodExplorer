@@ -15,7 +15,7 @@ export const Container = styled.div`
 
   > .label {
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-size: 16px;
     white-space: nowrap;
     overflow: hidden;
@@ -32,7 +32,7 @@ export const Container = styled.div`
     border: 0;
     outline: none;
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-size: 16px;
 
     &::placeholder {

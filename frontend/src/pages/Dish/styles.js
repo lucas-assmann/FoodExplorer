@@ -38,7 +38,7 @@ export const Content = styled.section`
 
   h1 {
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-weight: 500;
     font-size: clamp(27px, 4vw, 40px);
     line-height: 1.2;
@@ -47,7 +47,7 @@ export const Content = styled.section`
   p {
     max-width: 640px;
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-weight: 300;
     font-size: clamp(16px, 2vw, 24px);
     line-height: 1.4;
@@ -90,7 +90,7 @@ export const IngredientsSection = styled.div`
     border-radius: 5px;
     background-color: ${({ theme }) => theme.COLORS.DARK_1000};
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-size: 14px;
     font-weight: 500;
   }
@@ -161,7 +161,7 @@ export const QuantityControl = styled.div`
     min-width: 28px;
     text-align: center;
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-weight: 700;
     font-size: 22px;
   }

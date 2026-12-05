@@ -19,7 +19,7 @@ export const Container = styled.div`
 export const Title = styled.h1`
   margin-bottom: 24px;
   color: ${({ theme }) => theme.COLORS.LIGHT_300};
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-text);
   font-weight: 500;
   font-size: clamp(24px, 3vw, 32px);
 `;
@@ -54,7 +54,7 @@ export const Card = styled.li`
 
   div a {
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-weight: 500;
     font-size: 18px;
     overflow-wrap: anywhere;
@@ -65,7 +65,7 @@ export const Card = styled.li`
     background: none;
     border: none;
     color: ${({ theme }) => theme.COLORS.TOMATO_400};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-size: 12px;
   }
 `;

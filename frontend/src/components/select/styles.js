@@ -9,7 +9,7 @@ export const SelectContainer = styled.div`
 export const Label = styled.label`
   display: flex;
   color: ${({ theme }) => theme.COLORS.LIGHT_400};
-  font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
+  font-family: var(--font-text);
   font-size: 16px;
   margin-bottom: 8px;
 `;
@@ -21,7 +21,7 @@ export const Select = styled.select`
 
   background-color: ${({ theme }) => theme.COLORS.DARK_900};
   color: ${({ theme }) => theme.COLORS.LIGHT_400};
-  font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
+  font-family: var(--font-text);
   font-size: 16px;
 
   border: none;

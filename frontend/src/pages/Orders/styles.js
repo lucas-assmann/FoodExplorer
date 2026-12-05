@@ -19,7 +19,7 @@ export const Container = styled.div`
 export const Title = styled.h1`
   margin-bottom: 24px;
   color: ${({ theme }) => theme.COLORS.LIGHT_300};
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-text);
   font-weight: 500;
   font-size: clamp(24px, 3vw, 32px);
 `;
@@ -41,7 +41,7 @@ export const OrderCard = styled.li`
   border: 1px solid ${({ theme }) => theme.COLORS.DARK_1000};
   border-radius: 8px;
   color: ${({ theme }) => theme.COLORS.LIGHT_400};
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-text);
   font-size: 14px;
   line-height: 1.6;
 
@@ -106,7 +106,7 @@ export const StatusSelect = styled.select`
     entregue: theme.COLORS.MINT_100,
   })[$status] ?? theme.COLORS.LIGHT_500};
   border-radius: 5px;
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-text);
   font-size: 14px;
   cursor: pointer;
 

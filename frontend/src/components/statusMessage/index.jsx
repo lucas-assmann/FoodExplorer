@@ -9,7 +9,7 @@ export const StatusMessage = styled.div`
   padding: 48px 24px;
 
   color: ${({ theme }) => theme.COLORS.LIGHT_400};
-  font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_spaced.fontFamily};
+  font-family: var(--font-text);
   font-size: 16px;
   text-align: center;
 `;

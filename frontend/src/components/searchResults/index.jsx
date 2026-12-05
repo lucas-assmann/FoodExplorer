@@ -20,7 +20,7 @@ const List = styled.ul`
 
   li {
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
+    font-family: var(--font-text);
     font-size: 15px;
   }
 

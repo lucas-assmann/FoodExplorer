@@ -10,7 +10,7 @@ const Field = styled.div`
   > span {
     margin-bottom: 8px;
     color: ${({ theme }) => theme.COLORS.LIGHT_400};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-size: 16px;
   }
 
@@ -24,7 +24,7 @@ const Field = styled.div`
     background-color: ${({ theme }) => theme.COLORS.DARK_800};
     border-radius: 8px;
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;

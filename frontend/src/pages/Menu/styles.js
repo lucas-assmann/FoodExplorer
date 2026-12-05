@@ -26,7 +26,7 @@ export const Header = styled.header`
   }
 
   p {
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-size: 22px;
   }
 `;
@@ -52,7 +52,7 @@ export const Content = styled.main`
     padding: 12px 10px;
     border-bottom: 1px solid ${({ theme }) => theme.COLORS.DARK_1000};
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-size: 24px;
     font-weight: 300;
     text-align: left;

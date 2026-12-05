@@ -16,7 +16,7 @@ export const Form = styled.form`
 
   h1 {
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-size: clamp(28px, 3vw, 32px);
     font-weight: 500;
   }
@@ -76,7 +76,7 @@ export const Section = styled.div`
   > label {
     margin-bottom: 8px;
     color: ${({ theme }) => theme.COLORS.LIGHT_400};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-size: 16px;
   }
 `;

@@ -8,7 +8,7 @@ export const Container = styled.div`
   > label {
     display: flex;
     color: ${({ theme }) => theme.COLORS.LIGHT_400};
-    font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
+    font-family: var(--font-text);
     font-size: 16px;
     margin-bottom: 8px;
   }
@@ -40,7 +40,7 @@ export const Container = styled.div`
     background: transparent;
     border: none;
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
+    font-family: var(--font-text);
     font-size: 16px;
     padding: 0;
     outline: none;

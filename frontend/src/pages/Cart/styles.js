@@ -20,7 +20,7 @@ export const Container = styled.div`
 export const Title = styled.h1`
   margin-bottom: 24px;
   color: ${({ theme }) => theme.COLORS.LIGHT_300};
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-text);
   font-weight: 500;
   font-size: clamp(24px, 3vw, 32px);
 `;
@@ -36,7 +36,7 @@ export const Notice = styled.div`
   background-color: ${({ theme }) => theme.COLORS.DARK_800};
   border-left: 4px solid ${({ theme }) => theme.COLORS.CARROT_100};
   border-radius: 8px;
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-text);
 `;
 
 export const List = styled.ul`
@@ -78,7 +78,7 @@ export const Item = styled.li`
 
     a {
       color: ${({ theme }) => theme.COLORS.LIGHT_300};
-      font-family: "Poppins", sans-serif;
+      font-family: var(--font-text);
       font-weight: 500;
       font-size: 18px;
       overflow-wrap: anywhere;
@@ -87,7 +87,7 @@ export const Item = styled.li`
 
   .price {
     color: ${({ theme }) => theme.COLORS.CAKE_200};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
   }
 
   .quantity {
@@ -127,7 +127,7 @@ export const Summary = styled.div`
 
   p {
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-size: 20px;
   }
 
@@ -164,7 +164,7 @@ export const Columns = styled.div`
     background: none;
     border: none;
     color: ${({ theme }) => theme.COLORS.CAKE_200};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-size: 16px;
   }
 
@@ -206,7 +206,7 @@ export const Approved = styled.div`
 
   h1 {
     color: ${({ theme }) => theme.COLORS.LIGHT_300};
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-text);
     font-weight: 500;
     font-size: clamp(24px, 3vw, 32px);
   }
@@ -214,7 +214,7 @@ export const Approved = styled.div`
   p {
     max-width: 480px;
     color: ${({ theme }) => theme.COLORS.LIGHT_400};
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-size: 18px;
   }
 `;

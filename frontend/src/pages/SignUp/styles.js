@@ -15,7 +15,7 @@ export const Container = styled.div`
     display: flex;
     align-items: center;
     gap: 10px;
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-text);
     font-weight: 700;
     font-size: clamp(32px, 8vw, 42px);
     white-space: nowrap;
@@ -52,7 +52,7 @@ export const Form = styled.form`
     > p {
       display: block;
       text-align: center;
-      font-family: "Poppins", sans-serif;
+      font-family: var(--font-text);
       font-weight: 500;
       font-size: 32px;
       color: ${({ theme }) => theme.COLORS.LIGHT_100};
