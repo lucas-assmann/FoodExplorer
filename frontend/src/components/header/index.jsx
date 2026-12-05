@@ -1,12 +1,12 @@
 import { CiMenuBurger, CiReceipt } from "react-icons/ci";
 import { MdHexagon } from "react-icons/md";
 import { useMediaQuery } from "react-responsive";
-import { FiLogOut, FiUser } from "react-icons/fi";
 import { NavLink, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 import { DesktopContainer, MobileContainer, Logo, IconButton, Links } from "./styles";
 import { Button } from "../button";
 import { SearchBox } from "../searchBox";
+import { AccountMenu } from "../accountMenu";
 import { useAuth } from "../../hooks/auth";
 import { useCart } from "../../hooks/cart";
 import { USER_ROLE } from "../../utils/roles";
@@ -54,17 +54,12 @@ function MobileHeader() {
 }
 
 function DesktopHeader() {
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
   const { count, open } = useCart();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [params] = useSearchParams();
   const isAdmin = user.role === USER_ROLE.ADMIN;
-
-  function handleSignOut() {
-    navigate("/");
-    signOut();
-  }
 
   return (
     <DesktopContainer>
@@ -95,15 +90,7 @@ function DesktopHeader() {
           )}
         </div>
 
-        {!isAdmin && (
-          <IconButton type="button" onClick={() => navigate("/profile")} aria-label="Meu perfil" title="Meu perfil">
-            <FiUser />
-          </IconButton>
-        )}
-
-        <IconButton type="button" onClick={handleSignOut} aria-label="Sair" title="Sair">
-          <FiLogOut />
-        </IconButton>
+        <AccountMenu />
       </div>
     </DesktopContainer>
   );

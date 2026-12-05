@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import { FiMapPin, FiUser } from "react-icons/fi";
 
 import { api } from "../../services/api";
 import { useAuth } from "../../hooks/auth";
 import { useToast } from "../../hooks/toast";
 import { getErrorMessage } from "../../utils/errors";
-import { toProfileForm, toProfilePayload } from "../../utils/profile";
+import { formatAddress, toProfileForm, toProfilePayload } from "../../utils/profile";
 
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
@@ -15,29 +16,39 @@ import { PageContainer } from "../../components/pageContainer";
 import { StatusMessage } from "../../components/statusMessage";
 import { ProfileFields } from "../../components/profileFields";
 
-import { Container, Title, Form } from "./styles";
+import { Container, Layout, Identity, Panel, Actions } from "./styles";
+
+// Iniciais para o avatar: "Maria da Silva" → "MS".
+function initials(name = "") {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const letters = parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : parts[0]?.[0] ?? "";
+  return letters.toUpperCase();
+}
 
 // Meu perfil: nome, telefone, nascimento e endereço. E-mail e senha não mudam aqui.
 export function Profile() {
   const { updateUser } = useAuth();
   const toast = useToast();
 
-  const [email, setEmail] = useState("");
+  const [saved, setSaved] = useState(null);
   const [name, setName] = useState("");
   const [profile, setProfile] = useState(() => toProfileForm(null));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
 
+  function fill(data) {
+    setSaved(data);
+    setName(data.name);
+    setProfile(toProfileForm(data));
+  }
+
   useEffect(() => {
     let ignore = false;
 
     api.get("/users/me")
       .then(({ data }) => {
-        if (ignore) return;
-        setEmail(data.email);
-        setName(data.name);
-        setProfile(toProfileForm(data));
+        if (!ignore) fill(data);
       })
       .catch(err => {
         if (!ignore) setError(getErrorMessage(err, "Não foi possível carregar o perfil."));
@@ -57,8 +68,7 @@ export function Profile() {
 
     try {
       const { data } = await api.put("/users/me", { name, ...toProfilePayload(profile) });
-      setName(data.name);
-      setProfile(toProfileForm(data));
+      fill(data);
       updateUser(data);
       toast.success("Perfil salvo.");
     } catch (err) {
@@ -73,24 +83,47 @@ export function Profile() {
       <Header />
       <PageContainer>
         <BackButton />
-        <Title>Meu perfil</Title>
 
         {loading && <StatusMessage role="status">Carregando...</StatusMessage>}
         {!loading && error && <StatusMessage role="alert">{error}</StatusMessage>}
 
-        {!loading && !error && (
-          <Form onSubmit={handleSubmit} noValidate>
-            <div className="account">
-              <Input label="Nome" autoComplete="name" value={name} onChange={e => setName(e.target.value)} />
-              <Input label="E-mail" value={email} readOnly disabled />
-            </div>
+        {!loading && !error && saved && (
+          <Layout onSubmit={handleSubmit} noValidate>
+            <Identity>
+              <span className="avatar" aria-hidden="true">{initials(saved.name)}</span>
+              <div>
+                <h1>{saved.name}</h1>
+                <p className="email">{saved.email}</p>
+                <p className="delivery">
+                  <FiMapPin aria-hidden="true" />
+                  {saved.address ? formatAddress(saved.address) : "Sem endereço de entrega"}
+                </p>
+              </div>
+            </Identity>
 
-            <ProfileFields value={profile} onChange={setProfile} legend="Contato e entrega" />
+            <Panel aria-labelledby="personal-title">
+              <header>
+                <h2 id="personal-title"><FiUser aria-hidden="true" /> Dados pessoais</h2>
+                <p>O e-mail é o seu login e não muda por aqui.</p>
+              </header>
+              <div className="name">
+                <Input label="Nome" autoComplete="name" value={name} onChange={e => setName(e.target.value)} />
+              </div>
+              <ProfileFields value={profile} onChange={setProfile} address={false} />
+            </Panel>
 
-            <div className="actions">
-              <Button type="submit" title="Salvar perfil" loading={saving} />
-            </div>
-          </Form>
+            <Panel aria-labelledby="address-title">
+              <header>
+                <h2 id="address-title"><FiMapPin aria-hidden="true" /> Endereço de entrega</h2>
+                <p>Usado em todos os pedidos. Cada pedido guarda o endereço do dia em que foi feito.</p>
+              </header>
+              <ProfileFields value={profile} onChange={setProfile} phone={false} birth={false} />
+            </Panel>
+
+            <Actions>
+              <Button type="submit" title="Salvar alterações" loading={saving} />
+            </Actions>
+          </Layout>
         )}
       </PageContainer>
       <Footer />

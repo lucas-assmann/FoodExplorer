@@ -69,7 +69,7 @@ export function Delivery({ profile, onSaved, disabled }) {
           {!hasAddress && (
             <p className="hint">Para onde levamos o pedido? O endereço fica salvo no seu perfil.</p>
           )}
-          <ProfileFields value={form} onChange={setForm} personal={false} />
+          <ProfileFields value={form} onChange={setForm} birth={false} />
           <div className="actions">
             <Button title="Salvar endereço" onClick={handleSave} loading={saving} disabled={disabled} />
             {hasAddress && (
