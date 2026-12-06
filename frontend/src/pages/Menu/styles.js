@@ -1,48 +1,61 @@
 import styled from "styled-components";
 
 export const Container = styled.div`
-  display: grid;
-  grid-template-rows: auto 1fr auto;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
 `;
 
-export const Header = styled.div`
+export const Header = styled.header`
   display: flex;
-  padding: 56px 28px 24px;
+  align-items: center;
   gap: 16px;
+  padding: 48px clamp(16px, 6vw, 28px) 24px;
   background-color: ${({ theme }) => theme.COLORS.DARK_700};
-  font-size: 21px;
+
+  button {
+    display: flex;
+    background: none;
+    border: none;
+    color: ${({ theme }) => theme.COLORS.LIGHT_100};
+  }
 
   svg {
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    width: 24px;
-    height: 24px;
-    margin-top: 2px;
+    width: 28px;
+    height: 28px;
+  }
+
+  p {
+    font-family: var(--font-display);
+    font-size: 24px;
   }
 `;
 
-export const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 372px;
-  margin: 0 auto;
-  margin-top: 36px;
+export const Content = styled.main`
+  width: 100%;
+  max-width: 560px;
+  margin: 36px auto;
+  padding-inline: clamp(16px, 6vw, 28px);
 
-  .input-wrapper {
-    width: 100%;
-  }
-
-  Button {
-    border-bottom: 1px solid ${({ theme }) => theme.COLORS.DARK_1000};
-    font-size: 24px;
-    text-align: start;
-    padding: 10px;
+  /* A mesma busca do cabeçalho do desktop, um pouco mais alta para o toque. */
+  .search {
+    height: 52px;
   }
 
   .options {
     display: flex;
     flex-direction: column;
-    width: 100%;
     margin-top: 36px;
+  }
+
+  .options button {
+    width: 100%;
+    padding: 12px 10px;
+    border-bottom: 1px solid ${({ theme }) => theme.COLORS.DARK_1000};
+    color: ${({ theme }) => theme.COLORS.LIGHT_300};
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    text-align: left;
   }
 `;

@@ -1,59 +1,116 @@
-import { Container, Banner, Content, DishSliderWrapper, Main } from "./styles";
+import { useCallback, useEffect, useState } from "react";
+
+import { Container, Banner, Content, DishSliderWrapper, RetryButton, BirthdayNotice } from "./styles";
+import { useAuth } from "../../hooks/auth";
+import { USER_ROLE } from "../../utils/roles";
+import { isBirthday } from "../../utils/profile";
+import { PageContainer } from "../../components/pageContainer";
+import { StatusMessage as Status } from "../../components/statusMessage";
 import { Header } from "../../components/header";
 import { Footer } from "../../components/footer";
-import Banner_img  from "../../assets/banner.svg";
+import { Button } from "../../components/button";
+import Banner_img from "../../assets/banner.webp";
 import { DishSlider } from "../../components/swiper";
-import { useState, useEffect } from "react";
 import { api } from "../../services/api";
+import { getErrorMessage } from "../../utils/errors";
 
 export function Home() {
-  const [dishes, setDishes] = useState([]);
+  const [sections, setSections] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const { user } = useAuth();
+  const [birthday, setBirthday] = useState(false);
 
+  // Aviso de aniversário: só para clientes com a data de nascimento no perfil.
   useEffect(() => {
-    async function fetchDishes() {
-      try {
-        const response = await api.get("/dishes");
-        setDishes(response.data);
-      } catch (error) {
-        console.error("Erro ao buscar pratos:", error);
-      }
-    }
+    if (user.role !== USER_ROLE.USER) return;
+    let ignore = false;
 
-    fetchDishes();
+    api.get("/users/me")
+      .then(({ data }) => {
+        if (!ignore) setBirthday(isBirthday(data.birth_date));
+      })
+      .catch(() => {});
+
+    return () => {
+      ignore = true;
+    };
+  }, [user.role]);
+
+  // Uma seção por categoria da API que tenha pratos, na ordem do id.
+  const loadHome = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const [categories, dishes] = await Promise.all([
+        api.get("/categories"),
+        api.get("/dishes"),
+      ]);
+
+      const withDishes = categories.data
+        .map(category => ({
+          ...category,
+          dishes: dishes.data.filter(dish => dish.category_id === category.id),
+        }))
+        .filter(category => category.dishes.length > 0);
+
+      setSections(withDishes);
+    } catch (err) {
+      setError(getErrorMessage(err, "Não foi possível carregar os pratos."));
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const category1 = dishes.filter(dish => dish.category_id === 1);
-  const category2 = dishes.filter(dish => dish.category_id === 2);
-  const category3 = dishes.filter(dish => dish.category_id === 3);
+  useEffect(() => {
+    loadHome();
+  }, [loadHome]);
 
   return (
     <Container>
       <Header />
 
-      <Main>
+      <PageContainer>
+        {birthday && (
+          <BirthdayNotice role="status">
+            <span className="cake" aria-hidden="true">🎂</span>
+            <p>
+              <strong>Feliz aniversário, {user.name.split(" ")[0]}!</strong>
+              {" "}Hoje o dia é seu: escolha uma sobremesa para comemorar.
+            </p>
+          </BirthdayNotice>
+        )}
+
         <Banner>
-          <img src={Banner_img} alt="banner" />
+          <img src={Banner_img} alt="" width="720" height="915" />
           <Content>
-            <strong>Sabores inigualáveis</strong>
+            <h1>Sabores inigualáveis</h1>
             <p>Sinta o cuidado do preparo com ingredientes selecionados.</p>
           </Content>
         </Banner>
-  
-        <DishSliderWrapper>
-          <h2>Refeições</h2>
-          <DishSlider dishes={category1} />
-        </DishSliderWrapper>
-        
-        <DishSliderWrapper>
-          <h2>Pratos Principais</h2>
-          <DishSlider dishes={category2} />
-        </DishSliderWrapper>
 
-        <DishSliderWrapper>
-          <h2>Bebidas</h2>
-          <DishSlider dishes={category3} />
-        </DishSliderWrapper>
-      </Main>
+        {loading && <Status role="status">Carregando pratos...</Status>}
+
+        {!loading && error && (
+          <Status role="alert">
+            <span>{error}</span>
+            <RetryButton>
+              <Button title="Tentar de novo" onClick={loadHome} />
+            </RetryButton>
+          </Status>
+        )}
+
+        {!loading && !error && sections.length === 0 && (
+          <Status>Nenhum prato cadastrado ainda.</Status>
+        )}
+
+        {!loading && !error && sections.map(section => (
+          <DishSliderWrapper key={section.id}>
+            <DishSlider title={section.name} dishes={section.dishes} />
+          </DishSliderWrapper>
+        ))}
+      </PageContainer>
 
       <Footer />
     </Container>

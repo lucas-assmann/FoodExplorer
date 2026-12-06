@@ -1,39 +1,35 @@
 import styled from "styled-components";
 import { DEVICE_BREAKPOINTS } from "../../styles/deviceBreakpoints";
 
+// Mesmo layout usado no login (pages/SignIn/styles.js).
 export const Container = styled.div`
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
-  align-items: center;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 73px;
-  
+  gap: 64px;
+  padding: 48px clamp(24px, 8vw, 64px);
+
   > h1 {
-    font-family: ${({ theme }) => theme.FONTS.ROBOTO.big_bold.fontFamily};
-    align-items: center;
     display: flex;
+    align-items: center;
     gap: 10px;
-    font-size: 38px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(32px, 8vw, 42px);
+    white-space: nowrap;
 
     > svg {
+      width: 1.1em;
+      height: 1.1em;
       color: ${({ theme }) => theme.COLORS.CAKE_100};
-      width: 43px;
-      height: 43px;
     }
-  }	
+  }
 
   @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
-    h1 {
-      margin: 0 auto;
-    }
-
-    display: grid;
-    grid-template-columns: 1fr 1fr; 
-    min-height: 100vh;
-    align-items: center;
-    justify-content: center;
-    gap: 73px;
+    flex-direction: row;
+    justify-content: space-evenly;
   }
 `;
 
@@ -41,24 +37,49 @@ export const Form = styled.form`
   display: flex;
   flex-direction: column;
   gap: 32px;
-  
-  p {
+  width: 100%;
+  max-width: 476px;
+
+  > p {
     display: none;
   }
 
-    @media (min-width: ${DEVICE_BREAKPOINTS.LG}){
-    background-color: ${({ theme }) => theme.COLORS.DARK_700};
-    height: 621px;
-    width: 476px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 16px;
-    padding: 64px;
+  .optional {
+    border-top: 1px solid ${({ theme }) => theme.COLORS.DARK_1000};
+    padding-top: 20px;
+  }
 
-    p {
-      display: inline;
-      font-family: ${({ theme }) => theme.FONTS.POPPINS[400].fontFamily};
+  .optional summary {
+    cursor: pointer;
+    color: ${({ theme }) => theme.COLORS.LIGHT_300};
+    font-weight: 600;
+  }
+
+  .optional summary span {
+    color: ${({ theme }) => theme.COLORS.LIGHT_500};
+    font-weight: 400;
+  }
+
+  .optional[open] summary {
+    margin-bottom: 12px;
+  }
+
+  .optional .hint {
+    margin-bottom: 20px;
+    color: ${({ theme }) => theme.COLORS.LIGHT_500};
+    font-size: 14px;
+  }
+
+  @media (min-width: ${DEVICE_BREAKPOINTS.LG}) {
+    padding: 64px;
+    border-radius: 24px;
+    background-color: ${({ theme }) => theme.COLORS.DARK_700};
+
+    > p {
+      display: block;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 400;
       font-size: 32px;
       color: ${({ theme }) => theme.COLORS.LIGHT_100};
     }

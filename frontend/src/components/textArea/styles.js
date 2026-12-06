@@ -3,28 +3,36 @@ import styled from 'styled-components';
 export const Container = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  width: 100%;
 
   label {
     display: flex;
     color: ${({ theme }) => theme.COLORS.LIGHT_400};
-    font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
+    font-family: var(--font-text);
+    font-size: 16px;
     margin-bottom: 8px;
   }
 
   textarea {
-    display: flex;
-    align-items: center;
-    width: 316px;
-    height: 48px;
-    background-color: ${({ theme }) => theme.COLORS.DARK_900};
-    border-radius: 8px;
-    padding: 14px 14px 0 14px;
-    border: none;
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
+    width: 100%;
     height: 172px;
-    resize: none;
-    font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
-    font-size: 14px;
+    padding: 14px;
+    resize: vertical;
+
+    background-color: ${({ theme }) => theme.COLORS.DARK_900};
+    border: none;
+    border-radius: 12px;
+    color: ${({ theme }) => theme.COLORS.LIGHT_100};
+    font-family: var(--font-text);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  textarea::placeholder {
+    color: ${({ theme }) => theme.COLORS.LIGHT_450};
+  }
+
+  textarea:focus {
+    outline: 2px solid ${({ theme }) => theme.COLORS.LIGHT_500};
   }
 `;

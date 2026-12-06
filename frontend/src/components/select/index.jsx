@@ -1,20 +1,20 @@
 import { SelectContainer, Label, Select, Option } from './styles';
 
-export function CustomSelect({ value, onChange }) {
+// `value` é o id numérico da categoria; as opções vêm da API (useCategories).
+export function CustomSelect({ value, onChange, categories = [] }) {
   return (
     <SelectContainer>
       <Label htmlFor="dishes">Categoria</Label>
       <Select
         id="dishes"
-        value={value}
-        onChange={e => onChange(e.target.value)}
+        value={value ?? ""}
+        onChange={e => onChange(e.target.value ? Number(e.target.value) : "")}
       >
         <Option value="">Selecione...</Option>
-        <Option value="pratos">Pratos</Option>
-        <Option value="bebidas">Bebidas</Option>
-        <Option value="sobremesas">Sobremesas</Option>
+        {categories.map(category => (
+          <Option key={category.id} value={category.id}>{category.name}</Option>
+        ))}
       </Select>
     </SelectContainer>
   );
 }
-

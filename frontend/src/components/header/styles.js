@@ -1,118 +1,160 @@
 import styled from "styled-components";
+import { DEVICE_BREAKPOINTS } from "../../styles/deviceBreakpoints";
 
-export const MobileContainer = styled.div`
+export const Logo = styled.button`
   display: flex;
-  background-color: ${({ theme }) => theme.COLORS.DARK_700};
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-end;
 
-  height: 114px;
-  width: 100%;
-  padding: 56px 28px 24px;
+  background: none;
+  border: none;
+  color: ${({ theme }) => theme.COLORS.LIGHT_100};
 
-  h1 {
-    font-family: ${({ theme }) => theme.FONTS.ROBOTO.fontFamily};
-    font-weight: 600;
+  .name {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 21px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(20px, 2vw, 23px);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
   }
 
-  h1 > svg {
+  .name > svg {
+    width: 28px;
+    height: 28px;
     color: ${({ theme }) => theme.COLORS.CAKE_100};
-    width: 24px;
-    height: 24px;
   }
 
-  > svg {
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    width: 24px;
-    height: 24px;
-  }
-
-  .title {
-    position: relative;
-  }
-
-  a {
-    background-color: ${({ theme }) => theme.COLORS.TOMATO_100};
-    width: 20px;
-    height: 20px;
+  .admin {
+    color: ${({ theme }) => theme.COLORS.CAKE_200};
+    font-family: var(--font-text);
     font-size: 12px;
-    cursor: none;
-    color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    border-radius: 50%;
-    position: absolute;
-    right: 24px;
-    top: 50px;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    font-weight: 500;
+    line-height: 1;
   }
 `;
 
-export const DesktopContainer = styled.div`
+export const IconButton = styled.button`
+  position: relative;
   display: flex;
-  background-color: ${({ theme }) => theme.COLORS.DARK_700};
   align-items: center;
-  justify-content: space-around;
-  gap: 32px;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
 
-  height: 114px;
-  padding: 24px 123px;
+  background: none;
+  border: none;
+  color: ${({ theme }) => theme.COLORS.LIGHT_100};
 
-  Input {
-    width: 570px;
+  svg {
+    width: 26px;
+    height: 26px;
   }
 
-  h1 {
-    font-family: ${({ theme }) => theme.FONTS.ROBOTO.fontFamily};
-    font-weight: 600;
+  .badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+
     display: flex;
     align-items: center;
-    font-size: 15px;
-    gap: 10px;
-  }
+    justify-content: center;
 
-  h1 > svg {
-    color: ${({ theme }) => theme.COLORS.CAKE_100};
-    width: 24px;
-    height: 24px;
-  }
-
-  > svg {
+    background-color: ${({ theme }) => theme.COLORS.TOMATO_100};
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    width: 24px;
-    height: 24px;
+    font-family: var(--font-text);
+    font-size: 12px;
+    font-weight: 600;
+  }
+`;
+
+export const MobileContainer = styled.header`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  width: 100%;
+  padding: 48px clamp(16px, 6vw, 28px) 24px;
+  background-color: ${({ theme }) => theme.COLORS.DARK_700};
+
+  .spacer {
+    width: 40px;
+  }
+`;
+
+export const DesktopContainer = styled.header`
+  width: 100%;
+  background-color: ${({ theme }) => theme.COLORS.DARK_700};
+
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    max-width: 1120px;
+    margin-inline: auto;
+    padding: 20px clamp(16px, 4vw, 32px);
   }
 
-  ${({ isAdmin, theme }) => isAdmin && `
-    .title {
-      display: flex;
-      flex-direction: column;
-      align-items: end;
-      justify-content: center;
-      
-    }
+  .action {
+    flex-shrink: 0;
+  }
 
-    span {
-      color: ${theme.COLORS.CAKE_200};
-      font-family: ${theme.FONTS.ROBOTO.smallest_regular.fontFamily};
-      font-size: 12px;
-      font-weight: 400; 
-    }
-  `}
+  .action button {
+    padding-inline: 24px;
+  }
 
-  input {
-    height: 48px;
-    background-color: ${({ theme }) => theme.COLORS.DARK_900};
-    border: none;
-    border-radius: 8px;
-    padding: 0 40px;
-    gap: 8px;
+  /* Com as abas, a busca precisa do espaço entre 1024 e 1279px. */
+  .inner {
+    gap: 16px;
+  }
+
+  @media (min-width: ${DEVICE_BREAKPOINTS.XL}) {
+    .inner {
+      gap: 24px;
+    }
+  }
+`;
+
+// Abas em pílula; a página atual fica com o fundo mais claro.
+export const Links = styled.nav`
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 4px;
+
+  background-color: ${({ theme }) => theme.COLORS.DARK_900};
+  border-radius: 999px;
+
+  a {
+    padding: 7px 14px;
+    border-radius: 999px;
+
+    color: ${({ theme }) => theme.COLORS.LIGHT_400};
+    font-family: var(--font-text);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  a:hover {
     color: ${({ theme }) => theme.COLORS.LIGHT_100};
-    font-family: ${({ theme }) => theme.FONTS.ROBOTO.small_regular.fontFamily};
+  }
+
+  a:not([aria-current="page"]):hover {
+    background-color: ${({ theme }) => theme.COLORS.DARK_1000};
+    color: ${({ theme }) => theme.COLORS.LIGHT_100};
+  }
+
+  a[aria-current="page"] {
+    background-color: ${({ theme }) => theme.COLORS.DARK_1100};
+    color: ${({ theme }) => theme.COLORS.LIGHT_100};
   }
 `;
