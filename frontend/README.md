@@ -1,101 +1,64 @@
+# Food Explorer: front-end
 
-# 🍽️ FoodExplorer — Frontend
+A aplicação web do [Food Explorer](../README.md), feita em React.
 
-Projeto de interface web para o sistema de gerenciamento de pratos de um restaurante.
+**No ar:** https://foodexplorer-front-end-rocket.netlify.app
 
-## 🚀 Tecnologias Utilizadas
+![Home no desktop](../docs/capturas/home-desktop.png)
 
-- [React](https://reactjs.org/)
-- [Styled-Components](https://styled-components.com/)
-- [React Router](https://reactrouter.com/)
-- [Axios](https://axios-http.com/)
-- [React Icons](https://react-icons.github.io/react-icons/)
-- [Swiper.js](https://swiperjs.com/) (para slider de pratos)
+## Tecnologias
+- **React 19** e **Vite**;
+- **React Router** para as rotas, separadas para visitante, cliente e admin;
+- **styled-components**, com tema próprio e as fontes Fraunces e Figtree;
+- **Axios** para falar com a [API](../backend/README.md);
+- **Swiper** nos carrosséis do cardápio;
+- **ESLint**.
 
-## 🎨 Estilização
-
-Todo o estilo do projeto foi implementado com **Styled-Components**, possibilitando a criação de componentes de UI reativos, encapsulados e responsivos.
-
-## 🔧 Funcionalidades
-
-- Listagem de pratos
-- Busca de pratos e ingredientes
-- Visualização de detalhes do prato
-- Controle de quantidade de pratos
-- Cadastro e edição de pratos (apenas admin)
-- Upload de imagens de pratos
-- Exclusão de pratos
-- Gerenciamento de ingredientes
-- Sistema de autenticação (login/logout)
-- Responsivo para desktop e mobile
-
-## 📦 Instalação e Execução
-
-1. Clone este repositório:
-
-```bash
-git clone https://github.com/Lukynha15/FoodExplorer-Front-end.git
-cd foodexplorer-frontend
-```
-
-2. Instale as dependências:
+## Como rodar
+A API precisa estar rodando. O [README do back-end](../backend/README.md) explica como.
 
 ```bash
 npm install
-# ou
-yarn
+cp .env.example .env.local   # VITE_API_URL=http://localhost:3000
+npm run dev                  # http://localhost:5173
 ```
 
-3. Rode a aplicação:
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Sobe o site em modo de desenvolvimento. |
+| `npm run build` | Gera a versão de produção em `dist/`. |
+| `npm run preview` | Serve o build localmente. |
+| `npm run lint` | Roda o ESLint. |
 
-```bash
-npm run dev
-# ou
-yarn dev
-```
+## Telas
+- **Visitante:** login e cadastro.
+- **Cliente:**
+  - cardápio por categoria;
+  - busca por nome ou ingrediente;
+  - página do prato e favoritos;
+  - sacola, carrinho com endereço de entrega e pagamento simulado com PIX ou cartão;
+  - histórico de pedidos e perfil.
+- **Admin:**
+  - cardápio e busca;
+  - criação, edição e exclusão de pratos;
+  - pedidos, com a mudança de status.
 
-4. Acesse no navegador:
+O site funciona no desktop e no celular. Os avisos aparecem na própria tela, e cada lista tem estado de carregamento, de vazio e de erro. Quando o token expira, o usuário volta para o login.
 
-```
-http://localhost:5173
-```
+Quando uma chamada à API passa de 3 segundos, aparece no rodapé o aviso "O servidor de demonstração está acordando". Ele cobre o tempo que o plano gratuito do Render leva para acordar.
 
-⚠️ **Observação:**  
-Este front-end consome a API hospedada no repositório: [FoodExplorer - Back-End](https://github.com/Lukynha15/FoodExplorer-Back-end).
-
-### Variáveis de Ambiente `.env`
-
-Crie um arquivo `.env` na raiz do projeto:
-
-```bash
-VITE_API_URL=http://localhost:3333
-```
-
-## 📂 Estrutura de Pastas
-
+## Organização
 ```
 src/
-├── components/        # Componentes reutilizáveis
-├── pages/            # Páginas da aplicação
-├── services/         # Configuração do Axios (API)
-├── hooks/            # Custom hooks (ex: Auth)
-├── styles/           # Tema e estilos globais (Styled-components)
-├── utils/            # Funções e variáveis utilitárias
-├── App.jsx           # Arquivo principal de rotas
-└── main.jsx          # Ponto de entrada do React
+├── pages/        # uma pasta por tela
+├── components/   # componentes reutilizáveis (cabeçalho, card do prato, sacola...)
+├── routes/       # rotas de visitante, cliente e admin
+├── hooks/        # autenticação, sacola e favoritos
+├── providers/
+├── services/     # Axios: endereço da API, token e aviso de servidor acordando
+├── styles/       # tema e estilos globais
+└── utils/        # formatação de preço e outras funções
 ```
 
-## 🧩 Pacotes Principais
-
-| Pacote                | Descrição                                      |
-| -------------------- | --------------------------------------------- |
-| **styled-components** | Estilização CSS-in-JS                         |
-| **axios**            | Requisições HTTP para a API                    |
-| **react-router-dom** | Gerenciamento de rotas                         |
-| **react-icons**      | Biblioteca de ícones                           |
-| **swiper**           | Slider de pratos (carrossel)                   |
-
-
-## 🛡️ Licença
-
-Este projeto está sob a licença MIT.
+## Deploy
+O site está no Netlify. A configuração está em [`netlify.toml`](netlify.toml), com o build e o redirecionamento das rotas para o `index.html`. No painel, a pasta base é `frontend`, e a variável `VITE_API_URL` aponta para a API no Render. Como essa variável entra no build, mudar o valor exige um deploy novo.
